@@ -1,6 +1,6 @@
 # Security+ Study
 
-I built this to study for CompTIA Security+ SY0-801. It is an offline desktop app for Mac, Windows, and Linux, with lessons, drills, flashcards, field cases, and a timed mock.
+I built this to study for CompTIA Security+ SY0-801. It is an offline desktop app for Mac and Windows, with lessons, drills, flashcards, field cases, and a timed mock.
 
 Download a build from the [latest release](https://github.com/arya51-ai/security-plus-sy0-801/releases/latest).
 
@@ -10,13 +10,11 @@ On a Mac, open the `.dmg` and drag Security+ Study into Applications. If macOS b
 
 On Windows, run the installer or the portable `.exe`.
 
-On Linux, run the AppImage or install the `.deb`.
-
 You can also clone the repo and open `canvas.html` in a browser.
 
 ## First session
 
-Open the app and start the first lesson. A motel front desk loses power before a file is saved. Guess what happens, then read the explanation and try the questions.
+Open the app and start the first lesson. You get two questions before the reading. Then a motel front desk loses power before a file is saved. Guess what happens, write the idea back in your own words, and try the questions. After each answer, mark whether you were sure or guessing.
 
 If you already know the basics, take the diagnostic.
 
@@ -54,5 +52,3 @@ npm --prefix desktop start
 Mac: `npm --prefix desktop run dist:mac`
 
 Windows: `npm --prefix desktop run dist:win`
-
-Linux: `npm --prefix desktop run dist:linux`

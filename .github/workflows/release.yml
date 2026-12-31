@@ -19,20 +19,15 @@ jobs:
             script: dist:mac
           - os: windows-latest
             script: dist:win
-          - os: ubuntu-latest
-            script: dist:linux
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install Linux packaging tools
-        if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends fakeroot rpm
       - name: Install desktop toolchain
         working-directory: desktop
-        run: npm install
+        run: npm ci
       - name: Build installers
         working-directory: desktop
         run: npm run ${{ matrix.script }}
@@ -45,8 +40,6 @@ jobs:
             desktop/dist/*.dmg
             desktop/dist/*.zip
             desktop/dist/*.exe
-            desktop/dist/*.AppImage
-            desktop/dist/*.deb
           if-no-files-found: error
 
   publish:

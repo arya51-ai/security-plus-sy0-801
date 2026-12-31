@@ -1,9 +1,13 @@
 {
   "name": "security-plus-study",
   "productName": "Security+ Study",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Offline Security+ SY0-801 study app with lessons, drills, flashcards, and field cases.",
-  "author": "Arya Mehta",
+  "author": {
+    "name": "Arya Mehta",
+    "email": "aryamehta0903@gmail.com"
+  },
+  "homepage": "https://github.com/arya51-ai/security-plus-sy0-801",
   "license": "MIT",
   "main": "main.cjs",
   "scripts": {
@@ -11,8 +15,7 @@
     "smoke": "node smoke.cjs",
     "dist": "electron-builder --publish never",
     "dist:mac": "electron-builder --mac --publish never",
-    "dist:win": "electron-builder --win --publish never",
-    "dist:linux": "electron-builder --linux --publish never"
+    "dist:win": "electron-builder --win --publish never"
   },
   "build": {
     "appId": "ai.arya51.securityplus",
@@ -44,11 +47,6 @@
     "win": {
       "icon": "icons/icon.png",
       "target": ["nsis", "portable"]
-    },
-    "linux": {
-      "icon": "icons",
-      "category": "Education",
-      "target": ["AppImage", "deb"]
     },
     "nsis": {
       "oneClick": false,

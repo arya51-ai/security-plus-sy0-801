@@ -12,12 +12,15 @@ assert.ok(fs.existsSync(path.join(__dirname, 'package.json')), 'desktop/package.
 const pkg = JSON.parse(read('desktop/package.json'));
 assert.equal(pkg.main, 'main.cjs');
 assert.equal(pkg.build.appId, 'ai.arya51.securityplus');
-assert.ok(pkg.build.mac && pkg.build.win && pkg.build.linux);
+assert.equal(pkg.homepage, 'https://github.com/arya51-ai/security-plus-sy0-801');
+assert.equal(pkg.author.email, 'aryamehta0903@gmail.com');
+assert.ok(pkg.build.mac && pkg.build.win);
+assert.match(read('desktop/main.cjs'), /requestSingleInstanceLock/);
 assert.ok(fs.existsSync(path.join(__dirname, 'icons/icon.png')), 'icon');
 assert.match(read('desktop/main.cjs'), /canvas\.html/);
 assert.match(read('.github/workflows/release.yml'), /macos-latest/);
 assert.match(read('.github/workflows/release.yml'), /windows-latest/);
-assert.match(read('.github/workflows/release.yml'), /ubuntu-latest/);
+assert.doesNotMatch(read('.github/workflows/release.yml'), /dist:linux/);
 assert.doesNotMatch(read('.gitignore'), /^!source-material\/comptia/m);
 assert.match(read('.gitignore'), /source-material\/comptia/);
 assert.match(read('.gitignore'), /video-summaries\/transcripts/);

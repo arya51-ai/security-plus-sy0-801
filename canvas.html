@@ -80,6 +80,9 @@ small,.meta{font-size:.89rem;line-height:1.45}
 .panel.flash{overflow:hidden;grid-template-columns:minmax(0,1fr);align-content:start}
 .flash .eyebrow{margin-bottom:0}
 .shortcut{font-size:.9rem}
+#today .stack{gap:8px}
+#explain,#attempt{margin-top:12px}
+.choice.selected,.panel .selected{border-color:var(--blue)}
 @media (pointer:coarse){.shortcut{display:none}}
 @media (prefers-reduced-motion:no-preference){
  .chapter{transition:transform .24s ease-out}
@@ -349,25 +352,48 @@ const shuffle=list=>{
   return result;
 };
 const key='sy0801.study.v1';
-let state={read:{},history:{},recall:{},labs:{},rounds:[],active:{}};
+let state={read:{},history:{},recall:{},labs:{},rounds:[],active:{},pretest:{},explain:{},shaky:{}};
 let session,clock,deck,route;
 function warn(){
   $('#notice').hidden=false;
   $('#notice').textContent='Browser storage unavailable. You can study, but new progress may not survive a reload.';
 }
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{warn()}
+state.pretest??={};state.explain??={};state.shaky??={};
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{warn()}}
 const missed=()=>all.filter(k=>state.history[k]?.last===false);
+const shaky=()=>all.filter(k=>state.shaky[k]);
 const done=list=>list.filter(id=>state.read[id]).length;
 const due=()=>cards.filter(c=>state.recall[c.key]?.due<=Date.now());
 const nextLesson=()=>course.find(id=>!state.read[id]);
+const lessonHref=id=>!state.read[id]&&!state.pretest[id]&&topicQs(id).length?'pretest/'+id:'note/'+id;
+function weakTopics(){
+  return topics.map(id=>{
+    const ks=topicQs(id).filter(k=>state.history[k]);
+    const n=ks.filter(k=>state.history[k].first).length;
+    return {id,n,d:ks.length,pct:ks.length?n/ks.length:1};
+  }).filter(t=>t.d>=2&&t.pct<0.7).sort((a,b)=>a.pct-b.pct).slice(0,5);
+}
+function todayPlan(){
+  const weak=weakTopics();
+  const next=nextLesson();
+  return `<section class="panel" id="today"><div class="eyebrow">Today</div>
+    <div class="stack mt">
+    ${next?link(lessonHref(next),'Next lesson · '+esc(notes[next].title),'chip'):''}
+    ${due().length?link('cards/all','Due cards · '+due().length,'chip'):''}
+    ${missed().length?link('drill/misses','Missed questions · '+missed().length,'chip'):''}
+    ${shaky().length?link('drill/shaky','Guessed right · '+shaky().length,'chip'):''}
+    ${weak.length?link('drill/weak','Weak topics · '+weak.length,'chip'):''}
+    ${!next&&!due().length&&!missed().length&&!shaky().length&&!weak.length?'<p class="muted">Nothing due. Read the next lesson or take a short mix.</p>':''}
+    </div></section>`;
+}
 function heading(text,sub){return `<h1>${text}</h1><p class="muted mt">${sub}</p>`}
 function feature(to,symbol,title,subtitle,d=0){
   return `<a class="row" style="--tint:${colors[d]}" href="#${to}">${badge(symbol)}<span><strong>${title}</strong><span class="meta">${subtitle}</span></span>${icon('chev')}</a>`;
 }
 function topicLine(id){
   const n=notes[id];
-  return `<a href="#note/${id}" class="line"><span>${esc(n.title)}<span class="meta">${n.objective?'Objective '+n.objective+' · ':''}${n.minutes} min · ${count(topicQs(id).length,'question')}</span></span>${state.read[id]?'<small class="good">Read</small>':''}${icon('chev')}</a>`;
+  return `<a href="#${lessonHref(id)}" class="line"><span>${esc(n.title)}<span class="meta">${n.objective?'Objective '+n.objective+' · ':''}${n.minutes} min · ${count(topicQs(id).length,'question')}</span></span>${state.read[id]?'<small class="good">Read</small>':''}${icon('chev')}</a>`;
 }
 function domainBlock(d){
   const ids=domainTopics(d);
@@ -383,7 +409,7 @@ function learn(){
     course.slice(Math.max(0,course.indexOf(state.last))).find(id=>!state.read[id])||nextLesson();
   const fresh=resume===primers[0]&&!state.last;
   const title=fresh?'Your first shift.':resume?esc(notes[resume].title):'Put it all together.';
-  const action=resume?'note/'+resume:'practice';
+  const action=resume?lessonHref(resume):'practice';
   const info=fresh?'Pine Lake Motel just lost power. What happened to the file you were editing?':
     resume?`${domains[notes[resume].domain]} · ${notes[resume].minutes} min read · ${count(topicQs(resume).length,'question')}`:'Try a timed round, then revisit the decisions you missed.';
   const misses=missed().length;
@@ -395,7 +421,8 @@ function learn(){
     <div class="stack">${domains.map((_,d)=>domainBlock(d)).join('')}</div>
     <div class="gap">${link('note/how-to-pass','Exam format & study strategy','chip')}</div></section>
     <aside><div class="barhead"><h2>Your progress</h2></div>
-    <div class="panel progress">${daily()}${bar('Core lessons read',done(topics),topics.length)}${bar('Field cases completed',Object.keys(state.labs).length,cases.length)}</div>
+    ${todayPlan()}
+    <div class="panel progress gap">${daily()}${bar('Core lessons read',done(topics),topics.length)}${bar('Field cases completed',Object.keys(state.labs).length,cases.length)}</div>
     <h2 class="gap">Quick practice</h2><div class="panel flush mt">
     ${feature('drill/quick','star','Five-minute mix','5 questions · one per domain',5)}
     ${feature('cards/all','cards','Flashcards',due().length?`${due().length} due for review`:'10 cards · recall before revealing',3)}
@@ -419,7 +446,8 @@ function readNote(id){
     <div class="eyebrow" style="--tint:${colors[n.domain]}">${n.objective?n.objective+' · ':''}${domains[n.domain]}</div>
     <h1>${esc(n.title)}</h1><div class="actions">${quiz}${topics.includes(id)?link('cards/'+id,'Flashcards'):''}</div>
     ${n.html}
-    <div class="callout gap"><strong>Close the notes. Explain it back.</strong><br>What clue matters most? Change one fact that would change your answer.</div>
+    <div class="callout gap"><strong>Close the notes. Explain it back.</strong><br>What clue matters most? Change one fact that would change your answer.
+    <textarea id="explain" class="mt" placeholder="Write the idea in your own words.">${esc(state.explain[id]||'')}</textarea></div>
     <div class="actions">${quiz}<button id="mark">${state.read[id]?'Mark unread':'Mark as read'}</button></div>
     ${next?`<div class="gap">${link('note/'+next,'Next: '+esc(notes[next].title)+' '+icon('arrow'),'chip')}</div>`:''}
     </article><aside class="panel">${art('chapter'+n.domain,'bookplate')}<div class="eyebrow">${icon('clock')}${n.minutes} min read</div>
@@ -436,13 +464,41 @@ function readNote(id){
     jump.onchange=()=>{if(jump.value){const h=sections[+jump.value];h.tabIndex=-1;h.focus();h.scrollIntoView();jump.value=''}};
     main.querySelector('article .actions').after(jump);
   }
+  $('#explain').oninput=e=>{state.explain[id]=e.target.value;save()};
   $('#mark').onclick=e=>{state.read[id]=!state.read[id];e.currentTarget.textContent=state.read[id]?'Read ✓ · Undo':'Mark as read';save()};
+}
+function pretest(id){
+  if(!Object.hasOwn(notes,id)||state.read[id]||state.pretest[id]||!topicQs(id).length){location.hash='note/'+id;return}
+  const ids=draw(topicQs(id),Math.min(2,topicQs(id).length));
+  let i=0,chosen;
+  function paint(){
+    if(i>=ids.length){
+      state.pretest[id]=true;save();
+      main.innerHTML=`<section class="narrow" data-pretest>${trail('learn','Study map')}
+        <div class="panel"><h1>Now read the lesson</h1><p class="muted mt">You already tried the idea. The lesson should feel more specific now.</p>
+        <div class="actions"><button class="primary" data-open-lesson>Open lesson</button></div></div></section>`;
+      $('[data-open-lesson]').onclick=()=>location.hash='note/'+id;
+      return;
+    }
+    const q=questions[ids[i]], answered=chosen!==undefined;
+    main.innerHTML=`<section class="narrow question" data-pretest data-qid="${ids[i]}">${trail('learn','Study map')}
+      ${bar('Pretest · '+esc(notes[id].title),i+1,ids.length)}
+      <p class="muted">Answer before you read. A miss here is useful.</p>
+      <h2>${fmt(q.prompt)}</h2>
+      <div class="stack">${q.options.map((option,j)=>`<button class="choice ${answered?(j===q.answer?'right':chosen===j?'wrong':''):''}" data-option="${j}" ${answered?'disabled':''}><b>${'ABCD'[j]}</b><span>${fmt(option)}</span></button>`).join('')}</div>
+      ${answered?`<div id="feedback" class="panel" role="status"><p>${fmt(q.why)}</p></div><div class="actions"><button class="primary" data-next>${i===ids.length-1?'Continue':'Next question'}</button></div>`:''}</section>`;
+    main.querySelectorAll('[data-option]').forEach((el,j)=>el.onclick=()=>{chosen=j;paint()});
+    if($('[data-next]'))$('[data-next]').onclick=()=>{i++;chosen=undefined;paint()};
+  }
+  paint();
 }
 
 const modes={
   diagnostic:['Diagnostic','10 questions · two per domain. Get a starting point, not a pass prediction.','compass'],
   quick:['Five-minute mix','5 questions · one per domain, with instant explanations.','star'],
   misses:['Review mistakes','Retry up to 15 missed questions. A correct answer clears it from this queue.','rewind'],
+  shaky:['Guessed right','Retry questions you got right without being sure.','compass'],
+  weak:['Weak topics','A mixed round from the topics with the lowest first-try scores.','alert'],
   exam:['Timed mock','90 questions · 90 minutes. Weighted multiple choice only. Use Field lab for applied practice.','clock']
 };
 function practice(){
@@ -455,7 +511,7 @@ function practice(){
     <div class="grid">${Object.entries(modes).map(([k,[title,desc,symbol]],i)=>`<section class="tile" style="--tint:${colors[i]}">${badge(symbol)}<h3>${title}</h3>
     <p>${desc}${k==='exam'?' The clock runs even if you leave. Answers appear at the end.':''}</p>
     ${state.active[k]?cta('drill/'+k,'Resume'):k==='misses'&&!weak.length?'<span class="good">No mistakes waiting</span>':link('drill/'+k,k==='misses'?`Review · ${weak.length}`:k==='exam'?'Start timer':'Start round','btn'+(i?'':' primary'))}</section>`).join('')}</div>
-    <div class="panel flush gap">${feature('cards/all','cards','Flashcards',`${cards.length} cards · ${due().length} due`,3)}${feature('lab','lab','Field lab',`${cases.length} workplace cases`,1)}</div>
+    <div class="panel flush gap">${feature('drill/weak','alert','Weak topics',weakTopics().length?`${weakTopics().length} topics under 70% on first tries`:'Shows up after a few misses',2)}${feature('cards/all','cards','Flashcards',`${cards.length} cards · ${due().length} due`,3)}${feature('lab','lab','Field lab',`${cases.length} workplace cases`,1)}</div>
     </section><aside><h2>First attempts</h2><p class="muted mt">Correct on the first try, by domain. Select a domain to practice.</p>
     <div class="panel flush mt">${domains.slice(1).map((name,i)=>{
       const ks=tried.filter(k=>questions[k].domain===i+1),n=ks.filter(k=>state.history[k].first).length;
@@ -485,6 +541,11 @@ function makeRound(mode){
     const sizes=mode==='exam'?[14,22,17,24,13]:Array(5).fill(mode==='quick'?1:2);
     ids=shuffle(sizes.flatMap((n,d)=>sampleDomain(mode,d+1,n)));
   }else if(mode==='misses')ids=draw(missed(),15);
+  else if(mode==='shaky')ids=draw(shaky(),15);
+  else if(mode==='weak'){
+    const idsWeak=weakTopics().map(t=>t.id);
+    ids=draw(all.filter(k=>idsWeak.includes(questions[k].id)),10);
+  }
   else if(mode.startsWith('domain-')){
     const d=Number(mode.slice(7));title=domains[d];
     ids=draw(all.filter(k=>questions[k].domain===d),10);
@@ -494,7 +555,7 @@ function makeRound(mode){
   }else if(Object.hasOwn(notes,mode)){
     ids=shuffle(topicQs(mode));title=notes[mode].title;
   }
-  return {mode,title,ids,i:0,answers:{},flags:{},end:mode==='exam'?Date.now()+5400000:null};
+  return {mode,title,ids,i:0,answers:{},flags:{},confidence:{},end:mode==='exam'?Date.now()+5400000:null};
 }
 function startRound(mode){
   if(!Object.hasOwn(state.active,mode)||!state.active[mode].ids.every(id=>questions[id])){
@@ -502,6 +563,7 @@ function startRound(mode){
     if(!session.ids.length){location.hash='practice';return}
     state.active[mode]=session;save();
   }else session=state.active[mode];
+  session.confidence??={};
   showQuestion();
   if(session.end){
     function tick(){
@@ -524,16 +586,21 @@ function showQuestion(){
       const cls=reveal?(j===q.answer?'right':chosen===j?'wrong':''):chosen===j?'selected':'';
       return `<button class="choice ${cls}" data-option="${j}" aria-pressed="${chosen===j}" ${reveal?'disabled':''}><b>${'ABCD'[j]}</b><span>${fmt(option)}</span></button>`;
     }).join('')}</div>
-    ${reveal?`<div id="feedback" class="panel" role="status"><h3 class="${chosen===q.answer?'good':'bad'}">${chosen===q.answer?'Correct':'Correct answer: '+'ABCD'[q.answer]}</h3><p class="mt">${fmt(q.why)}</p><div class="mt">${link('note/'+q.id,esc(notes[q.id].title),'chip')}</div></div>`:''}
+    ${reveal?`<div id="feedback" class="panel" role="status"><h3 class="${chosen===q.answer?'good':'bad'}">${chosen===q.answer?'Correct':'Correct answer: '+'ABCD'[q.answer]}</h3><p class="mt">${fmt(q.why)}</p><div class="mt">${link('note/'+q.id,esc(notes[q.id].title),'chip')}</div>
+      <div class="actions"><button data-guess class="${session.confidence[k]==='guess'?'selected':''}">Guessed</button><button data-sure class="${session.confidence[k]==='sure'?'selected':''}">Sure</button></div></div>`:''}
     <div class="actions">
     ${end?`${i?'<button data-prev>Back</button>':''}<button data-flag>${flags[k]?'Unflag':'Flag'}</button><button data-summary>Review</button>`:''}
-    ${answered||end?`<button class="primary" data-next>${last?(end?'Review answers':'See results'):answered?'Next question':'Skip'}</button>`:''}
+    ${answered||end?`<button class="primary" data-next ${reveal&&!session.confidence[k]?'disabled':''}>${last?(end?'Review answers':'See results'):answered?'Next question':'Skip'}</button>`:''}
     </div><p class="shortcut muted mt">Press 1–4 to answer${reveal?' · Enter to continue':''}</p></section>`;
   main.querySelectorAll('[data-option]').forEach((el,j)=>el.onclick=()=>{
     if(end&&Date.now()>=end)return finish(true);
     answers[k]=j;save();showQuestion();
-    if(!end)$('[data-next]').focus();
+    if(!end)$('[data-next]')?.focus();
   });
+  if(reveal){
+    $('[data-guess]').onclick=()=>{session.confidence[k]='guess';save();showQuestion()};
+    $('[data-sure]').onclick=()=>{session.confidence[k]='sure';save();showQuestion()};
+  }
   if(end){
     if(i)$('[data-prev]').onclick=()=>move(i-1);
     $('[data-flag]').onclick=()=>{flags[k]=!flags[k];save();showQuestion()};
@@ -562,6 +629,8 @@ function finish(timeout){
     if(ok)score++;
     const h=state.history[k]??={tries:0,first:ok};
     h.tries++;h.last=ok;
+    if(ok&&session.confidence?.[k]==='guess')state.shaky[k]=true;
+    else delete state.shaky[k];
   }
   const r={mode,ids,answers,title,score,date:Date.now(),timeout};
   state.rounds.unshift(r);state.rounds.length=Math.min(20,state.rounds.length);
@@ -610,15 +679,20 @@ function flip(revealed){
   }
   main.innerHTML=`<section class="narrow">${back}${bar('Recall',deck.total-deck.queue.length+1,deck.total)}
     <div class="panel flash ${revealed?'revealed':''}">${art('chapter'+notes[c.id].domain,'flash-art')}<div class="eyebrow">Objective ${notes[c.id].objective}</div>
-    <h2>${esc(c.front)}</h2>${revealed?`<p>${esc(c.back)}</p>${link('note/'+c.id,'Open lesson','textlink')}`:'<small>Say your answer before you check.</small>'}</div>
-    <div class="actions center">${revealed?'<button data-again>Again</button><button class="primary" data-known>Got it</button>':'<button class="primary" data-flip>Reveal answer</button>'}</div></section>`;
+    <h2>${esc(c.front)}</h2>${revealed?`<p>${esc(c.back)}</p>${deck.attempt?`<p class="muted">You wrote: ${esc(deck.attempt)}</p>`:''}${link('note/'+c.id,'Open lesson','textlink')}`:`<textarea id="attempt" placeholder="Write the answer before you reveal it.">${esc(deck.attempt||'')}</textarea>`}</div>
+    <div class="actions center">${revealed?'<button data-again>Again</button><button class="primary" data-known>Got it</button>':'<button class="primary" data-flip disabled>Reveal answer</button>'}</div></section>`;
   function rate(ok){
     const stage=ok?Math.min(4,(state.recall[c.key]?.stage||0)+1):0;
     state.recall[c.key]={stage,due:Date.now()+[0,1,3,7,14][stage]*86400000};
     save();deck.queue.shift();if(ok)deck.known++;flip(false);
   }
-  if(revealed){$('[data-again]').onclick=()=>rate(false);$('[data-known]').onclick=()=>rate(true)}
-  else $('[data-flip]').onclick=()=>flip(true);
+  if(revealed){$('[data-again]').onclick=()=>{deck.attempt='';rate(false)};$('[data-known]').onclick=()=>{deck.attempt='';rate(true)}}
+  else {
+    const box=$('#attempt'), revealBtn=$('[data-flip]');
+    const sync=()=>{deck.attempt=box.value;revealBtn.disabled=box.value.trim().length<3};
+    box.oninput=sync;sync();
+    revealBtn.onclick=()=>flip(true);
+  }
 }
 function lab(index){
   if(!index||!cases[+index]){
@@ -673,11 +747,12 @@ function render(){
   clearInterval(clock);
   route=location.hash.slice(1)||'learn';
   const [view,id]=route.split('/');
-  const section=({note:'learn',score:'practice',drill:'practice',cards:'practice'})[view]||view;
+  const section=({note:'learn',pretest:'learn',score:'practice',drill:'practice',cards:'practice'})[view]||view;
   document.querySelectorAll('nav a').forEach(a=>{
     if(a.hash==='#'+section)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');
   });
   if(view==='note'&&Object.hasOwn(notes,id))readNote(id);
+  else if(view==='pretest'&&id)pretest(id);
   else if(view==='practice')practice();
   else if(view==='drill'&&id)startRound(id);
   else if(view==='score'&&state.rounds[+id])score(state.rounds[+id]);

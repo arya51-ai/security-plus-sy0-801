@@ -72,6 +72,9 @@ small,.meta{font-size:.89rem;line-height:1.45}
 .panel.flash{overflow:hidden;grid-template-columns:minmax(0,1fr);align-content:start}
 .flash .eyebrow{margin-bottom:0}
 .shortcut{font-size:.9rem}
+#today .stack{gap:8px}
+#explain,#attempt{margin-top:12px}
+.choice.selected,.panel .selected{border-color:var(--blue)}
 @media (pointer:coarse){.shortcut{display:none}}
 @media (prefers-reduced-motion:no-preference){
  .chapter{transition:transform .24s ease-out}

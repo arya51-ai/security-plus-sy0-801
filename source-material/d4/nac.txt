@@ -1,0 +1,27 @@
+Title: Microsoft Learn: Network Policy Server overview
+URL: https://learn.microsoft.com/en-us/windows-server/networking/technologies/nps/nps-top
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] This article provides an overview of the Network Policy Server (NPS) in Windows Server. You can use NPS to create and enforce organization-wide network access policies for connection request authentication and authorization. You can also configure NPS as a Remote Authentication Dial-In User Service (RADIUS) proxy. When you use NPS as a RADIUS proxy, NPS forwards connection requests to a remote NPS RADIUS server or other RADIUS servers. You can use the proxy configuration to load-balance connection requests and forward them to the correct domain for authentication and authorization. NPS is installed when you install the Network Policy and Access Services (NPAS) role in Windows Server.
+
+[E2] You can use NPS to centrally configure and manage network access authentication, authorization, and accounting. NPS offers the following features for that purpose:
+
+[E3] RADIUS server. NPS performs centralized authentication, authorization, and accounting for wireless, authenticating switch, remote access dial-up, and virtual private network (VPN) connections. When you use NPS as a RADIUS server, you configure the following components:
+
+[E4] Network access servers, such as wireless access points and VPN servers. You configure them as RADIUS clients in NPS.
+
+[E5] You can configure NPS with any combination of these features. For example, you can configure one NPS deployment as a RADIUS server for VPN connections. You can also configure that same deployment as a RADIUS proxy to forward certain connection requests. Specifically, it can forward some requests to members of a remote RADIUS server group for authentication and authorization in another domain.
+
+[E6] NPS is the Microsoft implementation of the RADIUS standard specified by the Internet Engineering Task Force (IETF) in Request for Comments (RFCs) 2865 and 2866. As a RADIUS server, NPS performs centralized connection authentication, authorization, and accounting for many types of network access. Examples of network access types include wireless, authenticating switch, dial-up, and VPN remote access, and router-to-router connections.
+
+[E7] NPS supports the use of a heterogeneous set of wireless, switch, remote access, or VPN equipment. You can use NPS with the Remote Access service, which is available in Windows Server.
+
+[E8] Internet service providers (ISPs) and organizations that maintain network access have an increased challenge. They need to manage all types of network access from a single point of administration, regardless of the type of network access equipment used. The RADIUS standard supports this functionality in both homogeneous and heterogeneous environments. RADIUS is a client-server protocol that enables network access equipment (used as RADIUS clients) to submit authentication and accounting requests to a RADIUS server.
+
+[E9] A RADIUS server has access to user account information and can check network access authentication credentials. If user credentials are authenticated and the connection attempt is authorized, the RADIUS server authorizes user access based on specified conditions. Then the RADIUS server logs the network access connection in an accounting log. The use of RADIUS allows the data for network access user authentication, authorization, and accounting to be collected and maintained in a central location, rather than on each access server.
+
+[E10] You're outsourcing your dial-up, VPN, or wireless access to a service provider. The access servers use RADIUS to authenticate and authorize connections that are made by members of your organization.
+
+[E11] You want to centralize authentication, authorization, and accounting for a heterogeneous set of access servers.
+
+[E12] As a RADIUS proxy, NPS forwards authentication and accounting messages to NPS RADIUS servers and other RADIUS servers. When you use NPS as a RADIUS proxy, it routes RADIUS messages between RADIUS clients and RADIUS servers. RADIUS clients are also called network access servers. The RADIUS servers perform user authentication, authorization, and accounting for the connection attempt.

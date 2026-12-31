@@ -1,0 +1,15 @@
+Title: Microsoft Learn: Desired State Configuration overview
+URL: https://learn.microsoft.com/en-us/powershell/dsc/overview/decisionmaker?view=dsc-1.1
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] Desired State Configuration Overview for Decision Makers - PowerShell | Microsoft Learn
+
+[E2] This document describes the business benefits of using PowerShell Desired State Configuration (DSC), and isn't a technical guide.
+
+[E3] PowerShell DSC is a configuration management platform built into Windows that is based on open standards. DSC is flexible enough to function reliably and consistently in each stage of the deployment lifecycle (development, test, pre-production, production), and during scale-out.
+
+[E4] DSC centers around configurations. A configuration is PowerShell script that describes an environment made up of computers, or nodes, with specific characteristics. These characteristics can be as simple as ensuring a specific Windows feature is enabled or as complex as deploying SharePoint.
+
+[E5] The configuration's design simplifies how they're read, stored, and updated. Configurations declare the state of target devices, rather than writing instructions for how to place devices in that state. These factors reduce the costs to learn, adopt, implement, and maintain configuration through DSC.
+
+[E6] Creating configurations means that complex deployment steps are captured as a single source of truth in a single location. Configurations make repeated deployments of a specific set of machines less error-prone. And, deployments are faster and more reliable, which enables a quick turnaround on complex deployments.

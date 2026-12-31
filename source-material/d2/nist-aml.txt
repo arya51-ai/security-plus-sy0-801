@@ -1,0 +1,4 @@
+Title: NIST AI 100-2e2025: Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations
+URL: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-2e2025.pdf
+
+PDF p. 19: Evasion attacks modify testing samples to create ADVERSARIAL EXAMPLE [38, 144, 362], which are similar to the original sample (e.g., according to certain distance metrics) but alter the model predictions to the attacker’s choices.

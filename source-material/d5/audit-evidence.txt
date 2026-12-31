@@ -1,0 +1,12 @@
+PCAOB AS 1105: Audit Evidence
+https://pcaobus.org/oversight/standards/auditing-standards/details/AS1105
+
+Audit evidence is all the information, whether obtained from audit procedures or other sources, that is used by the auditor in arriving at the conclusions on which the auditor's opinion is based.
+
+Inquiry consists of seeking information from knowledgeable persons in financial or nonfinancial roles within the company or outside the company.
+
+Inquiry of company personnel, by itself, does not provide sufficient audit evidence to reduce audit risk to an appropriately low level for a relevant assertion or to support a conclusion about the effectiveness of a control.
+
+Audit sampling is the application of an audit procedure to less than 100 percent of the items within an account balance or class of transactions for the purpose of evaluating some characteristic of the balance or class.
+
+[…] audit evidence obtained from one source is inconsistent with that obtained from another, or if the auditor has doubts about the reliability of information to be used as audit evidence, the auditor should perform the audit procedures necessary to resolve the matter and should determine the effect, if any, on other aspects of the audit.

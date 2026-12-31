@@ -1,0 +1,13 @@
+Title: Microsoft Learn: Windows Sandbox
+URL: https://learn.microsoft.com/en-us/windows/security/application-security/application-isolation/windows-sandbox/
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] The sandbox is temporary; closing it deletes all software, files, and state. Each launch provides a fresh instance. Host-installed software isn't available in the sandbox. Applications needed within the sandbox must be installed there explicitly.
+
+[E2] Starting with Windows 11, version 22H2, data persists through restarts initiated within the sandbox, useful for applications requiring a reboot.
+
+[E3] Pristine: Every time Windows Sandbox runs, it's as clean as a brand-new installation of Windows.
+
+[E4] Secure: Uses hardware-based virtualization for kernel isolation. It relies on the Microsoft hypervisor to run a separate kernel that isolates Windows Sandbox from the host.
+
+[E5] Windows Sandbox enables network connection by default. It can be disabled using the Windows Sandbox configuration file. Enabling networking can expose untrusted applications to the internal network.

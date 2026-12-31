@@ -1,0 +1,11 @@
+Title: IETF RFC 7011: Flow Record definitions
+URL: https://www.rfc-editor.org/rfc/rfc7011.txt
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] and that are used to define a Flow (i.e., are the properties common to all packets in the Flow) are termed Flow Keys. As an example, the traditional '5-tuple' Flow Key of source and destination IP address, source and destination transport port, and transport protocol, groups together all packets belonging to a single direction of communication on a single socket.
+
+[E2] A Flow Record contains information about a specific Flow that was observed at an Observation Point. A Flow Record contains measured properties of the Flow (e.g., the total number of bytes for all the Flow's packets) and usually contains characteristic properties of the Flow (e.g., source IP address).
+
+[E3] One of the essential elements in the IPFIX record format is the Template Record. Templates greatly enhance the flexibility of the record format because they allow the Collecting Process to process IPFIX Messages without necessarily knowing the interpretation of all Data Records. A Template Record contains any combination of IANA- assigned and/or enterprise-specific Information Element identifiers.
+
+[E7] - Number of packets of the Flow: packetDeltaCount [IANA-IPFIX], with a length of 4 octets

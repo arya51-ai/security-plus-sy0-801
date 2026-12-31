@@ -1,0 +1,4 @@
+Lockheed Martin: Cyber Kill Chain
+https://www.lockheedmartin.com/en-us/capabilities/cyber/cyber-kill-chain.html
+
+The seven steps of the Cyber Kill Chain® enhance visibility into an attack and enrich an analyst’s understanding of an adversary’s tactics, techniques and procedures.

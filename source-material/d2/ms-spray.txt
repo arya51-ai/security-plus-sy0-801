@@ -1,0 +1,10 @@
+Title: Password spray investigation | Microsoft Learn
+URL: https://learn.microsoft.com/en-us/security/operations/incident-response-playbook-password-spray
+
+Large number of failed sign-ins (Event ID 411)
+
+If the authentication is federated, then successful sign-ins are stored in Microsoft Entra ID. The failed sign-ins are in their Identity Provider (IDP). For more information, see AD FS troubleshooting and event logging.
+
+If the authentication type is managed–cloud-only, password hash sync (PHS), or pass-through authentication (PTA)–then successful and failed sign-ins are stored in the Microsoft Entra sign-in logs.
+
+Larger than normal log size for ADFS failed sign-ins, which can be an alert in SIEM tool).

@@ -1,0 +1,23 @@
+Title: Microsoft Learn: What is Microsoft Defender XDR?
+URL: https://learn.microsoft.com/en-us/defender-xdr/microsoft-365-defender
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] Microsoft Defender XDR is a unified pre- and post-breach enterprise defense suite that natively coordinates detection, prevention, investigation, and response across endpoints, identities, email, and applications to provide integrated protection against sophisticated attacks.
+
+[E2] With the integrated Microsoft Defender solution, security professionals can stitch together the threat signals that each of these products receive and determine the full scope and impact of the threat; how it entered the environment, what it's affected, and how it's currently impacting the organization. Microsoft Defender takes automatic action to prevent or stop the attack and self-heal affected mailboxes, endpoints, and user identities.
+
+[E3] Microsoft Defender correlates signals from Microsoft security products that you have licensed and provisioned access to.
+
+[E4] Endpoints with Defender for Endpoint - Microsoft Defender for Endpoint is a unified endpoint platform for preventative protection, post-breach detection, automated investigation, and response.
+
+[E5] Identities with Defender for Identity and Microsoft Entra ID Protection - Microsoft Defender for Identity is a cloud-based security solution that uses your on-premises Active Directory signals to identify, detect, and investigate advanced threats, compromised identities, and malicious insider actions directed at your organization. Microsoft Entra ID Protection uses the learnings Microsoft acquired from their position in organizations with Microsoft Entra ID, the consumer space with Microsoft Accounts, and in gaming with Xbox to protect your users.
+
+[E6] Help protect against attacks and coordinate defensive responses across the services through signal sharing and automated actions.
+
+[E7] Automate response to compromise by triggering self-healing for impacted assets through automated remediation.
+
+[E8] Enable security teams to perform detailed and effective threat hunting over endpoint, identity, email, and cloud app data.
+
+[E9] Automatic attack disruption - Microsoft Defender XDR correlates high-confidence signals from multiple workloads and automatically applies containment actions to stop in-progress attacks and limit lateral movement.
+
+[E10] For example, if a malicious file is detected on an endpoint protected by Defender for Endpoint, it instructs Defender for Office 365 to scan and remove the file from all email messages. The file is blocked on sight by the entire Microsoft 365 security suite.

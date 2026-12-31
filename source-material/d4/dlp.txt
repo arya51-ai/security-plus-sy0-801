@@ -1,0 +1,27 @@
+Title: Microsoft Learn: Learn about data loss prevention
+URL: https://learn.microsoft.com/en-us/purview/dlp-learn-about-dlp
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] Organizations control sensitive information like:
+
+[E2] In Microsoft Purview, you implement data loss prevention by defining and applying DLP policies. A DLP policy can help you identify, monitor, and automatically protect sensitive in Enterprise applications & devices and Inline web traffic data. DLP policies act on a variety of locations, methods of data transmission, and types of user activities.
+
+[E3] Using machine learning algorithms and other methods to detect content that matches your DLP policies
+
+[E4] Create DLP policies for Enterprise applications & devices to cover these locations.
+
+[E5] Describe the categories of sensitive information to protect
+
+[E6] DLP is just one of the Microsoft Purview tools that you use to help protect your sensitive items wherever they live or travel. You should understand the other tools in the Microsoft Purview tool set, how they interrelate, and work better together. See, Microsoft Purview tools to learn more about the information protection process.
+
+[E7] DLP policies monitor the activities that users take on sensitive items and, if the policy conditions are met, take protective actions. For example, when a user attempts a prohibited action, like copying a sensitive item to an unapproved location or sharing medical information in an email, DLP can:
+
+[E8] for data at rest, sensitive items can be locked and moved to a secure quarantine location
+
+[E9] for Teams chat, the sensitive information won't be displayed
+
+[E10] DLP monitoring and protection are native to the applications that users use every day. This helps to protect your organization's sensitive items from risky activities, even if your users are unaccustomed to data loss prevention thinking and practices. If your organization and your users are new to data loss prevention practices, the adoption of DLP might require a change to your business processes, and there will be a culture shift for your users. But, with proper planning, testing and tuning, your DLP policies protect your sensitive items while minimizing any potential business process disruptions.
+
+[E11] DLP policies can block users from performing prohibited activities, like inappropriate sharing of sensitive information via email. As you plan your DLP policies, you must identify the business processes that touch your sensitive items. The business process owners can help you identify appropriate user behaviors that should be allowed and inappropriate user behaviors that should be protected against. You should plan your policies and deploy them in simulation mode, and evaluate their impact, before running them in more restrictive modes.
+
+[E12] You can apply DLP policies to data at rest, data in use, and data in motion in locations such as:

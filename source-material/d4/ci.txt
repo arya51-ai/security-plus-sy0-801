@@ -1,0 +1,23 @@
+Title: GitLab Docs: CI/CD
+URL: https://docs.gitlab.com/ci/
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] CI/CD is a continuous method of software development, where you continuously build, test, deploy, and monitor iterative code changes.
+
+[E2] This iterative process helps reduce the chance that you develop new code based on buggy or failed previous versions. GitLab CI/CD can catch bugs early in the development cycle, and help ensure that the code deployed to production complies with your established code standards.
+
+[E3] To use GitLab CI/CD, add a file to the root of your project. The file defines the stages, jobs, and scripts that make up your CI/CD pipeline, including variables, job dependencies, and when and how each job runs.
+
+[E4] Tutorial: Create and run your first GitLab CI/CD pipeline
+
+[E5] GitLab CI/CD variables are key-value pairs you use to store and pass configuration settings and sensitive information, like passwords or API keys, to jobs in a pipeline.
+
+[E6] GitLab CI/CD expressions allow you to inject data dynamically into your pipeline configuration. The data available depends on the expression context. For example, the context allows you to access information passed into the configuration file from a parent file or when a pipeline is run.
+
+[E7] Use CI/CD variables to customize jobs by making values defined elsewhere accessible to jobs. You can hard-code CI/CD variables in your file, set them in your project settings, or generate them dynamically. You can define them for the project, group, or instance.
+
+[E8] CI/CD expressions use the syntax and are validated when you create a pipeline. You can also validate expressions in the pipeline editor before committing changes.
+
+[E9] A CI/CD component is a reusable pipeline configuration unit. Use a CI/CD component to compose an entire pipeline configuration or a small part of a larger pipeline.
+
+[E10] Reusable components help reduce duplication, improve maintainability, and promote consistency across projects. Create a component project and publish it to the CI/CD Catalog to share your component across multiple projects.

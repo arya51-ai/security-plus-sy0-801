@@ -1,0 +1,14 @@
+Title: NIST CSRC Glossary: distributed denial of service
+URL: https://csrc.nist.gov/glossary/term/distributed_denial_of_service
+
+A denial of service technique that uses numerous hosts to perform the attack.
+
+Title: NIST CSRC Glossary: spoofing
+URL: https://csrc.nist.gov/glossary/term/spoofing
+
+An attempt to gain access to a system by posing as an authorized user. Note: Impersonating, masquerading, piggybacking, and mimicking are forms of spoofing.
+
+Title: NIST CSRC Glossary: man in the middle attack
+URL: https://csrc.nist.gov/glossary/term/man_in_the_middle_attack
+
+An attack in which an attacker is positioned between two communicating parties in order to intercept and/or alter data traveling between them. In the context of authentication, the attacker would be positioned between claimant and verifier, between registrant and CSP during enrollment, or between subscriber and CSP during authenticator binding.

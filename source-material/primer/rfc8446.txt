@@ -1,0 +1,10 @@
+Title: RFC 8446 — The Transport Layer Security (TLS) Protocol Version 1.3
+URL: https://www.rfc-editor.org/rfc/rfc8446.txt
+Selected excerpts (spacing normalized).
+
+[1. Introduction]
+The primary goal of TLS is to provide a secure channel between two communicating peers; the only requirement from the underlying transport is a reliable, in-order data stream.
+
+Confidentiality: Data sent over the channel after establishment is only visible to the endpoints.
+
+Integrity: Data sent over the channel after establishment cannot be modified by attackers without detection.

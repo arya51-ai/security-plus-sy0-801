@@ -3,3 +3,12 @@
 .env.*
 *.pem
 *.key
+tools/node_modules/
+desktop/node_modules/
+desktop/dist/
+RECIPE.md
+MANIFEST.md
+source-material/comptia/
+source-material/text/CompTIA_Security_SY0-801_Exam_Objectives_2.0.txt
+source-material/frameworks/professor-messer-sy0-801-course-index.txt
+video-summaries/transcripts/

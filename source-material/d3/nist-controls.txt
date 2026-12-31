@@ -1,0 +1,1285 @@
+Title: NIST SP 800-53 Rev. 5: Security and Privacy Controls for Information Systems and Organizations
+URL: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf
+
+[PDF page 46]
+NIST SP 800-53, REV. 5
+SECURITY AND PRIVACY CONTROLS FOR INFORMATION SYSTEMS AND ORGANIZATIONS
+_________________________________________________________________________________________________
+AC-2
+ACCOUNT MANAGEMENT
+Control:
+a.
+Define and document the types of accounts allowed and specifically prohibited for use
+within the system;
+b.
+Assign account managers;
+c.
+Require [Assignment: organization-defined prerequisites and criteria] for group and role
+membership;
+d.
+Specify:
+1.
+Authorized users of the system;
+2.
+Group and role membership; and
+3.
+Access authorizations (i.e., privileges) and [Assignment: organization-defined attributes
+(as required)] for each account;
+e.
+Require approvals by [Assignment: organization-defined personnel or roles] for requests to
+create accounts;
+f.
+Create, enable, modify, disable, and remove accounts in accordance with [Assignment:
+organization-defined policy, procedures, prerequisites, and criteria];
+g.
+Monitor the use of accounts;
+h.
+Notify account managers and [Assignment: organization-defined personnel or roles] within:
+i.
+1.
+[Assignment: organization-defined time period] when accounts are no longer required;
+2.
+[Assignment: organization-defined time period] when users are terminated or
+transferred; and
+3.
+[Assignment: organization-defined time period] when system usage or need-to-know
+changes for an individual;
+Authorize access to the system based on:
+1.
+A valid access authorization;
+2.
+Intended system usage; and
+3.
+[Assignment: organization-defined attributes (as required)];
+j.
+Review accounts for compliance with account management requirements [Assignment:
+organization-defined frequency];
+k.
+Establish and implement a process for changing shared or group account authenticators (if
+deployed) when individuals are removed from the group; and
+l.
+Align account management processes with personnel termination and transfer processes.
+Discussion: Examples of system account types include individual, shared, group, system, guest,
+anonymous, emergency, developer, temporary, and service. Identification of authorized system
+users and the specification of access privileges reflect the requirements in other controls in the
+security plan. Users requiring administrative privileges on system accounts receive additional
+scrutiny by organizational personnel responsible for approving such accounts and privileged
+access, including system owner, mission or business owner, senior agency information security
+officer, or senior agency official for privacy. Types of accounts that organizations may wish to
+prohibit due to increased risk include shared, group, emergency, anonymous, temporary, and
+guest accounts.
+CHAPTER THREE
+PAGE 19
+
+[PDF page 47]
+NIST SP 800-53, REV. 5
+SECURITY AND PRIVACY CONTROLS FOR INFORMATION SYSTEMS AND ORGANIZATIONS
+_________________________________________________________________________________________________
+Where access involves personally identifiable information, security programs collaborate with
+the senior agency official for privacy to establish the specific conditions for group and role
+membership; specify authorized users, group and role membership, and access authorizations for
+each account; and create, adjust, or remove system accounts in accordance with organizational
+policies. Policies can include such information as account expiration dates or other factors that
+trigger the disabling of accounts. Organizations may choose to define access privileges or other
+attributes by account, type of account, or a combination of the two. Examples of other attributes
+required for authorizing access include restrictions on time of day, day of week, and point of
+origin. In defining other system account attributes, organizations consider system-related
+requirements and mission/business requirements. Failure to consider these factors could affect
+system availability.
+Temporary and emergency accounts are intended for short-term use. Organizations establish
+temporary accounts as part of normal account activation procedures when there is a need for
+short-term accounts without the demand for immediacy in account activation. Organizations
+establish emergency accounts in response to crisis situations and with the need for rapid account
+activation. Therefore, emergency account activation may bypass normal account authorization
+processes. Emergency and temporary accounts are not to be confused with infrequently used
+accounts, including local logon accounts used for special tasks or when network resources are
+unavailable (may also be known as accounts of last resort). Such accounts remain available and
+are not subject to automatic disabling or removal dates. Conditions for disabling or deactivating
+accounts include when shared/group, emergency, or temporary accounts are no longer required
+and when individuals are transferred or terminated. Changing shared/group authenticators when
+members leave the group is intended to ensure that former group members do not retain access
+to the shared or group account. Some types of system accounts may require specialized training.
+Related Controls: AC-3, AC-5, AC-6, AC-17, AC-18, AC-20, AC-24, AU-2, AU-12, CM-5, IA-2, IA-4,
+IA-5, IA-8, MA-3, MA-5, PE-2, PL-4, PS-2, PS-4, PS-5, PS-7, PT-2, PT-3, SC-7, SC-12, SC-13, SC-37.
+Control Enhancements:
+(1) ACCOUNT MANAGEMENT | AUTOMATED SYSTEM ACCOUNT MANAGEMENT
+Support the management of system accounts using [Assignment: organization-defined
+automated mechanisms].
+Discussion: Automated system account management includes using automated mechanisms
+to create, enable, modify, disable, and remove accounts; notify account managers when an
+account is created, enabled, modified, disabled, or removed, or when users are terminated
+or transferred; monitor system account usage; and report atypical system account usage.
+Automated mechanisms can include internal system functions and email, telephonic, and
+text messaging notifications.
+Related Controls: None.
+(2) ACCOUNT MANAGEMENT | AUTOMATED TEMPORARY AND EMERGENCY ACCOUNT MANAGEMENT
+Automatically [Selection: remove; disable] temporary and emergency accounts after
+[Assignment: organization-defined time period for each type of account].
+Discussion: Management of temporary and emergency accounts includes the removal or
+disabling of such accounts automatically after a predefined time period rather than at the
+convenience of the system administrator. Automatic removal or disabling of accounts
+provides a more consistent implementation.
+Related Controls: None.
+(3) ACCOUNT MANAGEMENT | DISABLE ACCOUNTS
+Disable accounts within [Assignment: organization-defined time period] when the
+accounts:
+CHAPTER THREE
+PAGE 20
+
+[PDF page 49]
+NIST SP 800-53, REV. 5
+SECURITY AND PRIVACY CONTROLS FOR INFORMATION SYSTEMS AND ORGANIZATIONS
+_________________________________________________________________________________________________
+Discussion: Privileged roles are organization-defined roles assigned to individuals that allow
+those individuals to perform certain security-relevant functions that ordinary users are not
+authorized to perform. Privileged roles include key management, account management,
+database administration, system and network administration, and web administration. A
+role-based access scheme organizes permitted system access and privileges into roles. In
+contrast, an attribute-based access scheme specifies allowed system access and privileges
+based on attributes.
+Related Controls: None.
+(8) ACCOUNT MANAGEMENT | DYNAMIC ACCOUNT MANAGEMENT
+Create, activate, manage, and deactivate [Assignment: organization-defined system
+accounts] dynamically.
+Discussion: Approaches for dynamically creating, activating, managing, and deactivating
+system accounts rely on automatically provisioning the accounts at runtime for entities that
+were previously unknown. Organizations plan for the dynamic management, creation,
+activation, and deactivation of system accounts by establishing trust relationships, business
+rules, and mechanisms with appropriate authorities to validate related authorizations and
+privileges.
+Related Controls: AC-16.
+(9) ACCOUNT MANAGEMENT | RESTRICTIONS ON USE OF SHARED AND GROUP ACCOUNTS
+Only permit the use of shared and group accounts that meet [Assignment: organizationdefined conditions for establishing shared and group accounts].
+Discussion: Before permitting the use of shared or group accounts, organizations consider
+the increased risk due to the lack of accountability with such accounts.
+Related Controls: None.
+(10) ACCOUNT MANAGEMENT | SHARED AND GROUP ACCOUNT CREDENTIAL CHANGE
+[Withdrawn: Incorporated into AC-2k.]
+(11) ACCOUNT MANAGEMENT | USAGE CONDITIONS
+Enforce [Assignment: organization-defined circumstances and/or usage conditions] for
+[Assignment: organization-defined system accounts].
+Discussion: Specifying and enforcing usage conditions helps to enforce the principle of least
+privilege, increase user accountability, and enable effective account monitoring. Account
+monitoring includes alerts generated if the account is used in violation of organizational
+parameters. Organizations can describe specific conditions or circumstances under which
+system accounts can be used, such as by restricting usage to certain days of the week, time
+of day, or specific durations of time.
+Related Controls: None.
+(12) ACCOUNT MANAGEMENT | ACCOUNT MONITORING FOR ATYPICAL USAGE
+(a) Monitor system accounts for [Assignment: organization-defined atypical usage]; and
+(b) Report atypical usage of system accounts to [Assignment: organization-defined
+personnel or roles].
+Discussion: Atypical usage includes accessing systems at certain times of the day or from
+locations that are not consistent with the normal usage patterns of individuals. Monitoring
+for atypical usage may reveal rogue behavior by individuals or an attack in progress. Account
+monitoring may inadvertently create privacy risks since data collected to identify atypical
+usage may reveal previously unknown information about the behavior of individuals.
+Organizations assess and document privacy risks from monitoring accounts for atypical
+CHAPTER THREE
+PAGE 22
+
+[PDF page 63]
+NIST SP 800-53, REV. 5
+SECURITY AND PRIVACY CONTROLS FOR INFORMATION SYSTEMS AND ORGANIZATIONS
+_________________________________________________________________________________________________
+(c) Ensures the content associated with the filtering metadata has successfully completed
+filtering; and
+(d) Transfers the content to the destination filter pipeline.
+Discussion: The processes transferring information between filter pipelines have minimum
+complexity and functionality to provide assurance that the processes operate correctly.
+Related Controls: None.
+References: [SP-800-160-1], [SP 800-162], [SP 800-178], [IR 8112].
+AC-5
+SEPARATION OF DUTIES
+Control:
+a.
+Identify and document [Assignment: organization-defined duties of individuals requiring
+separation]; and
+b.
+Define system access authorizations to support separation of duties.
+Discussion: Separation of duties addresses the potential for abuse of authorized privileges and
+helps to reduce the risk of malevolent activity without collusion. Separation of duties includes
+dividing mission or business functions and support functions among different individuals or roles,
+conducting system support functions with different individuals, and ensuring that security
+personnel who administer access control functions do not also administer audit functions.
+Because separation of duty violations can span systems and application domains, organizations
+consider the entirety of systems and system components when developing policy on separation
+of duties. Separation of duties is enforced through the account management activities in AC-2,
+access control mechanisms in AC-3, and identity management activities in IA-2, IA-4, and IA-12.
+Related Controls: AC-2, AC-3, AC-6, AU-9, CM-5, CM-11, CP-9, IA-2, IA-4, IA-5, IA-12, MA-3, MA-5,
+PS-2, SA-8, SA-17.
+Control Enhancements: None.
+References: None.
+AC-6
+LEAST PRIVILEGE
+Control: Employ the principle of least privilege, allowing only authorized accesses for users (or
+processes acting on behalf of users) that are necessary to accomplish assigned organizational
+tasks.
+Discussion: Organizations employ least privilege for specific duties and systems. The principle of
+least privilege is also applied to system processes, ensuring that the processes have access to
+systems and operate at privilege levels no higher than necessary to accomplish organizational
+missions or business functions. Organizations consider the creation of additional processes, roles,
+and accounts as necessary to achieve least privilege. Organizations apply least privilege to the
+development, implementation, and operation of organizational systems.
+Related Controls: AC-2, AC-3, AC-5, AC-16, CM-5, CM-11, PL-2, PM-12, SA-8, SA-15, SA-17, SC-38.
+Control Enhancements:
+(1) LEAST PRIVILEGE | AUTHORIZE ACCESS TO SECURITY FUNCTIONS
+Authorize access for [Assignment: organization-defined individuals or roles] to:
+(a) [Assignment: organization-defined security functions (deployed in hardware, software,
+and firmware)]; and
+(b) [Assignment: organization-defined security-relevant information].
+CHAPTER THREE
+PAGE 36
+
+[PDF page 64]
+NIST SP 800-53, REV. 5
+SECURITY AND PRIVACY CONTROLS FOR INFORMATION SYSTEMS AND ORGANIZATIONS
+_________________________________________________________________________________________________
+Discussion: Security functions include establishing system accounts, configuring access
+authorizations (i.e., permissions, privileges), configuring settings for events to be audited,
+and establishing intrusion detection parameters. Security-relevant information includes
+filtering rules for routers or firewalls, configuration parameters for security services,
+cryptographic key management information, and access control lists. Authorized personnel
+include security administrators, system administrators, system security officers, system
+programmers, and other privileged users.
+Related Controls: AC-17, AC-18, AC-19, AU-9, PE-2.
+(2) LEAST PRIVILEGE | NON-PRIVILEGED ACCESS FOR NONSECURITY FUNCTIONS
+Require that users of system accounts (or roles) with access to [Assignment: organizationdefined security functions or security-relevant information] use non-privileged accounts or
+roles, when accessing nonsecurity functions.
+Discussion: Requiring the use of non-privileged accounts when accessing nonsecurity
+functions limits exposure when operating from within privileged accounts or roles. The
+inclusion of roles addresses situations where organizations implement access control
+policies, such as role-based access control, and where a change of role provides the same
+degree of assurance in the change of access authorizations for the user and the processes
+acting on behalf of the user as would be provided by a change between a privileged and nonprivileged account.
+Related Controls: AC-17, AC-18, AC-19, PL-4.
+(3) LEAST PRIVILEGE | NETWORK ACCESS TO PRIVILEGED COMMANDS
+Authorize network access to [Assignment: organization-defined privileged commands]
+only for [Assignment: organization-defined compelling operational needs] and document
+the rationale for such access in the security plan for the system.
+Discussion: Network access is any access across a network connection in lieu of local access
+(i.e., user being physically present at the device).
+Related Controls: AC-17, AC-18, AC-19.
+(4) LEAST PRIVILEGE | SEPARATE PROCESSING DOMAINS
+Provide separate processing domains to enable finer-grained allocation of user privileges.
+Discussion: Providing separate processing domains for finer-grained allocation of user
+privileges includes using virtualization techniques to permit additional user privileges within
+a virtual machine while restricting privileges to other virtual machines or to the underlying
+physical machine, implementing separate physical domains, and employing hardware or
+software domain separation mechanisms.
+Related Controls: AC-4, SC-2, SC-3, SC-30, SC-32, SC-39.
+(5) LEAST PRIVILEGE | PRIVILEGED ACCOUNTS
+Restrict privileged accounts on the system to [Assignment: organization-defined personnel
+or roles].
+Discussion: Privileged accounts, including super user accounts, are typically described as
+system administrator for various types of commercial off-the-shelf operating systems.
+Restricting privileged accounts to specific personnel or roles prevents day-to-day users from
+accessing privileged information or privileged functions. Organizations may differentiate in
+the application of restricting privileged accounts between allowed privileges for local
+accounts and for domain accounts provided that they retain the ability to control system
+configurations for key parameters and as otherwise necessary to sufficiently mitigate risk.
+Related Controls: IA-2, MA-3, MA-4.
+CHAPTER THREE
+PAGE 37
+
+[PDF page 65]
+NIST SP 800-53, REV. 5
+SECURITY AND PRIVACY CONTROLS FOR INFORMATION SYSTEMS AND ORGANIZATIONS
+_________________________________________________________________________________________________
+(6) LEAST PRIVILEGE | PRIVILEGED ACCESS BY NON-ORGANIZATIONAL USERS
+Prohibit privileged access to the system by non-organizational users.
+Discussion: An organizational user is an employee or an individual considered by the
+organization to have the equivalent status of an employee. Organizational users include
+contractors, guest researchers, or individuals detailed from other organizations. A nonorganizational user is a user who is not an organizational user. Policies and procedures for
+granting equivalent status of employees to individuals include a need-to-know, citizenship,
+and the relationship to the organization.
+Related Controls: AC-18, AC-19, IA-2, IA-8.
+(7) LEAST PRIVILEGE | REVIEW OF USER PRIVILEGES
+(a) Review [Assignment: organization-defined frequency] the privileges assigned to
+[Assignment: organization-defined roles or classes of users] to validate the need for
+such privileges; and
+(b) Reassign or remove privileges, if necessary, to correctly reflect organizational mission
+and business needs.
+Discussion: The need for certain assigned user privileges may change over time to reflect
+changes in organizational mission and business functions, environments of operation,
+technologies, or threats. A periodic review of assigned user privileges is necessary to
+determine if the rationale for assigning such privileges remains valid. If the need cannot be
+revalidated, organizations take appropriate corrective actions.
+Related Controls: CA-7.
+(8) LEAST PRIVILEGE | PRIVILEGE LEVELS FOR CODE EXECUTION
+Prevent the following software from executing at higher privilege levels than users
+executing the software: [Assignment: organization-defined software].
+Discussion: In certain situations, software applications or programs need to execute with
+elevated privileges to perform required functions. However, depending on the software
+functionality and configuration, if the privileges required for execution are at a higher level
+than the privileges assigned to organizational users invoking such applications or programs,
+those users may indirectly be provided with greater privileges than assigned.
+Related Controls: None.
+(9) LEAST PRIVILEGE | LOG USE OF PRIVILEGED FUNCTIONS
+Log the execution of privileged functions.
+Discussion: The misuse of privileged functions, either intentionally or unintentionally by
+authorized users or by unauthorized external entities that have compromised system
+accounts, is a serious and ongoing concern and can have significant adverse impacts on
+organizations. Logging and analyzing the use of privileged functions is one way to detect
+such misuse and, in doing so, help mitigate the risk from insider threats and the advanced
+persistent threat.
+Related Controls: AU-2, AU-3, AU-12.
+(10) LEAST PRIVILEGE | PROHIBIT NON-PRIVILEGED USERS FROM EXECUTING PRIVILEGED FUNCTIONS
+Prevent non-privileged users from executing privileged functions.
+Discussion: Privileged functions include disabling, circumventing, or altering implemented
+security or privacy controls, establishing system accounts, performing system integrity
+checks, and administering cryptographic key management activities. Non-privileged users
+are individuals who do not possess appropriate authorizations. Privileged functions that
+require protection from non-privileged users include circumventing intrusion detection and
+CHAPTER THREE
+PAGE 38
+
+[PDF page 72]
+NIST SP 800-53, REV. 5
+SECURITY AND PRIVACY CONTROLS FOR INFORMATION SYSTEMS AND ORGANIZATIONS
+_________________________________________________________________________________________________
+d.
+Determine the following permitted attribute values or ranges for each of the established
+attributes: [Assignment: organization-defined attribute values or ranges for established
+attributes];
+e.
+Audit changes to attributes; and
+f.
+Review [Assignment: organization-defined security and privacy attributes] for applicability
+[Assignment: organization-defined frequency].
+Discussion: Information is represented internally within systems using abstractions known as
+data structures. Internal data structures can represent different types of entities, both active and
+passive. Active entities, also known as subjects, are typically associated with individuals, devices,
+or processes acting on behalf of individuals. Passive entities, also known as objects, are typically
+associated with data structures, such as records, buffers, tables, files, inter-process pipes, and
+communications ports. Security attributes, a form of metadata, are abstractions that represent
+the basic properties or characteristics of active and passive entities with respect to safeguarding
+information. Privacy attributes, which may be used independently or in conjunction with security
+attributes, represent the basic properties or characteristics of active or passive entities with
+respect to the management of personally identifiable information. Attributes can be either
+explicitly or implicitly associated with the information contained in organizational systems or
+system components.
+Attributes may be associated with active entities (i.e., subjects) that have the potential to send or
+receive information, cause information to flow among objects, or change the system state. These
+attributes may also be associated with passive entities (i.e., objects) that contain or receive
+information. The association of attributes to subjects and objects by a system is referred to as
+binding and is inclusive of setting the attribute value and the attribute type. Attributes, when
+bound to data or information, permit the enforcement of security and privacy policies for access
+control and information flow control, including data retention limits, permitted uses of
+personally identifiable information, and identification of personal information within data
+objects. Such enforcement occurs through organizational processes or system functions or
+mechanisms. The binding techniques implemented by systems affect the strength of attribute
+binding to information. Binding strength and the assurance associated with binding techniques
+play important parts in the trust that organizations have in the information flow enforcement
+process. The binding techniques affect the number and degree of additional reviews required by
+organizations. The content or assigned values of attributes can directly affect the ability of
+individuals to access organizational information.
+Organizations can define the types of attributes needed for systems to support missions or
+business functions. There are many values that can be assigned to a security attribute. By
+specifying the permitted attribute ranges and values, organizations ensure that attribute values
+are meaningful and relevant. Labeling refers to the association of attributes with the subjects
+and objects represented by the internal data structures within systems. This facilitates systembased enforcement of information security and privacy policies. Labels include classification of
+information in accordance with legal and compliance requirements (e.g., top secret, secret,
+confidential, controlled unclassified), information impact level; high value asset information,
+access authorizations, nationality; data life cycle protection (i.e., encryption and data expiration),
+personally identifiable information processing permissions, including individual consent to
+personally identifiable information processing, and contractor affiliation. A related term to
+labeling is marking. Marking refers to the association of attributes with objects in a humanreadable form and displayed on system media. Marking enables manual, procedural, or processbased enforcement of information security and privacy policies. Security and privacy labels may
+have the same value as media markings (e.g., top secret, secret, confidential). See MP-3 (Media
+Marking).
+CHAPTER THREE
+PAGE 45
+
+[PDF page 125]
+NIST SP 800-53, REV. 5
+SECURITY AND PRIVACY CONTROLS FOR INFORMATION SYSTEMS AND ORGANIZATIONS
+_________________________________________________________________________________________________
+[Withdrawn: Incorporated into CM-7(4).]
+(5) BASELINE CONFIGURATION | AUTHORIZED SOFTWARE
+[Withdrawn: Incorporated into CM-7(5).]
+(6) BASELINE CONFIGURATION | DEVELOPMENT AND TEST ENVIRONMENTS
+Maintain a baseline configuration for system development and test environments that is
+managed separately from the operational baseline configuration.
+Discussion: Establishing separate baseline configurations for development, testing, and
+operational environments protects systems from unplanned or unexpected events related to
+development and testing activities. Separate baseline configurations allow organizations to
+apply the configuration management that is most appropriate for each type of configuration.
+For example, the management of operational configurations typically emphasizes the need
+for stability, while the management of development or test configurations requires greater
+flexibility. Configurations in the test environment mirror configurations in the operational
+environment to the extent practicable so that the results of the testing are representative of
+the proposed changes to the operational systems. Separate baseline configurations do not
+necessarily require separate physical environments.
+Related Controls: CM-4, SC-3, SC-7.
+(7) BASELINE CONFIGURATION | CONFIGURE SYSTEMS AND COMPONENTS FOR HIGH-RISK AREAS
+(a) Issue [Assignment: organization-defined systems or system components] with
+[Assignment: organization-defined configurations] to individuals traveling to locations
+that the organization deems to be of significant risk; and
+(b) Apply the following controls to the systems or components when the individuals
+return from travel: [Assignment: organization-defined controls].
+Discussion: When it is known that systems or system components will be in high-risk areas
+external to the organization, additional controls may be implemented to counter the
+increased threat in such areas. For example, organizations can take actions for notebook
+computers used by individuals departing on and returning from travel. Actions include
+determining the locations that are of concern, defining the required configurations for the
+components, ensuring that components are configured as intended before travel is initiated,
+and applying controls to the components after travel is completed. Specially configured
+notebook computers include computers with sanitized hard drives, limited applications, and
+more stringent configuration settings. Controls applied to mobile devices upon return from
+travel include examining the mobile device for signs of physical tampering and purging and
+reimaging disk drives. Protecting information that resides on mobile devices is addressed in
+the MP (Media Protection) family.
+Related Controls: MP-4, MP-5.
+References: [SP 800-124], [SP 800-128].
+CM-3
+CONFIGURATION CHANGE CONTROL
+Control:
+a.
+Determine and document the types of changes to the system that are configurationcontrolled;
+b.
+Review proposed configuration-controlled changes to the system and approve or disapprove
+such changes with explicit consideration for security and privacy impact analyses;
+c.
+Document configuration change decisions associated with the system;
+d.
+Implement approved configuration-controlled changes to the system;
+CHAPTER THREE
+PAGE 98
+
+[PDF page 131]
+NIST SP 800-53, REV. 5
+SECURITY AND PRIVACY CONTROLS FOR INFORMATION SYSTEMS AND ORGANIZATIONS
+_________________________________________________________________________________________________
+products and platforms as well as instructions for configuring those products or platforms to
+meet operational requirements. Common secure configurations can be developed by a variety of
+organizations, including information technology product developers, manufacturers, vendors,
+federal agencies, consortia, academia, industry, and other organizations in the public and private
+sectors.
+Implementation of a common secure configuration may be mandated at the organization level,
+mission and business process level, system level, or at a higher level, including by a regulatory
+agency. Common secure configurations include the United States Government Configuration
+Baseline [USGCB] and security technical implementation guides (STIGs), which affect the
+implementation of CM-6 and other controls such as AC-19 and CM-7. The Security Content
+Automation Protocol (SCAP) and the defined standards within the protocol provide an effective
+method to uniquely identify, track, and control configuration settings.
+Related Controls: AC-3, AC-19, AU-2, AU-6, CA-9, CM-2, CM-3, CM-5, CM-7, CM-11, CP-7, CP-9,
+CP-10, IA-3, IA-5, PL-8, PL-9, RA-5, SA-4, SA-5, SA-8, SA-9, SC-18, SC-28, SC-43, SI-2, SI-4, SI-6.
+Control Enhancements:
+(1) CONFIGURATION SETTINGS | AUTOMATED MANAGEMENT, APPLICATION, AND VERIFICATION
+Manage, apply, and verify configuration settings for [Assignment: organization-defined
+system components] using [Assignment: organization-defined automated mechanisms].
+Discussion: Automated tools (e.g., hardening tools, baseline configuration tools) can
+improve the accuracy, consistency, and availability of configuration settings information.
+Automation can also provide data aggregation and data correlation capabilities, alerting
+mechanisms, and dashboards to support risk-based decision-making within the organization.
+Related Controls: CA-7.
+(2) CONFIGURATION SETTINGS | RESPOND TO UNAUTHORIZED CHANGES
+Take the following actions in response to unauthorized changes to [Assignment:
+organization-defined configuration settings]: [Assignment: organization-defined actions].
+Discussion: Responses to unauthorized changes to configuration settings include alerting
+designated organizational personnel, restoring established configuration settings, or—in
+extreme cases—halting affected system processing.
+Related Controls: IR-4, IR-6, SI-7.
+(3) CONFIGURATION SETTINGS | UNAUTHORIZED CHANGE DETECTION
+[Withdrawn: Incorporated into SI-7.]
+(4) CONFIGURATION SETTINGS | CONFORMANCE DEMONSTRATION
+[Withdrawn: Incorporated into CM-4.]
+References: [SP 800-70], [SP 800-126], [SP 800-128], [USGCB], [NCPR], [DOD STIG].
+CM-7
+LEAST FUNCTIONALITY
+Control:
+a.
+Configure the system to provide only [Assignment: organization-defined mission essential
+capabilities]; and
+b.
+Prohibit or restrict the use of the following functions, ports, protocols, software, and/or
+services: [Assignment: organization-defined prohibited or restricted functions, system ports,
+protocols, software, and/or services].
+CHAPTER THREE
+PAGE 104
+
+[PDF page 132]
+NIST SP 800-53, REV. 5
+SECURITY AND PRIVACY CONTROLS FOR INFORMATION SYSTEMS AND ORGANIZATIONS
+_________________________________________________________________________________________________
+Discussion: Systems provide a wide variety of functions and services. Some of the functions and
+services routinely provided by default may not be necessary to support essential organizational
+missions, functions, or operations. Additionally, it is sometimes convenient to provide multiple
+services from a single system component, but doing so increases risk over limiting the services
+provided by that single component. Where feasible, organizations limit component functionality
+to a single function per component. Organizations consider removing unused or unnecessary
+software and disabling unused or unnecessary physical and logical ports and protocols to prevent
+unauthorized connection of components, transfer of information, and tunneling. Organizations
+employ network scanning tools, intrusion detection and prevention systems, and end-point
+protection technologies, such as firewalls and host-based intrusion detection systems, to identify
+and prevent the use of prohibited functions, protocols, ports, and services. Least functionality
+can also be achieved as part of the fundamental design and development of the system (see SA8, SC-2, and SC-3).
+Related Controls: AC-3, AC-4, CM-2, CM-5, CM-6, CM-11, RA-5, SA-4, SA-5, SA-8, SA-9, SA-15, SC2, SC-3, SC-7, SC-37, SI-4.
+Control Enhancements:
+(1) LEAST FUNCTIONALITY | PERIODIC REVIEW
+(a) Review the system [Assignment: organization-defined frequency] to identify
+unnecessary and/or nonsecure functions, ports, protocols, software, and services; and
+(b) Disable or remove [Assignment: organization-defined functions, ports, protocols,
+software, and services within the system deemed to be unnecessary and/or
+nonsecure].
+Discussion: Organizations review functions, ports, protocols, and services provided by
+systems or system components to determine the functions and services that are candidates
+for elimination. Such reviews are especially important during transition periods from older
+technologies to newer technologies (e.g., transition from IPv4 to IPv6). These technology
+transitions may require implementing the older and newer technologies simultaneously
+during the transition period and returning to minimum essential functions, ports, protocols,
+and services at the earliest opportunity. Organizations can either decide the relative security
+of the function, port, protocol, and/or service or base the security decision on the
+assessment of other entities. Unsecure protocols include Bluetooth, FTP, and peer-to-peer
+networking.
+Related Controls: AC-18.
+(2) LEAST FUNCTIONALITY | PREVENT PROGRAM EXECUTION
+Prevent program execution in accordance with [Selection (one or more): [Assignment:
+organization-defined policies, rules of behavior, and/or access agreements regarding
+software program usage and restrictions]; rules authorizing the terms and conditions of
+software program usage].
+Discussion: Prevention of program execution addresses organizational policies, rules of
+behavior, and/or access agreements that restrict software usage and the terms and
+conditions imposed by the developer or manufacturer, including software licensing and
+copyrights. Restrictions include prohibiting auto-execute features, restricting roles allowed
+to approve program execution, permitting or prohibiting specific software programs, or
+restricting the number of program instances executed at the same time.
+Related Controls: CM-8, PL-4, PL-9, PM-5, PS-6.
+(3) LEAST FUNCTIONALITY | REGISTRATION COMPLIANCE
+Ensure compliance with [Assignment: organization-defined registration requirements for
+functions, ports, protocols, and services].
+CHAPTER THREE
+PAGE 105
+
+[PDF page 199]
+NIST SP 800-53, REV. 5
+SECURITY AND PRIVACY CONTROLS FOR INFORMATION SYSTEMS AND ORGANIZATIONS
+_________________________________________________________________________________________________
+MP-2
+MEDIA ACCESS
+Control: Restrict access to [Assignment: organization-defined types of digital and/or non-digital
+media] to [Assignment: organization-defined personnel or roles].
+Discussion: System media includes digital and non-digital media. Digital media includes flash
+drives, diskettes, magnetic tapes, external or removable hard disk drives (e.g., solid state,
+magnetic), compact discs, and digital versatile discs. Non-digital media includes paper and
+microfilm. Denying access to patient medical records in a community hospital unless the
+individuals seeking access to such records are authorized healthcare providers is an example of
+restricting access to non-digital media. Limiting access to the design specifications stored on
+compact discs in the media library to individuals on the system development team is an example
+of restricting access to digital media.
+Related Controls: AC-19, AU-9, CP-2, CP-9, CP-10, MA-5, MP-4, MP-6, PE-2, PE-3, SC-12, SC-13,
+SC-34, SI-12.
+Control Enhancements:
+(1) MEDIA ACCESS | AUTOMATED RESTRICTED ACCESS
+[Withdrawn: Incorporated into MP-4(2).]
+(2) MEDIA ACCESS | CRYPTOGRAPHIC PROTECTION
+[Withdrawn: Incorporated into SC-28(1).]
+References: [OMB A-130], [FIPS 199], [SP 800-111].
+MP-3
+MEDIA MARKING
+Control:
+a.
+Mark system media indicating the distribution limitations, handling caveats, and applicable
+security markings (if any) of the information; and
+b.
+Exempt [Assignment: organization-defined types of system media] from marking if the media
+remain within [Assignment: organization-defined controlled areas].
+Discussion: Security marking refers to the application or use of human-readable security
+attributes. Digital media includes diskettes, magnetic tapes, external or removable hard disk
+drives (e.g., solid state, magnetic), flash drives, compact discs, and digital versatile discs. Nondigital media includes paper and microfilm. Controlled unclassified information is defined by the
+National Archives and Records Administration along with the appropriate safeguarding and
+dissemination requirements for such information and is codified in [32 CFR 2002]. Security
+markings are generally not required for media that contains information determined by
+organizations to be in the public domain or to be publicly releasable. Some organizations may
+require markings for public information indicating that the information is publicly releasable.
+System media marking reflects applicable laws, executive orders, directives, policies, regulations,
+standards, and guidelines.
+Related Controls: AC-16, CP-9, MP-5, PE-22, SI-12.
+Control Enhancements: None.
+References: [EO 13556], [32 CFR 2002], [FIPS 199].
+MP-4
+MEDIA STORAGE
+Control:
+CHAPTER THREE
+PAGE 172
+
+[PDF page 214]
+NIST SP 800-53, REV. 5
+SECURITY AND PRIVACY CONTROLS FOR INFORMATION SYSTEMS AND ORGANIZATIONS
+_________________________________________________________________________________________________
+PE-10 EMERGENCY SHUTOFF
+Control:
+a.
+Provide the capability of shutting off power to [Assignment: organization-defined system or
+individual system components] in emergency situations;
+b.
+Place emergency shutoff switches or devices in [Assignment: organization-defined location
+by system or system component] to facilitate access for authorized personnel; and
+c.
+Protect emergency power shutoff capability from unauthorized activation.
+Discussion: Emergency power shutoff primarily applies to organizational facilities that contain
+concentrations of system resources, including data centers, mainframe computer rooms, server
+rooms, and areas with computer-controlled machinery.
+Related Controls: PE-15.
+Control Enhancements:
+(1) EMERGENCY SHUTOFF | ACCIDENTAL AND UNAUTHORIZED ACTIVATION
+[Withdrawn: Incorporated into PE-10.]
+References: None.
+PE-11 EMERGENCY POWER
+Control: Provide an uninterruptible power supply to facilitate [Selection (one or more): an
+orderly shutdown of the system; transition of the system to long-term alternate power] in the
+event of a primary power source loss.
+Discussion: An uninterruptible power supply (UPS) is an electrical system or mechanism that
+provides emergency power when there is a failure of the main power source. A UPS is typically
+used to protect computers, data centers, telecommunication equipment, or other electrical
+equipment where an unexpected power disruption could cause injuries, fatalities, serious
+mission or business disruption, or loss of data or information. A UPS differs from an emergency
+power system or backup generator in that the UPS provides near-instantaneous protection from
+unanticipated power interruptions from the main power source by providing energy stored in
+batteries, supercapacitors, or flywheels. The battery duration of a UPS is relatively short but
+provides sufficient time to start a standby power source, such as a backup generator, or properly
+shut down the system.
+Related Controls: AT-3, CP-2, CP-7.
+Control Enhancements:
+(1) EMERGENCY POWER | ALTERNATE POWER SUPPLY — MINIMAL OPERATIONAL CAPABILITY
+Provide an alternate power supply for the system that is activated [Selection: manually;
+automatically] and that can maintain minimally required operational capability in the
+event of an extended loss of the primary power source.
+Discussion: Provision of an alternate power supply with minimal operating capability can be
+satisfied by accessing a secondary commercial power supply or other external power supply.
+Related Controls: None.
+(2) EMERGENCY POWER | ALTERNATE POWER SUPPLY — SELF-CONTAINED
+Provide an alternate power supply for the system that is activated [Selection: manually;
+automatically] and that is:
+(a) Self-contained;
+CHAPTER THREE
+PAGE 187
+
+[PDF page 252]
+NIST SP 800-53, REV. 5
+SECURITY AND PRIVACY CONTROLS FOR INFORMATION SYSTEMS AND ORGANIZATIONS
+_________________________________________________________________________________________________
+in cases related to the unavailability of supervisors, illnesses, or job abandonment. Exit
+interviews are important for individuals with security clearances. The timely execution of
+termination actions is essential for individuals who have been terminated for cause. In certain
+situations, organizations consider disabling the system accounts of individuals who are being
+terminated prior to the individuals being notified.
+Related Controls: AC-2, IA-4, PE-2, PM-12, PS-6, PS-7.
+Control Enhancements:
+(1) PERSONNEL TERMINATION | POST-EMPLOYMENT REQUIREMENTS
+(a) Notify terminated individuals of applicable, legally binding post-employment
+requirements for the protection of organizational information; and
+(b) Require terminated individuals to sign an acknowledgment of post-employment
+requirements as part of the organizational termination process.
+Discussion: Organizations consult with the Office of the General Counsel regarding matters
+of post-employment requirements on terminated individuals.
+Related Controls: None.
+(2) PERSONNEL TERMINATION | AUTOMATED ACTIONS
+Use [Assignment: organization-defined automated mechanisms] to [Selection (one or
+more): notify [Assignment: organization-defined personnel or roles] of individual
+termination actions; disable access to system resources].
+Discussion: In organizations with many employees, not all personnel who need to know
+about termination actions receive the appropriate notifications, or if such notifications are
+received, they may not occur in a timely manner. Automated mechanisms can be used to
+send automatic alerts or notifications to organizational personnel or roles when individuals
+are terminated. Such automatic alerts or notifications can be conveyed in a variety of ways,
+including via telephone, electronic mail, text message, or websites. Automated mechanisms
+can also be employed to quickly and thoroughly disable access to system resources after an
+employee is terminated.
+Related Controls: None.
+References: None.
+PS-5
+PERSONNEL TRANSFER
+Control:
+a.
+Review and confirm ongoing operational need for current logical and physical access
+authorizations to systems and facilities when individuals are reassigned or transferred to
+other positions within the organization;
+b.
+Initiate [Assignment: organization-defined transfer or reassignment actions] within
+[Assignment: organization-defined time period following the formal transfer action];
+c.
+Modify access authorization as needed to correspond with any changes in operational need
+due to reassignment or transfer; and
+d.
+Notify [Assignment: organization-defined personnel or roles] within [Assignment:
+organization-defined time period].
+Discussion: Personnel transfer applies when reassignments or transfers of individuals are
+permanent or of such extended duration as to make the actions warranted. Organizations define
+actions appropriate for the types of reassignments or transfers, whether permanent or extended.
+Actions that may be required for personnel transfers or reassignments to other positions within
+CHAPTER THREE
+PAGE 225
+
+[PDF page 299]
+NIST SP 800-53, REV. 5
+SECURITY AND PRIVACY CONTROLS FOR INFORMATION SYSTEMS AND ORGANIZATIONS
+_________________________________________________________________________________________________
+Discussion: Information from external service providers regarding the specific functions,
+ports, protocols, and services used in the provision of such services can be useful when the
+need arises to understand the trade-offs involved in restricting certain functions and services
+or blocking certain ports and protocols.
+Related Controls: CM-6, CM-7.
+(3) EXTERNAL SYSTEM SERVICES | ESTABLISH AND MAINTAIN TRUST RELATIONSHIP WITH PROVIDERS
+Establish, document, and maintain trust relationships with external service providers
+based on the following requirements, properties, factors, or conditions: [Assignment:
+organization-defined security and privacy requirements, properties, factors, or conditions
+defining acceptable trust relationships].
+Discussion: Trust relationships between organizations and external service providers reflect
+the degree of confidence that the risk from using external services is at an acceptable level.
+Trust relationships can help organizations gain increased levels of confidence that service
+providers are providing adequate protection for the services rendered and can also be useful
+when conducting incident response or when planning for upgrades or obsolescence. Trust
+relationships can be complicated due to the potentially large number of entities participating
+in the consumer-provider interactions, subordinate relationships and levels of trust, and
+types of interactions between the parties. In some cases, the degree of trust is based on the
+level of control that organizations can exert on external service providers regarding the
+controls necessary for the protection of the service, information, or individual privacy and
+the evidence brought forth as to the effectiveness of the implemented controls. The level of
+control is established by the terms and conditions of the contracts or service-level
+agreements.
+Related Controls: SR-2.
+(4) EXTERNAL SYSTEM SERVICES |CONSISTENT INTERESTS OF CONSUMERS AND PROVIDERS
+Take the following actions to verify that the interests of [Assignment: organizationdefined external service providers] are consistent with and reflect organizational interests:
+[Assignment: organization-defined actions].
+Discussion: As organizations increasingly use external service providers, it is possible that
+the interests of the service providers may diverge from organizational interests. In such
+situations, simply having the required technical, management, or operational controls in
+place may not be sufficient if the providers that implement and manage those controls are
+not operating in a manner consistent with the interests of the consuming organizations.
+Actions that organizations take to address such concerns include requiring background
+checks for selected service provider personnel; examining ownership records; employing
+only trustworthy service providers, such as providers with which organizations have had
+successful trust relationships; and conducting routine, periodic, unscheduled visits to service
+provider facilities.
+Related Controls: None.
+(5) EXTERNAL SYSTEM SERVICES | PROCESSING, STORAGE, AND SERVICE LOCATION
+Restrict the location of [Selection (one or more): information processing; information or
+data; system services] to [Assignment: organization-defined locations] based on
+[Assignment: organization-defined requirements or conditions].
+Discussion: The location of information processing, information and data storage, or system
+services can have a direct impact on the ability of organizations to successfully execute their
+mission and business functions. The impact occurs when external providers control the
+location of processing, storage, or services. The criteria that external providers use for the
+selection of processing, storage, or service locations may be different from the criteria that
+organizations use. For example, organizations may desire that data or information storage
+CHAPTER THREE
+PAGE 272
+
+[PDF page 324]
+NIST SP 800-53, REV. 5
+SECURITY AND PRIVACY CONTROLS FOR INFORMATION SYSTEMS AND ORGANIZATIONS
+_________________________________________________________________________________________________
+Discussion: Organizations consider the utilization and capacity of system resources when
+managing risk associated with a denial of service due to malicious attacks. Denial-of-service
+attacks can originate from external or internal sources. System resources that are sensitive
+to denial of service include physical disk storage, memory, and CPU cycles. Techniques used
+to prevent denial-of-service attacks related to storage utilization and capacity include
+instituting disk quotas, configuring systems to automatically alert administrators when
+specific storage capacity thresholds are reached, using file compression technologies to
+maximize available storage space, and imposing separate partitions for system and user
+data.
+Related Controls: CA-7, SI-4.
+References: [SP 800-189].
+SC-6
+RESOURCE AVAILABILITY
+Control: Protect the availability of resources by allocating [Assignment: organization-defined
+resources] by [Selection (one or more): priority; quota; [Assignment: organization-defined
+controls]].
+Discussion: Priority protection prevents lower-priority processes from delaying or interfering
+with the system that services higher-priority processes. Quotas prevent users or processes from
+obtaining more than predetermined amounts of resources.
+Related Controls: SC-5.
+Control Enhancements: None.
+References: [OMB M-08-05], [DHS TIC].
+SC-7
+BOUNDARY PROTECTION
+Control:
+a.
+Monitor and control communications at the external managed interfaces to the system and
+at key internal managed interfaces within the system;
+b.
+Implement subnetworks for publicly accessible system components that are [Selection:
+physically; logically] separated from internal organizational networks; and
+c.
+Connect to external networks or systems only through managed interfaces consisting of
+boundary protection devices arranged in accordance with an organizational security and
+privacy architecture.
+Discussion: Managed interfaces include gateways, routers, firewalls, guards, network-based
+malicious code analysis, virtualization systems, or encrypted tunnels implemented within a
+security architecture. Subnetworks that are physically or logically separated from internal
+networks are referred to as demilitarized zones or DMZs. Restricting or prohibiting interfaces
+within organizational systems includes restricting external web traffic to designated web servers
+within managed interfaces, prohibiting external traffic that appears to be spoofing internal
+addresses, and prohibiting internal traffic that appears to be spoofing external addresses. [SP
+800-189] provides additional information on source address validation techniques to prevent
+ingress and egress of traffic with spoofed addresses. Commercial telecommunications services
+are provided by network components and consolidated management systems shared by
+customers. These services may also include third party-provided access lines and other service
+elements. Such services may represent sources of increased risk despite contract security
+provisions. Boundary protection may be implemented as a common control for all or part of an
+organizational network such that the boundary to be protected is greater than a system-specific
+boundary (i.e., an authorization boundary).
+CHAPTER THREE
+PAGE 297
+
+[PDF page 327]
+NIST SP 800-53, REV. 5
+SECURITY AND PRIVACY CONTROLS FOR INFORMATION SYSTEMS AND ORGANIZATIONS
+_________________________________________________________________________________________________
+incoming and outgoing communications traffic while searching for indications of internal
+threats to the security of external systems. Internal threats to external systems include
+traffic indicative of denial-of-service attacks, traffic with spoofed source addresses, and
+traffic that contains malicious code. Organizations have criteria to determine, update, and
+manage identified threats related to extrusion detection.
+Related Controls: AU-2, AU-6, SC-5, SC-38, SC-44, SI-3, SI-4.
+(10) BOUNDARY PROTECTION | PREVENT EXFILTRATION
+(a) Prevent the exfiltration of information; and
+(b) Conduct exfiltration tests [Assignment: organization-defined frequency].
+Discussion: Prevention of exfiltration applies to both the intentional and unintentional
+exfiltration of information. Techniques used to prevent the exfiltration of information from
+systems may be implemented at internal endpoints, external boundaries, and across
+managed interfaces and include adherence to protocol formats, monitoring for beaconing
+activity from systems, disconnecting external network interfaces except when explicitly
+needed, employing traffic profile analysis to detect deviations from the volume and types of
+traffic expected, call backs to command and control centers, conducting penetration testing,
+monitoring for steganography, disassembling and reassembling packet headers, and using
+data loss and data leakage prevention tools. Devices that enforce strict adherence to
+protocol formats include deep packet inspection firewalls and Extensible Markup Language
+(XML) gateways. The devices verify adherence to protocol formats and specifications at the
+application layer and identify vulnerabilities that cannot be detected by devices that operate
+at the network or transport layers. The prevention of exfiltration is similar to data loss
+prevention or data leakage prevention and is closely associated with cross-domain solutions
+and system guards that enforce information flow requirements.
+Related Controls: AC-2, CA-8, SI-3.
+(11) BOUNDARY PROTECTION | RESTRICT INCOMING COMMUNICATIONS TRAFFIC
+Only allow incoming communications from [Assignment: organization-defined authorized
+sources] to be routed to [Assignment: organization-defined authorized destinations].
+Discussion: General source address validation techniques are applied to restrict the use of
+illegal and unallocated source addresses as well as source addresses that should only be
+used within the system. The restriction of incoming communications traffic provides
+determinations that source and destination address pairs represent authorized or allowed
+communications. Determinations can be based on several factors, including the presence of
+such address pairs in the lists of authorized or allowed communications, the absence of such
+address pairs in lists of unauthorized or disallowed pairs, or meeting more general rules for
+authorized or allowed source and destination pairs. Strong authentication of network
+addresses is not possible without the use of explicit security protocols, and thus, addresses
+can often be spoofed. Further, identity-based incoming traffic restriction methods can be
+employed, including router access control lists and firewall rules.
+Related Controls: AC-3.
+(12) BOUNDARY PROTECTION | HOST-BASED PROTECTION
+Implement [Assignment: organization-defined host-based boundary protection
+mechanisms] at [Assignment: organization-defined system components].
+Discussion: Host-based boundary protection mechanisms include host-based firewalls.
+System components that employ host-based boundary protection mechanisms include
+servers, workstations, notebook computers, and mobile devices.
+Related Controls: None.
+CHAPTER THREE
+PAGE 300
+
+[PDF page 329]
+NIST SP 800-53, REV. 5
+SECURITY AND PRIVACY CONTROLS FOR INFORMATION SYSTEMS AND ORGANIZATIONS
+_________________________________________________________________________________________________
+formats and specifications at the application layer and identify vulnerabilities that cannot be
+detected by devices operating at the network or transport layers.
+Related Controls: SC-4.
+(18) BOUNDARY PROTECTION | FAIL SECURE
+Prevent systems from entering unsecure states in the event of an operational failure of a
+boundary protection device.
+Discussion: Fail secure is a condition achieved by employing mechanisms to ensure that in
+the event of operational failures of boundary protection devices at managed interfaces,
+systems do not enter into unsecure states where intended security properties no longer
+hold. Managed interfaces include routers, firewalls, and application gateways that reside on
+protected subnetworks (commonly referred to as demilitarized zones). Failures of boundary
+protection devices cannot lead to or cause information external to the devices to enter the
+devices nor can failures permit unauthorized information releases.
+Related Controls: CP-2, CP-12, SC-24.
+(19) BOUNDARY PROTECTION | BLOCK COMMUNICATION FROM NON-ORGANIZATIONALLY CONFIGURED
+HOSTS
+Block inbound and outbound communications traffic between [Assignment: organizationdefined communication clients] that are independently configured by end users and
+external service providers.
+Discussion: Communication clients independently configured by end users and external
+service providers include instant messaging clients and video conferencing software and
+applications. Traffic blocking does not apply to communication clients that are configured by
+organizations to perform authorized functions.
+Related Controls: None.
+(20) BOUNDARY PROTECTION | DYNAMIC ISOLATION AND SEGREGATION
+Provide the capability to dynamically isolate [Assignment: organization-defined system
+components] from other system components.
+Discussion: The capability to dynamically isolate certain internal system components is
+useful when it is necessary to partition or separate system components of questionable
+origin from components that possess greater trustworthiness. Component isolation reduces
+the attack surface of organizational systems. Isolating selected system components can also
+limit the damage from successful attacks when such attacks occur.
+Related Controls: None.
+(21) BOUNDARY PROTECTION | ISOLATION OF SYSTEM COMPONENTS
+Employ boundary protection mechanisms to isolate [Assignment: organization-defined
+system components] supporting [Assignment: organization-defined missions and/or
+business functions].
+Discussion: Organizations can isolate system components that perform different mission or
+business functions. Such isolation limits unauthorized information flows among system
+components and provides the opportunity to deploy greater levels of protection for selected
+system components. Isolating system components with boundary protection mechanisms
+provides the capability for increased protection of individual system components and to
+more effectively control information flows between those components. Isolating system
+components provides enhanced protection that limits the potential harm from hostile cyberattacks and errors. The degree of isolation varies depending upon the mechanisms chosen.
+Boundary protection mechanisms include routers, gateways, and firewalls that separate
+system components into physically separate networks or subnetworks; cross-domain devices
+CHAPTER THREE
+PAGE 302
+
+[PDF page 330]
+NIST SP 800-53, REV. 5
+SECURITY AND PRIVACY CONTROLS FOR INFORMATION SYSTEMS AND ORGANIZATIONS
+_________________________________________________________________________________________________
+that separate subnetworks; virtualization techniques; and the encryption of information
+flows among system components using distinct encryption keys.
+Related Controls: CA-9.
+(22) BOUNDARY PROTECTION | SEPARATE SUBNETS FOR CONNECTING TO DIFFERENT SECURITY DOMAINS
+Implement separate network addresses to connect to systems in different security
+domains.
+Discussion: The decomposition of systems into subnetworks (i.e., subnets) helps to provide
+the appropriate level of protection for network connections to different security domains
+that contain information with different security categories or classification levels.
+Related Controls: None.
+(23) BOUNDARY PROTECTION | DISABLE SENDER FEEDBACK ON PROTOCOL VALIDATION FAILURE
+Disable feedback to senders on protocol format validation failure.
+Discussion: Disabling feedback to senders when there is a failure in protocol validation
+format prevents adversaries from obtaining information that would otherwise be
+unavailable.
+Related Controls: None.
+(24) BOUNDARY PROTECTION | PERSONALLY IDENTIFIABLE INFORMATION
+For systems that process personally identifiable information:
+(a) Apply the following processing rules to data elements of personally identifiable
+information: [Assignment: organization-defined processing rules];
+(b) Monitor for permitted processing at the external interfaces to the system and at key
+internal boundaries within the system;
+(c) Document each processing exception; and
+(d) Review and remove exceptions that are no longer supported.
+Discussion: Managing the processing of personally identifiable information is an important
+aspect of protecting an individual’s privacy. Applying, monitoring for, and documenting
+exceptions to processing rules ensure that personally identifiable information is processed
+only in accordance with established privacy requirements.
+Related Controls: PT-2, SI-15.
+(25) BOUNDARY PROTECTION | UNCLASSIFIED NATIONAL SECURITY SYSTEM CONNECTIONS
+Prohibit the direct connection of [Assignment: organization-defined unclassified national
+security system] to an external network without the use of [Assignment: organizationdefined boundary protection device].
+Discussion: A direct connection is a dedicated physical or virtual connection between two or
+more systems. Organizations typically do not have complete control over external networks,
+including the Internet. Boundary protection devices (e.g., firewalls, gateways, and routers)
+mediate communications and information flows between unclassified national security
+systems and external networks.
+Related Controls: None.
+(26) BOUNDARY PROTECTION | CLASSIFIED NATIONAL SECURITY SYSTEM CONNECTIONS
+Prohibit the direct connection of a classified national security system to an external
+network without the use of [Assignment: organization-defined boundary protection
+device].
+Discussion: A direct connection is a dedicated physical or virtual connection between two or
+more systems. Organizations typically do not have complete control over external networks,
+CHAPTER THREE
+PAGE 303
+
+[PDF page 342]
+NIST SP 800-53, REV. 5
+SECURITY AND PRIVACY CONTROLS FOR INFORMATION SYSTEMS AND ORGANIZATIONS
+_________________________________________________________________________________________________
+Related Controls: None.
+(2) SESSION AUTHENTICITY | USER-INITIATED LOGOUTS AND MESSAGE DISPLAYS
+[Withdrawn: Incorporated into AC-12(1).]
+(3) SESSION AUTHENTICITY | UNIQUE SYSTEM-GENERATED SESSION IDENTIFIERS
+Generate a unique session identifier for each session with [Assignment: organizationdefined randomness requirements] and recognize only session identifiers that are systemgenerated.
+Discussion: Generating unique session identifiers curtails the ability of adversaries to reuse
+previously valid session IDs. Employing the concept of randomness in the generation of
+unique session identifiers protects against brute-force attacks to determine future session
+identifiers.
+Related Controls: AC-10, SC-12, SC-13.
+(4) SESSION AUTHENTICITY | UNIQUE SESSION IDENTIFIERS WITH RANDOMIZATION
+[Withdrawn: Incorporated into SC-23(3).]
+(5) SESSION AUTHENTICITY | ALLOWED CERTIFICATE AUTHORITIES
+Only allow the use of [Assignment: organization-defined certificate authorities] for
+verification of the establishment of protected sessions.
+Discussion: Reliance on certificate authorities for the establishment of secure sessions
+includes the use of Transport Layer Security (TLS) certificates. These certificates, after
+verification by their respective certificate authorities, facilitate the establishment of
+protected sessions between web clients and web servers.
+Related Controls: SC-12, SC-13.
+References: [SP 800-52], [SP 800-77], [SP 800-95], [SP 800-113].
+SC-24 FAIL IN KNOWN STATE
+Control: Fail to a [Assignment: organization-defined known system state] for the following
+failures on the indicated components while preserving [Assignment: organization-defined system
+state information] in failure: [Assignment: list of organization-defined types of system failures on
+organization-defined system components].
+Discussion: Failure in a known state addresses security concerns in accordance with the mission
+and business needs of organizations. Failure in a known state prevents the loss of confidentiality,
+integrity, or availability of information in the event of failures of organizational systems or system
+components. Failure in a known safe state helps to prevent systems from failing to a state that
+may cause injury to individuals or destruction to property. Preserving system state information
+facilitates system restart and return to the operational mode with less disruption of mission and
+business processes.
+Related Controls: CP-2, CP-4, CP-10, CP-12, SA-8, SC-7, SC-22, SI-13.
+Control Enhancements: None.
+References: None.
+SC-25 THIN NODES
+Control: Employ minimal functionality and information storage on the following system
+components: [Assignment: organization-defined system components].
+CHAPTER THREE
+PAGE 315
+
+[PDF page 344]
+NIST SP 800-53, REV. 5
+SECURITY AND PRIVACY CONTROLS FOR INFORMATION SYSTEMS AND ORGANIZATIONS
+_________________________________________________________________________________________________
+information and covers user information and system information. System-related information
+that requires protection includes configurations or rule sets for firewalls, intrusion detection and
+prevention systems, filtering routers, and authentication information. Organizations may employ
+different mechanisms to achieve confidentiality and integrity protections, including the use of
+cryptographic mechanisms and file share scanning. Integrity protection can be achieved, for
+example, by implementing write-once-read-many (WORM) technologies. When adequate
+protection of information at rest cannot otherwise be achieved, organizations may employ other
+controls, including frequent scanning to identify malicious code at rest and secure offline storage
+in lieu of online storage.
+Related Controls: AC-3, AC-4, AC-6, AC-19, CA-7, CM-3, CM-5, CM-6, CP-9, MP-4, MP-5, PE-3, SC8, SC-12, SC-13, SC-34, SI-3, SI-7, SI-16.
+Control Enhancements:
+(1) PROTECTION OF INFORMATION AT REST | CRYPTOGRAPHIC PROTECTION
+Implement cryptographic mechanisms to prevent unauthorized disclosure and
+modification of the following information at rest on [Assignment: organization-defined
+system components or media]: [Assignment: organization-defined information].
+Discussion: The selection of cryptographic mechanisms is based on the need to protect the
+confidentiality and integrity of organizational information. The strength of mechanism is
+commensurate with the security category or classification of the information. Organizations
+have the flexibility to encrypt information on system components or media or encrypt data
+structures, including files, records, or fields.
+Related Controls: AC-19, SC-12, SC-13.
+(2) PROTECTION OF INFORMATION AT REST | OFFLINE STORAGE
+Remove the following information from online storage and store offline in a secure
+location: [Assignment: organization-defined information].
+Discussion: Removing organizational information from online storage to offline storage
+eliminates the possibility of individuals gaining unauthorized access to the information
+through a network. Therefore, organizations may choose to move information to offline
+storage in lieu of protecting such information in online storage.
+Related Controls: None.
+(3) PROTECTION OF INFORMATION AT REST | CRYPTOGRAPHIC KEYS
+Provide protected storage for cryptographic keys [Selection: [Assignment: organizationdefined safeguards]; hardware-protected key store].
+Discussion: A Trusted Platform Module (TPM) is an example of a hardware-protected data
+store that can be used to protect cryptographic keys.
+Related Controls: SC-12, SC-13.
+References: [OMB A-130], [SP 800-56A], [SP 800-56B], [SP 800-56C], [SP 800-57-1], [SP 800-572], [SP 800-57-3], [SP 800-111], [SP 800-124].
+SC-29 HETEROGENEITY
+Control: Employ a diverse set of information technologies for the following system components
+in the implementation of the system: [Assignment: organization-defined system components].
+Discussion: Increasing the diversity of information technologies within organizational systems
+reduces the impact of potential exploitations or compromises of specific technologies. Such
+diversity protects against common mode failures, including those failures induced by supply
+chain attacks. Diversity in information technologies also reduces the likelihood that the means
+CHAPTER THREE
+PAGE 317
+
+[PDF page 345]
+NIST SP 800-53, REV. 5
+SECURITY AND PRIVACY CONTROLS FOR INFORMATION SYSTEMS AND ORGANIZATIONS
+_________________________________________________________________________________________________
+adversaries use to compromise one system component will be effective against other system
+components, thus further increasing the adversary work factor to successfully complete planned
+attacks. An increase in diversity may add complexity and management overhead that could
+ultimately lead to mistakes and unauthorized configurations.
+Related Controls: AU-9, PL-8, SC-27, SC-30, SR-3.
+Control Enhancements:
+(1) HETEROGENEITY | VIRTUALIZATION TECHNIQUES
+Employ virtualization techniques to support the deployment of a diversity of operating
+systems and applications that are changed [Assignment: organization-defined frequency].
+Discussion: While frequent changes to operating systems and applications can pose
+significant configuration management challenges, the changes can result in an increased
+work factor for adversaries to conduct successful attacks. Changing virtual operating systems
+or applications, as opposed to changing actual operating systems or applications, provides
+virtual changes that impede attacker success while reducing configuration management
+efforts. Virtualization techniques can assist in isolating untrustworthy software or software
+of dubious provenance into confined execution environments.
+Related Controls: None.
+References: None.
+SC-30 CONCEALMENT AND MISDIRECTION
+Control: Employ the following concealment and misdirection techniques for [Assignment:
+organization-defined systems] at [Assignment: organization-defined time periods] to confuse and
+mislead adversaries: [Assignment: organization-defined concealment and misdirection
+techniques].
+Discussion: Concealment and misdirection techniques can significantly reduce the targeting
+capabilities of adversaries (i.e., window of opportunity and available attack surface) to initiate
+and complete attacks. For example, virtualization techniques provide organizations with the
+ability to disguise systems, potentially reducing the likelihood of successful attacks without the
+cost of having multiple platforms. The increased use of concealment and misdirection techniques
+and methods—including randomness, uncertainty, and virtualization—may sufficiently confuse
+and mislead adversaries and subsequently increase the risk of discovery and/or exposing
+tradecraft. Concealment and misdirection techniques may provide additional time to perform
+core mission and business functions. The implementation of concealment and misdirection
+techniques may add to the complexity and management overhead required for the system.
+Related Controls: AC-6, SC-25, SC-26, SC-29, SC-44, SI-14.
+Control Enhancements:
+(1) CONCEALMENT AND MISDIRECTION | VIRTUALIZATION TECHNIQUES
+[Withdrawn: Incorporated into SC-29(1).]
+(2) CONCEALMENT AND MISDIRECTION | RANDOMNESS
+Employ [Assignment: organization-defined techniques] to introduce randomness into
+organizational operations and assets.
+Discussion: Randomness introduces increased levels of uncertainty for adversaries regarding
+the actions that organizations take to defend their systems against attacks. Such actions may
+impede the ability of adversaries to correctly target information resources of organizations
+that support critical missions or business functions. Uncertainty may also cause adversaries
+to hesitate before initiating or continuing attacks. Misdirection techniques that involve
+CHAPTER THREE
+PAGE 318
+
+[PDF page 350]
+NIST SP 800-53, REV. 5
+SECURITY AND PRIVACY CONTROLS FOR INFORMATION SYSTEMS AND ORGANIZATIONS
+_________________________________________________________________________________________________
+Discussion: SC-36 and CP-9(6) require the duplication of systems or system components in
+distributed locations. The synchronization of duplicated and redundant services and data
+helps to ensure that information contained in the distributed locations can be used in the
+mission or business functions of organizations, as needed.
+Related Controls: CP-9.
+References: [SP 800-160-2].
+SC-37 OUT-OF-BAND CHANNELS
+Control: Employ the following out-of-band channels for the physical delivery or electronic
+transmission of [Assignment: organization-defined information, system components, or devices]
+to [Assignment: organization-defined individuals or systems]: [Assignment: organization-defined
+out-of-band channels].
+Discussion: Out-of-band channels include local, non-network accesses to systems; network paths
+physically separate from network paths used for operational traffic; or non-electronic paths, such
+as the U.S. Postal Service. The use of out-of-band channels is contrasted with the use of in-band
+channels (i.e., the same channels) that carry routine operational traffic. Out-of-band channels do
+not have the same vulnerability or exposure as in-band channels. Therefore, the confidentiality,
+integrity, or availability compromises of in-band channels will not compromise or adversely affect
+the out-of-band channels. Organizations may employ out-of-band channels in the delivery or
+transmission of organizational items, including authenticators and credentials; cryptographic key
+management information; system and data backups; configuration management changes for
+hardware, firmware, or software; security updates; maintenance information; and malicious
+code protection updates.
+Related Controls: AC-2, CM-3, CM-5, CM-7, IA-2, IA-4, IA-5, MA-4, SC-12, SI-3, SI-4, SI-7.
+Control Enhancements:
+(1) OUT-OF-BAND CHANNELS | ENSURE DELIVERY AND TRANSMISSION
+Employ [Assignment: organization-defined controls] to ensure that only [Assignment:
+organization-defined individuals or systems] receive the following information, system
+components, or devices: [Assignment: organization-defined information, system
+components, or devices].
+Discussion: Techniques employed by organizations to ensure that only designated systems
+or individuals receive certain information, system components, or devices include sending
+authenticators via an approved courier service but requiring recipients to show some form
+of government-issued photographic identification as a condition of receipt.
+Related Controls: None.
+References: [SP 800-57-1], [SP 800-57-2], [SP 800-57-3].
+SC-38 OPERATIONS SECURITY
+Control: Employ the following operations security controls to protect key organizational
+information throughout the system development life cycle: [Assignment: organization-defined
+operations security controls].
+Discussion: Operations security (OPSEC) is a systematic process by which potential adversaries
+can be denied information about the capabilities and intentions of organizations by identifying,
+controlling, and protecting generally unclassified information that specifically relates to the
+planning and execution of sensitive organizational activities. The OPSEC process involves five
+steps: identification of critical information, analysis of threats, analysis of vulnerabilities,
+assessment of risks, and the application of appropriate countermeasures. OPSEC controls are
+CHAPTER THREE
+PAGE 323
+
+[PDF page 378]
+NIST SP 800-53, REV. 5
+SECURITY AND PRIVACY CONTROLS FOR INFORMATION SYSTEMS AND ORGANIZATIONS
+_________________________________________________________________________________________________
+construction of invalid input. The invalid inputs are those related to the information inputs
+defined by the organization in the base control (SI-10).
+Related Controls: None.
+(5) INFORMATION INPUT VALIDATION | RESTRICT INPUTS TO TRUSTED SOURCES AND APPROVED
+FORMATS
+Restrict the use of information inputs to [Assignment: organization-defined trusted
+sources] and/or [Assignment: organization-defined formats].
+Discussion: Restricting the use of inputs to trusted sources and in trusted formats applies
+the concept of authorized or permitted software to information inputs. Specifying known
+trusted sources for information inputs and acceptable formats for such inputs can reduce
+the probability of malicious activity. The information inputs are those defined by the
+organization in the base control (SI-10).
+Related Controls: AC-3, AC-6.
+(6) INFORMATION INPUT VALIDATION | INJECTION PREVENTION
+Prevent untrusted data injections.
+Discussion: Untrusted data injections may be prevented using a parameterized interface or
+output escaping (output encoding). Parameterized interfaces separate data from code so
+that injections of malicious or unintended data cannot change the semantics of commands
+being sent. Output escaping uses specified characters to inform the interpreter’s parser
+whether data is trusted. Prevention of untrusted data injections are with respect to the
+information inputs defined by the organization in the base control (SI-10).
+Related Controls: AC-3, AC-6.
+References: [OMB A-130].
+SI-11
+ERROR HANDLING
+Control:
+a.
+Generate error messages that provide information necessary for corrective actions without
+revealing information that could be exploited; and
+b.
+Reveal error messages only to [Assignment: organization-defined personnel or roles].
+Discussion: Organizations consider the structure and content of error messages. The extent to
+which systems can handle error conditions is guided and informed by organizational policy and
+operational requirements. Exploitable information includes stack traces and implementation
+details; erroneous logon attempts with passwords mistakenly entered as the username; mission
+or business information that can be derived from, if not stated explicitly by, the information
+recorded; and personally identifiable information, such as account numbers, social security
+numbers, and credit card numbers. Error messages may also provide a covert channel for
+transmitting information.
+Related Controls: AU-2, AU-3, SC-31, SI-2, SI-15.
+Control Enhancements: None.
+References: None.
+SI-12
+INFORMATION MANAGEMENT AND RETENTION
+Control: Manage and retain information within the system and information output from the
+system in accordance with applicable laws, executive orders, directives, regulations, policies,
+standards, guidelines and operational requirements.
+CHAPTER THREE
+PAGE 351
+
+[PDF page 379]
+NIST SP 800-53, REV. 5
+SECURITY AND PRIVACY CONTROLS FOR INFORMATION SYSTEMS AND ORGANIZATIONS
+_________________________________________________________________________________________________
+Discussion: Information management and retention requirements cover the full life cycle of
+information, in some cases extending beyond system disposal. Information to be retained may
+also include policies, procedures, plans, reports, data output from control implementation, and
+other types of administrative information. The National Archives and Records Administration
+(NARA) provides federal policy and guidance on records retention and schedules. If organizations
+have a records management office, consider coordinating with records management personnel.
+Records produced from the output of implemented controls that may require management and
+retention include, but are not limited to: All XX-1, AC-6(9), AT-4, AU-12, CA-2, CA-3, CA-5, CA-6,
+CA-7, CA-8, CA-9, CM-2, CM-3, CM-4, CM-6, CM-8, CM-9, CM-12, CM-13, CP-2, IR-6, IR-8, MA-2,
+MA-4, PE-2, PE-8, PE-16, PE-17, PL-2, PL-4, PL-7, PL-8, PM-5, PM-8, PM-9, PM-18, PM-21, PM-27,
+PM-28, PM-30, PM-31, PS-2, PS-6, PS-7, PT-2, PT-3, PT-7, RA-2, RA-3, RA-5, RA-8, SA-4, SA-5, SA-8,
+SA-10, SI-4, SR-2, SR-4, SR-8.
+Related Controls: All XX-1 Controls, AC-16, AU-5, AU-11, CA-2, CA-3, CA-5, CA-6, CA-7, CA-9, CM5, CM-9, CP-2, IR-8, MP-2, MP-3, MP-4, MP-6, PL-2, PL-4, PM-4, PM-8, PM-9, PS-2, PS-6, PT-2, PT3, RA-2, RA-3, SA-5, SA-8, SR-2.
+Control Enhancements:
+(1) INFORMATION MANAGEMENT AND RETENTION | LIMIT PERSONALLY IDENTIFIABLE INFORMATION
+ELEMENTS
+Limit personally identifiable information being processed in the information life cycle to
+the following elements of personally identifiable information: [Assignment: organizationdefined elements of personally identifiable information].
+Discussion: Limiting the use of personally identifiable information throughout the
+information life cycle when the information is not needed for operational purposes helps to
+reduce the level of privacy risk created by a system. The information life cycle includes
+information creation, collection, use, processing, storage, maintenance, dissemination,
+disclosure, and disposition. Risk assessments as well as applicable laws, regulations, and
+policies can provide useful inputs to determining which elements of personally identifiable
+information may create risk.
+Related Controls: PM-25.
+(2) INFORMATION MANAGEMENT AND RETENTION | MINIMIZE PERSONALLY IDENTIFIABLE
+INFORMATION IN TESTING, TRAINING, AND RESEARCH
+Use the following techniques to minimize the use of personally identifiable information for
+research, testing, or training: [Assignment: organization-defined techniques].
+Discussion: Organizations can minimize the risk to an individual’s privacy by employing
+techniques such as de-identification or synthetic data. Limiting the use of personally
+identifiable information throughout the information life cycle when the information is not
+needed for research, testing, or training helps reduce the level of privacy risk created by a
+system. Risk assessments as well as applicable laws, regulations, and policies can provide
+useful inputs to determining the techniques to use and when to use them.
+Related Controls: PM-22, PM-25, SI-19.
+(3) INFORMATION MANAGEMENT AND RETENTION | INFORMATION DISPOSAL
+Use the following techniques to dispose of, destroy, or erase information following the
+retention period: [Assignment: organization-defined techniques].
+Discussion: Organizations can minimize both security and privacy risks by disposing of
+information when it is no longer needed. The disposal or destruction of information applies
+to originals as well as copies and archived records, including system logs that may contain
+personally identifiable information.
+CHAPTER THREE
+PAGE 352

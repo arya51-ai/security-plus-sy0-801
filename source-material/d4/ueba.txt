@@ -1,0 +1,27 @@
+Title: Microsoft Learn: Identify threats with user and entity behavior analytics
+URL: https://learn.microsoft.com/en-us/azure/sentinel/identify-threats-with-entity-behavior-analytics
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] Detecting anomalous behavior within an organization is often complex and time-consuming. Microsoft Sentinel's User and Entity Behavior Analytics (UEBA) simplifies this challenge by continuously learning from your data to surface meaningful anomalies that help analysts detect and investigate potential threats more effectively.
+
+[E2] This article explains what Microsoft Sentinel User and Entity Behavior Analytics (UEBA) is, how it works, how to onboard to it, and how to use UEBA to detect and investigate anomalies to enhance your threat detection capabilities.
+
+[E3] Microsoft Sentinel UEBA uses machine learning to build dynamic behavioral profiles for users, hosts, IP addresses, applications, and other entities. It then detects anomalies by comparing current activity to established baselines, helping security teams identify threats such as compromised accounts, insider attacks, and lateral movement.
+
+[E4] Peer group analysis and blast radius evaluation to assess the impact of anomalous activity
+
+[E5] UEBA assigns risk scores to anomalous behaviors, taking into account the associated entities, severity of the anomaly, and context, including:
+
+[E6] For more information about UEBA tables, see Investigate anomalies using UEBA data.
+
+[E7] For more information about which anomalies UEBA detects, see Anomalies detected by the Microsoft Sentinel machine learning engine.
+
+[E8] Enable UEBA to create behavior profiles and detect anomalies
+
+[E9] Install the UEBA Essentials solution, a collection of dozens of pre-built hunting queries curated and maintained by Microsoft security experts. The solution includes multi-cloud anomaly detection queries across Azure, Amazon Web Services (AWS), Google Cloud Platform (GCP), and Okta. Installing the solution helps you get started quickly with threat hunting and investigations using UEBA data, instead of building these detection capabilities from scratch.
+
+[E10] Microsoft Sentinel stores UEBA insights across several tables, each optimized for a different purpose. Analysts commonly correlate data across these tables to investigate anomalous behavior end to end.
+
+[E11] BehaviorAnalytics Enriched behavioral data with geolocation and threat intelligence Contains deviations from baseline with prioritization scores. Data depends on enabled connectors (Entra ID, AWS, GCP, Okta, and so on).
+
+[E12] UserPeerAnalytics Dynamically calculated peer groups for behavioral baselines Ranks top 20 peers based on security group membership, mailing lists, and other associations. Uses TF-IDF (term frequency–inverse document frequency) algorithm (smaller groups carry higher weight).

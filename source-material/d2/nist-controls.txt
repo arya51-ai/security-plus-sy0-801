@@ -1,0 +1,44 @@
+Title: NIST SP 800-53 Rev. 5: Security and Privacy Controls for Information Systems and Organizations
+URL: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-53r5.pdf
+
+PDF p. 46: Establish and implement a process for changing shared or group account authenticators (if deployed) when individuals are removed from the group;
+
+PDF p. 47: Changing shared/group authenticators when members leave the group is intended to ensure that former group members do not retain access to the shared or group account.
+
+PDF p. 49: Discussion: Before permitting the use of shared or group accounts, organizations consider the increased risk due to the lack of accountability with such accounts.
+
+PDF p. 50: Control Enhancements: (1) ACCESS ENFORCEMENT |RESTRICTED ACCESS TO PRIVILEGED FUNCTIONS [Withdrawn: Incorporated into AC-6.] (2) ACCESS ENFORCEMENT |DUAL AUTHORIZATION Enforce dual authorization for [Assignment: organization-defined privileged commands and/or other organization-defined actions].
+
+PDF p. 63: Discussion: Organizations employ least privilege for specific duties and systems.
+
+PDF p. 74: To mitigate the risk of unauthorized exposure of information (e.g., shoulder surfing), the outputs display full attribute values when unmasked by the subscriber.
+
+PDF p. 88: Social engineering includes phishing, pretexting, impersonation, baiting, quid pro quo, thread-jacking, social media exploitation, and tailgating.
+
+PDF p. 101: Protect audit information and audit logging tools from unauthorized access, modification, and deletion;
+
+PDF p. 121: Social engineering-based attacks include interactions via email, telephone, shoulder surfing, or personal conversations.
+
+PDF p. 133: Discussion: Unauthorized software programs can be limited to specific versions or from a specific source.
+
+PDF p. 133: The concept of prohibiting the execution of unauthorized software may also be applied to user actions, system ports and protocols, IP addresses/ranges, websites, and MAC addresses.
+
+PDF p. 136: (a) Detect the presence of unauthorized hardware, software, and firmware components within the system using [Assignment: organization-defined automated mechanisms] [Assignment: organization-defined frequency]; and (b) Take the following actions when unauthorized components are detected: [Selection (one or more): disable network access by such components; isolate the components; notify [Assignment: organization-defined personnel or roles]].
+
+PDF p. 136: Automated mechanisms may also be used to prevent the connection of unauthorized components (see CM-7(9)).
+
+PDF p. 140: Discussion: Organizations enforce and monitor compliance with software installation policies using automated mechanisms to more quickly detect and respond to unauthorized software installation which can be an indicator of an internal or external hostile attack.
+
+PDF p. 170: For some types of systems, such as desktops or notebooks with relatively large monitors, the threat (referred to as shoulder surfing) may be significant.
+
+PDF p. 209: (8) PHYSICAL ACCESS CONTROL |ACCESS CONTROL VESTIBULES Employ access control vestibules at [Assignment: organization-defined locations within the facility].
+
+PDF p. 210: This activity, also known as piggybacking or tailgating, results in unauthorized access to the facility.
+
+PDF p. 210: PE-5 ACCESS CONTROL FOR OUTPUT DEVICES Control: Control physical access to output from [Assignment: organization-defined output devices] to prevent unauthorized individuals from obtaining the output.
+
+PDF p. 211: Control Enhancements: (1) MONITORING PHYSICAL ACCESS |INTRUSION ALARMS AND SURVEILLANCE EQUIPMENT Monitor physical access to the facility where the system resides using physical intrusion alarms and surveillance equipment.
+
+PDF p. 211: Discussion: Physical intrusion alarms can be employed to alert security personnel when unauthorized access to the facility is attempted.
+
+PDF p. 211: Physical intrusion alarms can include different types of sensor devices, such as motion sensors, contact sensors, and broken glass sensors.

@@ -1,0 +1,15 @@
+Title: CISA: #StopRansomware Guide
+URL: https://www.cisa.gov/stopransomware/ransomware-guide
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] A ransomware infection may be evidence of a previous, unresolved network compromise. For example, many ransomware infections are the result of existing malware infections, such as QakBot, Bumblebee, and Emotet.
+
+[E2] Determine which systems were impacted, and immediately isolate them.
+
+[E3] Note: This step will prevent your organization from maintaining ransomware infection artifacts and potential evidence stored in volatile memory. It should be carried out only if it is not possible to temporarily shut down the network or disconnect affected hosts from the network using other means.
+
+[E4] Prioritize restoration and recovery based on a predefined critical asset list that includes information systems critical for health and safety, revenue generation, or other critical services, as well as systems they depend on.
+
+[E5] Examine existing organizational detection or prevention systems (e.g., antivirus, EDR, IDS, Intrusion Prevention System) and logs. Doing so can highlight evidence of additional systems or malware involved in earlier stages of the attack.
+
+[E8] Preserve evidence that is highly volatile in nature—or limited in retention—to prevent loss or tampering (e.g., system memory, Windows Security logs, data in firewall log buffers).

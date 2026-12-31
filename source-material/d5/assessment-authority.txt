@@ -1,0 +1,29 @@
+NIST SP 800-115: Technical Guide to Information Security Testing and Assessment (governance excerpts only)
+https://nvlpubs.nist.gov/nistpubs/legacy/SP/nistspecialpublication800-115.pdf
+
+[PDF page 51]
+If the organization does not control part or all of its network, such as having a portion of its systems housed on a third party’s network, the owner of the other network usually must also consent in writing to the assessment plan.
+
+[PDF page 52]
+Data handling requirements should be addressed in the assessment plan, including:
+
+Storage of organizational data during the assessment on the assessors’ systems, including physical security of the systems, passwords, and data encryption
+
+Data storage upon conclusion of the assessment, to meet long-term storage requirements or vulnerability tracking
+
+Transmission of data during or after the assessment across internal or external networks (e.g., the Internet)
+
+Removal of data from systems upon conclusion of the assessment—in particular, for third-party assessments that include references to specific requirements set forth by the governing organization’s policies or procedures.
+
+[PDF page 55]
+The extent to which assessment activities should be suspended varies based on the organization and the type of incident, but in many cases the only activities suspended are those involving the systems directly involved in the incident.
+
+[PDF page 69, Appendix B, reporting and signature page]
+Details reporting requirements and the report deliverables expected to be provided throughout the testing process and at its conclusion. Minimum information to be provided in each report (e.g., vulnerabilities and recommended mitigation techniques) and the frequency with which the reports will be delivered (e.g., daily status reports) should be included.
+
+[…] management (CSO, CISO, CIO, etc.) should sign the ROE stating that they understand the test’s scope […]
+
+NIST CSRC Glossary: Rules of Engagement (ROE)
+https://csrc.nist.gov/glossary/term/rules%5Fof%5Fengagement
+
+Detailed guidelines and constraints regarding the execution of information security testing. The ROE is established before the start of a security test, and gives the test team authority to conduct defined activities without the need for additional permissions.

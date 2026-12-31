@@ -1,0 +1,8 @@
+Title: LLM03:2025 Supply Chain - OWASP Gen AI Security Project
+URL: https://genai.owasp.org/llmrisk/llm032025-supply-chain/
+
+These external elements can be manipulated through tampering or poisoning attacks.
+
+Maintain an up-to-date inventory of components using a Software Bill of Materials (SBOM) to ensure you have an up-to-date, accurate, and signed inventory, preventing tampering with deployed packages. SBOMs can be used to detect and alert for new, zero-date vulnerabilities quickly. AI BOMs and ML SBOMs are an emerging area and you should evaluate options starting with OWASP CycloneDX
+
+Only use models from verifiable sources and use third-party model integrity checks with signing and file hashes to compensate for the lack of strong model provenance. Similarly, use code signing for externally supplied code.

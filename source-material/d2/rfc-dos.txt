@@ -1,0 +1,6 @@
+Title: RFC 4732: Internet Denial-of-Service Considerations
+URL: https://www.rfc-editor.org/rfc/rfc4732.txt
+
+We note that in principle it is not possible to distinguish between a sufficiently subtle DoS attack and a flash crowd (where unexpected heavy but non-malicious traffic has the same effect as a DoS attack).
+
+However, it is also important to note that not all DoS problems are malicious. Failed links, flash crowds, misconfigured bots, and numerous other causes can result in resource exhaustion problems, and so the overall goal should be to be robust to all forms of overload.

@@ -1,0 +1,356 @@
+Title: NIST SP 800-204: Security Strategies for Microservices-based Application Systems
+URL: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-204.pdf
+
+[PDF page 11]
+NIST SP 800-204
+2
+SECURITY STRATEGIES FOR
+MICROSERVICES-BASED APPLICATION SYSTEMS
+Microservices-based Application Systems: Technology Background
+In this section, the technology behind the development and deployment of a microservices-based
+application system will be described using the underlying design drivers or principles, the
+artifacts that constitute the building blocks, and the different ways the building blocks can be
+configured to produce different deployment options. This is not meant to be a comprehensive
+description of the technology but provides sufficient information about components and concepts
+to facilitate the identification of security threats and the development of secure implementation
+strategies for a microservices-based application system.
+2.1
+Microservices: A Conceptual View
+A microservices-based application system consists of multiple components (microservices) that
+communicate with each other through synchronous remote procedure calls or an asynchronous
+messaging system. Each microservice typically implements one (rarely more) distinct business
+process or functionality (e.g., storing customer details, storing and displaying a product catalog,
+customer order processing etc.). Each microservice is a mini-application that has its own
+business logic and various adapters for carrying out functions such as database access and
+messaging. Some microservices would expose a Representational State Transfer (REST)ful API
+[1] that is consumed by other microservices or by the application’s clients [2]. Other
+microservices might implement a web User Interface (UI). At runtime, a microservice instance
+may be configured to run as a process in an application server, in a virtual machine (VM), or in a
+container.
+Though a microservices-based application can be implemented purely as an enterprise
+application and not as a cloud service, it is often identified as a cloud-native application with a
+service-based architecture, application programming interface (API)-driven communications,
+container-based infrastructure, and a bias for DevOps (Combination of Development and
+Operations) processes such as continuous improvement, agile development, continuous delivery,
+and collaborative development among developers, quality assurance teams, security
+professionals, IT operations, and line-of-business stakeholders [3]. Part of the reason for this
+perspective is due to the fact that on-premises software development and deployment relies on a
+server-centric infrastructure with tightly integrated application modules rather than on loosely
+coupled, services-based architectures with API-based communications.
+2.2
+Microservices: Design Principles
+The design of a microservice is based on the following drivers [4]:
+•
+•
+•
+Each microservice must be managed, replicated, scaled, upgraded, and deployed
+independently of other microservices.
+Each microservice must have a single function and operate in a bounded context (i.e.,
+have limited responsibility and dependence on other services).
+All microservices should be designed for constant failure and recovery and must
+therefore be as stateless as possible.
+3
+
+[PDF page 12]
+NIST SP 800-204
+•
+SECURITY STRATEGIES FOR
+MICROSERVICES-BASED APPLICATION SYSTEMS
+One should reuse existing trusted services (e.g., databases, caches, directories) for state
+management.
+These drivers, in turn, result in the following design principles for a microservice:
+•
+•
+•
+•
+•
+•
+•
+2.3
+Autonomy,
+Loose coupling,
+Re-use,
+Composability,
+Fault tolerance,
+Discoverability, and
+APIs alignment with business processes.
+Business Drivers
+Though the business drivers for deployment of microservices-based application systems are only
+marginally related to the theme of this document, it is useful to identify and state those that are
+relevant from the point of view of user and organizational behavior [5]:
+•
+•
+•
+2.4
+Ubiquitous access: users want access to applications from multiple client devices (e.g.,
+browsers, mobile devices).
+Scalability: applications must be highly scalable to maintain availability in the face of an
+increasing number of users and/or increased rate of usage from the existing user base.
+Agile development: organizations want frequent updates to quickly respond to
+organizational (process and structural) changes and market demands.
+Building Blocks
+Microservices-based applications (e.g., distributed enterprise or web applications [1]) are built
+using an architectural style or design pattern that is not restricted to any specific technology and
+is comprised of small independent entities (end points) that communicate with each other using
+lightweight mechanisms. These end points are implemented using well-defined APIs. There are
+several types of API endpoints, such as Simple Object Access Protocol (SOAP) or REST (
+Hypertext Transfer Protocol (HTTP) protocol). Each of the small independent entities provides a
+distinct business capability called a “service” and may have its own data store or repository.
+Access to these services is provided by various platforms or client types, such as web browsers
+or mobile devices, using a component called the “client.” Together, the component services and
+the client form the complete microservices-based application system. The services in such a
+system may be classified as:
+•
+•
+Application-functionality services.
+Infrastructure services (called “core features” in this document) implemented either as
+stand-alone features or bundled into architectural frameworks (e.g., API gateway, service
+mesh). These include, but are not limited to, authentication and authorization, service
+registration and discovery, and security monitoring.
+4
+
+[PDF page 15]
+NIST SP 800-204
+SECURITY STRATEGIES FOR
+MICROSERVICES-BASED APPLICATION SYSTEMS
+Language), which was developed for microservice interface definition and publication. HTTP is
+a blocking type of communication wherein the client that initiates a request can continue its task
+only when it receives a response.
+Publish-Subscribe: This pattern is used when microservices need to collaborate for the
+realization of a complex business process or transaction. This is also called a business domain
+event-driven approach or domain event subscription approach. In this pattern, a microservice
+registers itself or subscribes to business domain events (e.g., interested in specific information or
+being able to handle certain requests), which are published to a message broker through an eventbus interface. These microservices are built using event-driven APIs and use asynchronous
+messaging protocols, such as Message Queuing Telemetry Transport (MQTT), Advanced
+Message Queuing Protocol (AMQP), and Kafka Messaging, which enable support for
+notifications and subscriptions. In asynchronous protocols, the message sender does not typically
+wait for a response but simply sends the message to a message agent (e.g., RabbitMQ queue).
+One of the use cases for this approach is the propagation of data updates to multiple
+microservices based on certain events [8].
+2.6
+Microservices: State of the Practice Core Features
+The criticality of the communication infrastructure in a microservices-based application
+environment calls for several sophisticated capabilities to be provided as core features in many
+deployments. As already stated, many of these features can be implemented either stand-alone or
+bundled together in architectural frameworks such as an API gateway or service mesh. Even
+within the API gateway, these features can be implemented through service composition or direct
+implementation within the code base. These features include but are not limited to
+authentication, access control, service discovery, load balancing, response caching, applicationaware health checks, and monitoring [2]. A brief description of these features [5] includes:
+•
+•
+•
+Authentication and access control: Authentication and access policy may vary depending
+on the type of APIs exposed by microservices—some may be public APIs; some may be
+private APIs; and some may be partner APIs, which are available only for business
+partners.
+Service Discovery: In legacy distributed systems, there are multiple services configured
+to operate at designated locations (IP address and port number). In the microservicesbased application, the following scenario exists and calls for a robust service discovery
+mechanism:
+a) There are a substantial number of services and many instances associated with each
+service with dynamically changing locations.
+b) Each of the microservices may be implemented in VMs or as containers, which may
+be assigned dynamic IP addresses, especially when they are hosted in an
+Infrastructure as a Service (IAAS) or Software as a Service (SAAS) cloud service.
+c) The number of instances associated with a service can vary based on the load
+fluctuations using features such as autoscaling.
+Security monitoring and analytics – To detect attacks and identify factors for degradation
+of services (which may impact availability), it is necessary to monitor network traffic into
+7
+
+[PDF page 17]
+NIST SP 800-204
+SECURITY STRATEGIES FOR
+MICROSERVICES-BASED APPLICATION SYSTEMS
+operating scenarios is not fully known. Once sufficient data is gathered about its
+operating characteristics, then all of the requests can be proxied to the new version of the
+microservice.
+2.7
+Microservices: Architectural Frameworks
+The two main architectural frameworks for bundling or packaging core features that primarily
+ensure reliable, resilient, and secure communication in a microservices-based application are:
+• API gateway, augmented with or without micro gateways; and
+• Service mesh.
+The role of these frameworks in the operating environment of a microservices-based
+application system are given in Table 2 [4]:
+Table 2: Role of Architectural Frameworks in Microservices Operations
+Architectural Framework
+Role in the Overall Architecture
+API gateway, augmented with or without
+micro gateways
+Used for controlling north-south and east-west traffic
+Service mesh
+Deployed for purely east-west traffic when
+microservices are implemented using containers but
+can also be used in situations where microservices
+are housed in VMs or application servers.
+Typical functions in both architectural frameworks include: service discovery, load balancing,
+failure detection, failure response, and attack monitoring.
+2.7.1
+API Gateway
+The API gateway is a popular architectural framework for microservices-based application
+systems. Unlike a monolithic application where the endpoint may be a single server, a
+microservices-based application consists of multiple fine-grained endpoints. Hence, it makes
+sense to provide a single entry point for all clients to multiple component microservices of the
+application. Another situation where an API gateway is deployed is to act as a front-end (that
+matches the legacy enterprise software) to back-end services when an organization is migrating
+from a monolithic enterprise application by gradually replacing its components with independent
+microservices over time. Direct communication of clients to multiple endpoints results in too
+many point-to-point connections.
+The primary function of the API gateway is to always route inbound requests to the correct
+down-stream services, optionally perform protocol translation (i.e., translation between web
+protocols, such as HTTP and WebSocket, and web-unfriendly protocols that are used internally,
+such as AMQP and Thrift binary RPC) and sometimes compose requests. In some rare instances,
+they are used as part of a Backend for Frontend (BFF), thus enabling support for clients with
+different form factors (e.g., browser, mobile device). All requests from clients first go through
+9
+
+[PDF page 19]
+NIST SP 800-204
+SECURITY STRATEGIES FOR
+MICROSERVICES-BASED APPLICATION SYSTEMS
+ways the security policies can be encoded and input in a gateway. One approach is to encode
+policies using JSON format and input them through a graphical policy management interface.
+The microgateway should contain policies for both application requests and responses. When
+policies and their enforcement are implemented as a container, they are immutable and thus
+provide a degree of protection against accidental and unintended modifications which may result
+in security breaches or conflicts. In other words, these types of modifications are prevented when
+the microgateway is implemented as a container since any security policy update will require
+redeployment of the microgateway. It is essential that the microgateway deployed for any
+microservice instance communicate with service registry and monitoring modules to keep track
+of the operational status of the microservice it is designed to protect.
+2.7.2
+Service Mesh
+A service mesh is a dedicated infrastructure layer that facilitates service-to-service
+communication through service discovery, routing and internal load balancing, traffic
+configuration, encryption, authentication and authorization, metrics, and monitoring. It provides
+the capability to declaratively define network behavior, node identity, and traffic flow through
+policy in an environment of changing network topology due to service instances coming and
+going offline and continuously being relocated. It can be looked upon as a networking model
+that sits at a layer of abstraction above the transport layer of the Open System Interconnection
+(OSI) model (e.g., Transport Control Protocol/Internet Protocol (TCP/IP)) and addresses the
+service’s session layer (Layer 5 of the OSI model) concerns [11]. However, fine-grained
+authorization may still need to be performed at the microservice since that is the only entity
+that has the full knowledge of the business logic. A service mesh conceptually has two
+modules—the data plane and the control plane. The data plane carries the application request
+traffic between service instances through service-specific proxies. The control plane configures
+the data plane, provides a point of aggregation for telemetry, and provides APIs for modifying
+the behavior of the network through various features, such as load balancing, circuit breaking,
+or rate limiting.
+Service meshes create a small proxy server instance for each service within a microservices
+application. This specialized proxy car is sometimes called a “sidecar proxy” in service mesh
+parlance [12]. The sidecar proxy forms the data plane, while the runtime operations needed for
+enforcing security (access control, communication-related) are enabled by injecting policies
+(e.g., access control policies) into the sidecar proxy from the control plane. This also provides
+the flexibility to dynamically change policies without modifying the microservices code.
+2.8
+Comparison with Monolithic Architecture
+To fully compare the microservice architecture with the monolithic architecture used for all
+legacy applications, it is necessary to compare the features of applications developed using these
+architectural styles as well as provide an example of an application under both architectures for a
+specific business process. A detailed discussion involving these aspects is provided in Appendix
+A.
+11
+
+[PDF page 20]
+NIST SP 800-204
+2.9
+SECURITY STRATEGIES FOR
+MICROSERVICES-BASED APPLICATION SYSTEMS
+Comparison with Service-Oriented Architecture (SOA)
+The architectural style of microservices shares many similarities with service-oriented
+architecture (SOA) due to the following common technical concepts [13]:
+•
+•
+•
+Services: The application system provides its various functionalities through selfcontained entities or artifacts called services that may have other attributes such as being
+visible or discoverable, stateless, reusable, composable, or have technological-diversity.
+Interoperability: A service can call any other service using artifacts such as an enterprise
+service bus (ESB) in the case of SOA or through a remote procedural call (RPC) across a
+network as in the case of a microservices environment.
+Loose coupling: There is minimal dependency between services such that the change in
+one service does not require a change in another service.
+In spite of the three common technical concepts described above, technical opinion on the
+relationship between an SOA and microservices environment falls along the following three lines
+[13]:
+•
+•
+•
+Microservices are a separate architectural style,
+Microservices represent one SOA pattern, and
+A microservice is a refined SOA.
+The most prevalent opinion is that the differences between SOA and microservices do not
+concern the architectural style except in its concrete realization, such as development or
+deployment paradigms and technologies [2].
+2.10 Advantages of Microservices
+•
+•
+•
+•
+•
+For large applications, splitting the application into loosely coupled components enables
+independence between the developer teams assigned to each component. Each team can
+then optimize by choosing its own development platform, tools, language, middleware,
+and hardware based on their appropriateness for the component being developed.
+Each of the components can be scaled independently. The targeted allocation of resources
+results in maximum utilization of resources.
+If components have HTTP RESTful interfaces, implementation can be changed without
+disruption to the overall function of the application as long as the interface remains the
+same.
+The relatively smaller codebase involved in each component enables the development
+team to produce updates more quickly and provide the application with the agility to
+respond to changes in business processes or market conditions.
+The loose coupling between the components enables containment of the outage of a
+microservice such that the impact is restricted to that service without a domino effect on
+other components or other parts of the application.
+12
+
+[PDF page 21]
+NIST SP 800-204
+•
+•
+•
+SECURITY STRATEGIES FOR
+MICROSERVICES-BASED APPLICATION SYSTEMS
+When components are linked together using an asynchronous event-handling mechanism,
+the impact of a component’s outage is temporary since the required functions will
+automatically execute when the component begins running again, thus maintaining the
+overall integrity of the business process.
+By aligning the service definition to business capabilities (or by basing the decomposition
+logic for the overall application functionality based on business processes or capabilities),
+the overall architecture of the microservices-based system is aligned with the
+organizational structure. This promotes an agile response when business processes
+associated with an organizational unit change and consequently require that associated
+service to be modified and deployed.
+The independent functional nature of a microservice promotes better reusability of the
+code across applications.
+2.11 Disadvantages of Microservices
+•
+•
+•
+•
+•
+•
+Multiple components (microservices) must be monitored instead of one single
+application. A central console is needed to obtain the status of each component and the
+overall state of the application. Therefore, an infrastructure must be created with
+distributed monitoring and centralized viewing capabilities.
+The presence of multiple components creates an availability problem since any
+component may cease functioning at any time.
+A component may have to call the latest version of another component for some clients
+and call the previous version of the same component for another set of clients (i.e.,
+version management).
+Running an integration test is more difficult since a test environment is needed wherein
+all components must be working and communicating with each other.
+When interactions within a microservices-based application are designed as API calls, all
+the necessary processes required for secure API management must be implemented.
+The microservices architecture can break down the practice of defense in depth. Many
+architectures have a web server running in a DMZ that is expected to be compromised,
+then a backend service which the web server talks to, and then finally a database that the
+backend service talks to. The backend service can act as a more hardened layer between
+the exposed web server and the sensitive data in the database. The microservice
+architecture tends to collapse this and now the web server and back end service are
+broken down into microservices potentially more exposed than in the previous model.
+This can result in fewer layers of protection between the caller and sensitive data. Hence
+it is critical to securely design and implement the microservices themselves as well as the
+service mesh or API gateway deployment model.
+13

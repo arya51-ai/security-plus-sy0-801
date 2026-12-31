@@ -1,0 +1,8 @@
+Title: Setting repository visibility - GitHub Docs
+URL: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility
+
+The code will be visible to everyone who can visit GitHub.com.
+
+Anyone can fork your repository.
+
+Actions history and logs will be visible to everyone.

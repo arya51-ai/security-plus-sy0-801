@@ -1,0 +1,15 @@
+FFIEC BSA/AML Examination Manual: BSA/AML Training
+https://bsaaml.ffiec.gov/docs/manual/04_AssessingTheBSAAMLComplianceProgram/05.pdf
+
+Training should be tailored to each individual’s specific responsibilities, as appropriate. In addition, targeted training may be necessary for specific ML/TF and other illicit financial activity risks and requirements applicable to certain business lines or operational units, such as lending, trust services, foreign correspondent banking, and private banking.
+
+Training programs should include examples of money laundering and suspicious activity monitoring and reporting that are tailored, as appropriate, to each operational area. For example, training for tellers should focus on examples involving large currency transactions or suspicious activities, and training for the loan department should provide examples involving money laundering through lending arrangements.
+
+District of Columbia, Office of the Chief Financial Officer: Code of Conduct, p. 6 and §VIII
+https://cfo.dc.gov/sites/default/files/dc/sites/ocfo/publication/attachments/CodeOfConduct2018.pdf
+
+Except for those areas in which the gift prohibition rule does not apply, as described above, employees must promptly report to the Internal Security Division of the Office of Integrity and Oversight the offer of any gift or gratuity.
+
+Reporting Bribe Attempts and Gratuities
+
+Employees must promptly report incidents of attempted bribery to OIO, which is responsible for referring the matter to the law enforcement agency with jurisdiction.

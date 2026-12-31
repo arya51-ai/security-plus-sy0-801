@@ -1,0 +1,10 @@
+Title: Ubuntu: How to verify your Ubuntu download
+URL: https://ubuntu.com/tutorials/how-to-verify-ubuntu
+
+The SHA256SUMS file contains checksums for all the available images (you can check this by opening the file) where a checksum exists - development and beta versions sometimes do not generate new checksums for each release.
+
+The SHA256SUMS.gpg file is the GnuPG signature for that file. In the next step we will use this signature file to verify the checksum file.
+
+Depending on your platform, you may or may not need to download the public key used to authenticate the checksum file (Ubuntu and most variants come with the relevant keys pre-installed). The easiest way to find out if you need the key is to run the authentication command:
+
+Now that we have verified the checksum file was created by Ubuntu, we can check that the ISO file we downloaded matches the checksum.

@@ -1,0 +1,7 @@
+Title: CISA: Vulnerability Disclosure Policy Platform
+URL: https://www.cisa.gov/resources-tools/services/vulnerability-disclosure-policy-vdp-platform
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E2] Public security researchers regularly identify, and enable the remediation of, vulnerabilities in products and assets around the world. CISA launched the Vulnerability Disclosure Policy (VDP) Platform in July 2021 to ensure that Federal Civilian Executive Branch (FCEB) agencies benefit from the expertise of the research community. The platform enables participating agencies to effectively implement Binding Operational Directive 20-01: Develop and Publish a Vulnerability Disclosure Policy. The VDP Platform promotes good-faith security research for improved security and coordinated vulnerability disclosure across the FCEB.
+
+[E3] CISA published the VDP Platform’s inaugural report on Aug. 25, 2023, to highlight the agency's progress supporting vulnerability awareness and remediation across the federal enterprise during the platform’s first operational year. The VDP team is actively seeking to enhance future collaboration with the public security researcher community and welcomes partnerships. CISA looks forward to continued improvement and growth of the VDP Platform.

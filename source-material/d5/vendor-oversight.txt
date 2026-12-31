@@ -1,0 +1,287 @@
+Federal banking agencies: Interagency Guidance on Third-Party Relationships: Risk Management
+https://www.federalreserve.gov/supervisionreg/srletters/SR2304a1.pdf
+
+[PDF page 12]
+customers' information. If dual employees will be used, it may also be helpful to specify their
+responsibilities and reporting lines. It is also important for a banking organization to understand
+how changes in business and other circumstances may give rise to the third party's rights to
+terminate or renegotiate the contract.
+b. Performance Measures or Benchmarks
+For certain relationships, clearly defined performance measures can assist a banking
+organization in evaluating the performance of a third party. In particular, a service-level
+agreement between the banking organization and the third party can help specify the measures
+surrounding the expectations and responsibilities for both parties, including conformance with
+policies and procedures and compliance with applicable laws and regulations. Such measures
+can be used to monitor performance, penalize poor performance, or reward outstanding
+performance. It is important to negotiate performance measures that do not incentivize
+imprudent performance or behavior, such as encouraging processing volume or speed without
+regard for accuracy, compliance requirements, or adverse effects on the banking organization or
+customers.
+c. Responsibilities for Providing, Receiving, and Retaining Information
+It is important to consider contract provisions that specify the third party's obligation for
+retention and provision of timely, accurate, and comprehensive information to allow the banking
+organization to monitor risks and performance and to comply with applicable laws and
+regulations. Such provisions typically address:
+•   The banking organization's ability to access its data in an appropriate and timely manner;
+•   The banking organization's access to, or use of, the third-party's data and any supporting
+documentation, in connection with the business arrangement;
+•   The banking organization's access to, or use of, its own or the third-party's data and how
+such data and supporting documentation may be shared with regulators in a timely
+manner as part of the supervisory process;
+•   Whether the third party is permitted to resell, assign, or permit access to customer data, or
+the banking organization's data, metadata, and systems, to other entities;
+•   Notification to the banking organization whenever compliance lapses, enforcement
+actions, regulatory proceedings, or other events pose a significant risk to the banking
+organization or customers;
+•   Notification to the banking organization of significant strategic or operational changes,
+such as mergers, acquisitions, divestitures, use of subcontractors, key personnel changes,
+or other business initiatives that could affect the activities involved; and
+Page 12 of 23
+
+[PDF page 13]
+•   Specification of the type and frequency of reports to be received from the third party, as
+appropriate. This may include performance reports, financial reports, security reports,
+and control assessments.
+d. The Right to Audit and Require Remediation
+To help ensure that a banking organization has the ability to monitor the performance of a
+third party, a contract often establishes the banking organization's right to audit and provides for
+remediation when issues are identified. Generally, a contract includes provisions for periodic,
+independent audits of the third party and its relevant subcontractors, consistent with the risk and
+complexity of the third-party relationship. Therefore, it would be appropriate to consider
+whether contract provisions describe the types and frequency of audit reports the banking
+organization is entitled to receive from the third party (for example, SOC reports, Payment Card
+Industry (PCI) compliance reports, or other financial and operational reviews). Such contract
+provisions may also reserve the banking organization's right to conduct its own audits of the
+third party's activities or to engage an independent party to perform such audits.
+e. Responsibility for Compliance with Applicable Laws and Regulations
+A banking organization is responsible for conducting its activities in compliance with
+applicable laws and regulations, including those activities involving third parties. The use of
+third parties does not abrogate these responsibilities. Therefore, it is important for a contract to
+specify the obligations of the third party and the banking organization to comply with applicable
+laws and regulations. It is also important for the contract to provide the banking organization
+with the right to monitor and be informed about the third party's compliance with applicable
+laws and regulations, and to require timely remediation if issues arise. Contracts may also reflect
+considerations of relevant guidance and self-regulatory standards, where applicable.
+f. Costs and Compensation
+Contracts that clearly describe all costs and compensation arrangements help reduce
+misunderstandings and disputes over billing and help ensure that all compensation arrangements
+are consistent with sound banking practices and applicable laws and regulations. Contracts
+commonly describe compensation and fees, including cost schedules, calculations for base
+services, and any fees based on volume of activity and for special requests. Contracts also may
+specify the conditions under which the cost structure may be changed, including limits on any
+cost increases. During negotiations, a banking organization should confirm that a contract does
+not include incentives that promote inappropriate risk taking by the banking organization or the
+third party. A banking organization should also consider whether the contract includes
+burdensome upfront or termination fees, or provisions that may require the banking organization
+to reimburse the third party. Appropriate provisions indicate which party is responsible for
+payment of legal, audit, and examination fees associated with the activities involved. Another
+consideration is outlining cost and responsibility for purchasing and maintaining hardware and
+software, where applicable.
+Page 13 of 23
+
+[PDF page 14]
+g. Ownership and License
+In order to prevent disputes between the parties regarding the ownership and licensing of
+a banking organization's property, it is common for a contract to state the extent to which the
+third party has the right to use the banking organization's information, technology, and
+intellectual property, such as the banking organization's name, logo, trademark, and copyrighted
+material. Provisions that indicate whether any data generated by the third party become the
+banking organization's property help avert misunderstandings. It is also important to include
+appropriate warranties on the part of the third party related to its acquisition of licenses or
+subscriptions for use of any intellectual property developed by other third parties. When the
+banking organization purchases software, it is important to consider a provision to establish
+escrow agreements to provide for the banking organization's access to source code and programs
+under certain conditions (for example, insolvency of the third party).
+h. Confidentiality and Integrity
+With respect to contracts with third parties, there may be increased risks related to the
+sensitivity of non-public information or access to infrastructure. Effective contracts typically
+prohibit the use and disclosure of banking organization and customer information by a third party
+and its subcontractors, except as necessary to provide the contracted activities or comply with
+legal requirements. If the third party receives personally identifiable information, contract
+provisions are important to ensure that the third party implements and maintains appropriate
+security measures to comply with applicable laws and regulations.
+Another important provision is one that specifies when and how the third party will
+disclose, in a timely manner, information security breaches or unauthorized intrusions.
+Considerations may include the types of data stored by the third party, legal obligations for the
+banking organization to disclose the breach to its regulators or customers, the potential for
+consumer harm, or other factors. Such provisions typically stipulate that the data intrusion
+notification to the banking organization include estimates of the effects on the banking
+organization and its customers and specify corrective action to be taken by the third party. They
+also address the powers of each party to change security and risk management procedures and
+requirements and resolve any confidentiality and integrity issues arising out of shared use of
+facilities owned by the third party. Typically, such provisions stipulate whether and how often
+the banking organization and the third party will jointly practice incident management exercises
+involving unauthorized intrusions or other breaches of confidentiality and integrity.
+i. Operational Resilience and Business Continuity
+Both internal and external factors or incidents (for example, natural disasters or cyber
+incidents) may affect a banking organization or a third party and thereby disrupt the third party's
+performance of the activity. Consequently, an effective contract provides for continuation of the
+activity in the event of problems affecting the third party's operations, including degradations or
+interruptions in delivery. As such, it is important for the contract to address the third party's
+responsibility for appropriate controls to support operational resilience of the services, such as
+protecting and storing programs, backing up datasets, addressing cybersecurity issues, and
+maintaining current and sound business resumption and business continuity plans.
+Page 14 of 23
+
+[PDF page 17]
+p. Default and Termination
+Contracts can protect the ability of the banking organization to change third parties when
+appropriate without undue restrictions, limitations, or cost. An effective contract stipulates what
+constitutes default, identifies remedies, allows opportunities to cure defaults, and establishes the
+circumstances and responsibilities for termination. Therefore, it is important to consider
+including contractual provisions that:
+•   Provide termination and notification requirements with reasonable time frames to allow
+for the orderly transition of the activity, when desired or necessary, without prohibitive
+expense;
+•   Provide for the timely return or destruction of the banking organization's data,
+information, and other resources;
+•   Assign all costs and obligations associated with transition and termination; and
+•   Enable the banking organization to terminate the relationship with reasonable notice and
+without penalty, if formally directed by the banking organization's primary federal
+banking regulator.
+q. Regulatory Supervision
+For relevant third-party relationships, it is important for contracts to stipulate that the
+performance of activities by third parties for the banking organization is subject to regulatory
+examination and oversight, including appropriate retention of, and access to, all relevant
+documentation and other materials.15 This
+[Footnote
+can help ensure that a third party is aware of its role
+and potential liability in its relationship with a banking organization.
+4.       Ongoing Monitoring
+Ongoing monitoring enables a banking organization to: (1) confirm the quality and
+sustainability of a third party's controls and ability to meet contractual obligations; (2) escalate
+significant issues or concerns, such as material or repeat audit findings, deterioration in financial
+condition, security breaches, data loss, service interruptions, compliance lapses, or other
+indicators of increased risk; and (3) respond to such significant issues or concerns when
+identified.
+Effective third-party risk management includes ongoing monitoring throughout the
+duration of a third-party relationship, commensurate with the level of risk and complexity of the
+relationship and the activity performed by the third party. Ongoing monitoring may be
+conducted on a periodic or continuous basis, and more comprehensive or frequent monitoring is
+appropriate when a third-party relationship supports higher-risk activities, including critical
+activities. Because both the level and types of risks may change over the lifetime of third-party
+relationships, banking organizations may adapt their ongoing monitoring practices accordingly,
+including changes to the frequency or type of information used in monitoring.
+- See 12 U.S.C. 1464(d)(7)(D) and 1867(c)(1)..]
+15End of Footnote
+Page 17 of 23
+
+[PDF page 18]
+Typical monitoring activities include: (1) review of reports regarding the third party's
+performance and the effectiveness of its controls; (2) periodic visits and meetings with third-
+party representatives to discuss performance and operational issues; and (3) regular testing of the
+banking organization's controls that manage risks from its third-party relationships, particularly
+when supporting higher-risk activities, including critical activities. In certain circumstances,
+based on risk, a banking organization may also perform direct testing of the third party's own
+controls. To gain efficiencies or leverage specialized expertise, banking organizations may
+engage external resources, refer to conformity assessments or certifications, or collaborate when
+performing ongoing monitoring.16 To[Footnote
+support effective monitoring, a banking organization
+dedicates sufficient staffing with the necessary expertise, authority, and accountability to
+perform a range of ongoing monitoring activities, such as those described above.
+Depending on the degree of risk and complexity of the third-party relationship, a banking
+organization typically considers the following factors, among others, as part of ongoing
+monitoring:
+•   The overall effectiveness of the third-party relationship, including its consistency with the
+banking organization's strategic goals, business objectives, risk appetite, risk profile, and
+broader corporate policies;
+•   Changes to the third party's business strategy and its agreements with other entities that
+may pose new or increased risks or impact the third party's ability to meet contractual
+obligations;
+•   Changes in the third party's financial condition, including its financial obligations to
+others;
+•   Changes to, or lapses in, the third party's insurance coverage;
+•   Relevant audits, testing results, and other reports that address whether the third party
+remains capable of managing risks and meeting contractual obligations and regulatory
+requirements;
+•   The third party's ongoing compliance with applicable laws and regulations and its
+performance as measured against contractual obligations;
+•   Changes in the third party's key personnel involved in the activity;
+•   The third party's reliance on, exposure to, and use of subcontractors, the location of
+subcontractors (and any related data), and the third party's own risk management
+processes for monitoring subcontractors;
+•   Training provided to employees of the banking organization and the third party;
+- Refer to important considerations discussed in “Due Diligence and Third-Party Selection” of this guidance when
+a banking organization chooses to engage external resources to supplement its third-party risk management..]
+16End of Footnote
+Page 18 of 23
+
+[PDF page 19]
+•   The third party's response to changing threats, new vulnerabilities, and incidents
+impacting the activity, including any resulting adjustments to the third party's operations
+or controls;
+•   The third party's ability to maintain the confidentiality, availability, and integrity of the
+banking organization's systems, information, and data, as well as customer data, where
+applicable;
+•   The third party's response to incidents, business continuity and resumption plans, and
+testing results to evaluate the third party's ability to respond to and recover from service
+disruptions or degradations;
+•   Factors and conditions external to the third party that could affect its performance and
+financial and operational standing, such as changing laws, regulations, and economic
+conditions; and
+•   The volume, nature, and trends of customer inquiries and complaints, the adequacy of the
+third party's responses (if responsible for handling customer inquiries or complaints), and
+any resulting remediation.
+5.      Termination
+A banking organization may terminate a relationship for various reasons, such as
+expiration or breach of the contract, the third party's failure to comply with applicable laws or
+regulations, or a desire to seek an alternate third party, bring the activity in-house, or discontinue
+the activity. When this occurs, it is important for management to terminate relationships in an
+efficient manner, whether the activities are transitioned to another third party, brought in-house,
+or discontinued. Depending on the degree of risk and complexity of the third-party relationship,
+a banking organization typically considers the following factors, among others, to facilitate
+termination:
+•   Options for an effective transition of services, such as potential alternate third parties to
+perform the activity;
+•   Relevant capabilities, resources, and the time frame required to transition the activity to
+another third party or bring in-house while still managing legal, regulatory, customer, and
+other impacts that might arise;
+•   Costs and fees associated with termination;
+•   Managing risks associated with data retention and destruction, information system
+connections and access control, or other control concerns that require additional risk
+management and monitoring after the end of the third-party relationship;
+•   Handling of joint intellectual property; and
+Page 19 of 23
+
+[PDF page 20]
+•   Managing risks to the banking organization, including any impact on customers, if the
+termination happens as a result of the third party's inability to meet expectations.
+D. GOVERNANCE
+There are a variety of ways for banking organizations to structure their third-party risk
+management processes. Some banking organizations disperse accountability for their third-party
+risk management processes among their business lines.17[Footnote
+Other banking organizations may
+centralize the processes under their compliance, information security, procurement, or risk
+management functions. Regardless of how a banking organization structures its process, the
+following practices are typically considered throughout the third-party risk management life
+cycle,18[Footnote
+commensurate with risk and complexity.
+1.       Oversight and Accountability
+Proper oversight and accountability are important aspects of third-party risk management
+because they help enable a banking organization to minimize adverse financial, operational, or
+other consequences. A banking organization's board of directors has ultimate responsibility for
+providing oversight for third-party risk management and holding management accountable. The
+board also provides clear guidance regarding acceptable risk appetite, approves appropriate
+policies, and ensures that appropriate procedures and practices have been established. A banking
+organization's management is responsible for developing and implementing third-party risk
+management policies, procedures, and practices, commensurate with the banking organization's
+risk appetite and the level of risk and complexity of its third-party relationships.
+In carrying out its responsibilities, the board of directors (or a designated board
+committee) typically considers the following factors, among others:
+•   Whether third-party relationships are managed in a manner consistent with the banking
+organization's strategic goals and risk appetite and in compliance with applicable laws
+and regulations;
+•   Whether there is appropriate periodic reporting on the banking organization's third-party
+relationships, such as the results of management's planning, due diligence, contract
+negotiation, and ongoing monitoring activities; and
+•   Whether management has taken appropriate actions to remedy significant deterioration in
+performance or address changing risks or material issues identified, including through
+ongoing monitoring and independent reviews.
+When carrying out its responsibilities, management typically performs the following
+activities, among others:
+- Each applicable business line can provide valuable input into the third-party risk management process, for
+example, by completing risk assessments, reviewing due diligence information, and evaluating the controls over the
+third-party relationship..]
+17End of Footnote
+- Refer to Figure 1: Stages of the Risk Management Life Cycle..]18End of Footnote
+Page 20 of 23

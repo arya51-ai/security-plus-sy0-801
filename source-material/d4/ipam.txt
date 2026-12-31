@@ -1,0 +1,23 @@
+Title: AWS: What is Amazon VPC IP Address Manager?
+URL: https://docs.aws.amazon.com/vpc/latest/ipam/what-it-is-ipam.html
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] What is IPAM? - Amazon Virtual Private Cloud
+
+[E2] Amazon VPC IP Address Manager (IPAM) is a VPC feature that makes it easier for you to plan, track, and monitor IP addresses for your AWS workloads. You can use IPAM automated workflows to more efficiently manage IP addresses.
+
+[E3] Organize IP address space into routing and security domains
+
+[E4] Monitor IP address space that's in use and monitor resources that are using space against business rules
+
+[E5] View the history of IP address assignments in your organization
+
+[E6] How IPAM works: IPAM concepts and terminology.
+
+[E7] Getting started with IPAM: Steps to enable company-wide IP address management with AWS Organizations, create an IPAM, and plan IP address usage.
+
+[E8] Managing IP address space in IPAM: Steps to manage your IPAM, scopes, pools, and allocations.
+
+[E9] Tracking IP address usage in IPAM: Steps to monitor and track IP address usage with IPAM.
+
+[E10] Tutorials for Amazon VPC IP Address Manager: Detailed step-by-step tutorials for creating an IPAM and pools, allocating VPC CIDRs, and bringing your own public IP address CIDRs to IPAM.

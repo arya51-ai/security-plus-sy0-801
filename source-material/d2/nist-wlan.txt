@@ -1,0 +1,12 @@
+Title: NIST SP 800-153: Guidelines for Securing Wireless Local Area Networks (WLANs)
+URL: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-153.pdf
+
+PDF p. 16: There are two types of passive attacks: o Eavesdropping.
+
+PDF p. 16: A form of active attack that is particularly noteworthy is the deployment of rogue WLAN devices.
+
+PDF p. 17: It is especially helpful when not all of the WLAN devices are under the organization’s control, such as visitor laptops, and when unauthorized WLAN devices are a concern (e.g., an employee attaching a personal mobile device to an organization WLAN without authorization).
+
+PDF p. 17: Dedicated sensors are often completely passive, simply sniffing WLAN traffic.
+
+PDF p. 17: This information can be used to identify WLAN vulnerabilities and to detect potential rogue devices.

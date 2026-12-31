@@ -1,0 +1,16 @@
+Title: NIST AI 100-1: Artificial Intelligence Risk Management Framework (AI RMF 1.0)
+URL: https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf
+
+PDF p. 17: Characteristics of trustworthy AI systems include: valid and reliable, safe, secure and resilient, accountable and trans- parent, explainable and interpretable, privacy-enhanced, and fair with harmful bias managed.
+
+PDF p. 18: Highly secure but unfair systems, accurate but opaque and uninterpretable systems, and inaccurate but secure, privacy-enhanced, and transparent systems are all unde- sirable.
+
+PDF p. 21: 3.5 Explainable and Interpretable Explainability refers to a representation of the mechanisms underlying AI systems’ oper- ation, whereas interpretability refers to the meaning of AI systems’ output in the context of their designed functional purposes.
+
+PDF p. 22: 3.7 Fair – with Harmful Bias Managed Fairness in AI includes concerns for equality and equity by addressing issues such as harm- ful bias and discrimination.
+
+PDF p. 22: Standards of fairness can be complex and difficult to define be- cause perceptions of fairness differ among cultures and may shift depending on application.
+
+PDF p. 35: MEASURE 2.11: Fairness and bias – as identified in the MAP function – are evaluated and results are documented.
+
+PDF p. 41: AI Impact Assessment tasks include assessing and evaluating requirements for AI system accountability, combating harmful bias, examining impacts of AI systems, product safety, liability, and security, among others.

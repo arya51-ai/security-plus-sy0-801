@@ -1,0 +1,447 @@
+[
+  {
+    "title": "The refund desk transfer",
+    "topic": "authentication-authorization-accounting",
+    "brief": "Nia moved from sales to the refund desk this morning. Compare the approved duties with the access records and recommend a correction.",
+    "exhibit": "Ticket 481: Nia may view orders and draft refunds only.\nRole          View   Draft   Approve\nSales         yes    no      no\nRefund clerk  yes    yes     no\nShift lead    yes    yes     yes\n\n09:02  Identity check passed for Nia\n09:03  Application loaded role: Sales\n09:04  Order 86 viewed; refund draft denied",
+    "tasks": [
+      {
+        "prompt": "Which part of the access process stopped the draft?",
+        "options": ["Authentication", "Authorization", "Accounting"],
+        "answer": 1,
+        "why": "The identity check passed. The application then checked what the Sales role permits and denied the draft."
+      },
+      {
+        "prompt": "Which role change matches ticket 481 without granting extra authority?",
+        "options": ["Replace Sales with Shift lead", "Add drafting to the Sales role", "Replace Sales with Refund clerk"],
+        "answer": 2,
+        "why": "Refund clerk grants exactly the two approved actions. Changing Sales would also affect other sales staff, and Shift lead includes approval."
+      },
+      {
+        "prompt": "Which record shows accounting for an action on a specific order?",
+        "options": ["The 09:04 entry for order 86", "The approved duties in ticket 481", "The permission matrix for Sales"],
+        "answer": 0,
+        "why": "Accounting records what happened. The order entry captures both the view and the denied draft; the other documents describe what should happen."
+      },
+      {
+        "prompt": "Which result from an approved test order would let you close the ticket?",
+        "options": ["View works, draft fails, approval fails", "View works, draft works, approval fails", "View works, draft works, approval works"],
+        "answer": 1,
+        "why": "A complete check covers both required actions and the approval right that must remain unavailable."
+      }
+    ],
+    "handoff": "Nia passed the identity check, but the application still loaded Sales. Access support should apply the approved Refund clerk role and verify drafting and the approval restriction before closing ticket 481.",
+    "sources": [
+      "video-summaries/transcripts/04-authentication-authorization-and-accounting-comptia-security-sy0-801-v8-1-1.txt",
+      "source-material/text/NIST.CSWP.29_CSF_2.0.txt"
+    ]
+  },
+  {
+    "title": "The last safe minute",
+    "topic": "change-management",
+    "brief": "A library is updating its lending service tonight. You have the change record and the live checkpoint report. Decide when to stop and what would count as a successful backout.",
+    "exhibit": "CH-72   Approved window 21:00 to 21:45\nScope   Lending service only; no database changes\nRule    Any failed return test requires immediate backout\nDrill   Restore prior release: 12 min; verify: 6 min\nGate    Lending and returns must both pass by 21:45\n\n21:21   Lending passed; returns failed on 2 of 5 books\n21:22   Engineer suggests a database change taking 4 min",
+    "tasks": [
+      {
+        "prompt": "Assuming the drill times hold, what is the latest possible start for a full backout and verification?",
+        "options": ["21:33", "21:39", "21:27"],
+        "answer": 2,
+        "why": "Reserve 12 minutes to restore and 6 to verify. Counting back 18 minutes from 21:45 gives 21:27 with no margin."
+      },
+      {
+        "prompt": "What should the change lead have called at 21:21?",
+        "options": ["Begin backout immediately", "Retest until the last safe minute", "Keep the update and defer failed returns"],
+        "answer": 0,
+        "why": "Even one failed return triggers the approved stop rule. The latest possible start is a planning limit, not permission to wait."
+      },
+      {
+        "prompt": "How should the engineer's proposal be handled under CH-72?",
+        "options": ["Include it because four minutes fit", "Include it as part of the return test", "Log it for separate review and approval"],
+        "answer": 2,
+        "why": "The approval excludes database changes. A short estimate does not expand the authorized scope or establish that the proposal works."
+      },
+      {
+        "prompt": "Which evidence meets the service gate after restoring the prior release?",
+        "options": ["Both lending and returns pass at 21:40", "The previous version reports healthy at 21:35", "Lending passes at 21:40 and returns at 21:47"],
+        "answer": 0,
+        "why": "The gate requires both business functions before the window ends. A healthy process alone does not show that staff can return books."
+      }
+    ],
+    "handoff": "Two return tests failed at 21:21, triggering backout under CH-72. The cause is unconfirmed; restore the prior release, verify both workflows by 21:45 and route the database proposal for separate review.",
+    "sources": [
+      "video-summaries/transcripts/08-change-management-comptia-security-sy0-801-v8-1-2.txt",
+      "video-summaries/transcripts/09-technical-change-management-comptia-security-sy0-801-v8-1-2.txt"
+    ]
+  },
+  {
+    "title": "New bank details before cutoff",
+    "topic": "social-engineering",
+    "brief": "Accounts payable has ten minutes before its payment run. Review an invoice change, decide what to hold and select a verification route.",
+    "exhibit": "Vendor file    Alder Mill   office extension 218\nApproved bill  6308         $7,420    bank ending 1046\n14:47 email    To: billing clerk   Signed: finance director\n               Bill 6308, $7,420. Use bank ending 9913.\n               Skip review today. Call extension 773.\n14:50 queue    Payment pending; vendor file unchanged\nPolicy         Bank changes need vendor callback on file\n               and two internal approvals.",
+    "tasks": [
+      {
+        "prompt": "Which field creates the immediate risk of sending money to the wrong destination?",
+        "options": ["Bank ending 9913", "Invoice number 6308", "Amount of $7,420"],
+        "answer": 0,
+        "why": "The bill number and amount match the approved bill. The proposed bank destination differs from the approved record."
+      },
+      {
+        "prompt": "Which description is supported by the email alone?",
+        "options": ["Whaling aimed at the finance director", "Suspected impersonation aimed at a clerk", "Confirmed compromise of the director's mailbox"],
+        "answer": 1,
+        "why": "The clerk received a request claiming the director's authority. A signature does not identify the true sender or establish mailbox compromise."
+      },
+      {
+        "prompt": "With bill 6308 on hold, which contact satisfies the vendor callback rule?",
+        "options": ["Reply to the original email", "Call extension 773 in the request", "Call extension 218 in the vendor file"],
+        "answer": 2,
+        "why": "The vendor file provides a contact established independently of the disputed request. Both other routes depend on the message."
+      },
+      {
+        "prompt": "Suppose the vendor confirms the change and one internal reviewer signs. What is still required before using 9913?",
+        "options": ["A second callback to the vendor", "A new invoice with the same total", "A second internal approval"],
+        "answer": 2,
+        "why": "Vendor confirmation and internal approvals are separate checks. One reviewer still needs to sign, even if that delays payment."
+      }
+    ],
+    "handoff": "Bill 6308 is pending, and the requested bank destination differs from the approved record. Hold the payment, report the message and verify with Alder Mill at extension 218 before seeking both approvals.",
+    "sources": [
+      "video-summaries/transcripts/20-message-threat-vectors-comptia-security-sy0-801-v8-2-3.txt",
+      "video-summaries/transcripts/29-human-threat-vectors-comptia-security-sy0-801-v8-2-3.txt",
+      "source-material/text/CompTIA_Security_SY0-801_Exam_Objectives_2.0.txt"
+    ]
+  },
+  {
+    "title": "Three people at the archive",
+    "topic": "physical-attacks",
+    "brief": "The archive supervisor flagged two door events. Reconcile the visitor register with the camera notes before sending a report to site security.",
+    "exhibit": "Archive rule: one staff member may escort one named guest.\nEach staff member must badge in. Guests use the register.\nGuest register: Jo with Lin, 10:00 to 10:30 only\n\n10:12  East door   Lin accepted; Lin and Jo enter\n10:16  West door   Dev accepted; two others follow Dev\n10:16  West door   No other badge events; lock intact\n10:17  West hall   Faces obscured; no guest entries for Dev",
+    "tasks": [
+      {
+        "prompt": "How should the east door event be recorded?",
+        "options": ["Unverified because Jo did not badge in", "Consistent with an approved escort", "Outside the registered visit window"],
+        "answer": 1,
+        "why": "Jo appears with the named escort during the registered period. Under this rule, the guest register accounts for Jo's entry."
+      },
+      {
+        "prompt": "At the west door, how many entrants lack a matching authorization record?",
+        "options": ["Two", "One", "Three"],
+        "answer": 0,
+        "why": "Three people entered. Only Dev has a recorded approval, and the escort allowance requires a named guest rather than a free extra place."
+      },
+      {
+        "prompt": "Which label best fits the west door evidence?",
+        "options": ["Confirmed forced entry", "Suspected tailgating", "Confirmed visitor impersonation"],
+        "answer": 1,
+        "why": "Two people followed an approved entrant without matching records. There is no evidence of a broken barrier or a false identity claim."
+      },
+      {
+        "prompt": "Which change most directly checks each person's authority before passage?",
+        "options": ["A staffed checkpoint matching badges and guests", "Longer storage of west hall video", "An alarm for damage to the west lock"],
+        "answer": 0,
+        "why": "A staffed check can verify each entrant against the register before entry. Recording and damage alarms serve different purposes."
+      }
+    ],
+    "handoff": "The east entry matches the register, but two people followed Dev at the west door without matching records. Their identities are unknown; notify site security now and preserve the 10:16 video and access records.",
+    "sources": [
+      "video-summaries/transcripts/32-physical-threat-vectors-comptia-security-sy0-801-v8-2-3.txt",
+      "video-summaries/transcripts/29-human-threat-vectors-comptia-security-sy0-801-v8-2-3.txt"
+    ]
+  },
+  {
+    "title": "Who owns the fix?",
+    "topic": "cloud",
+    "brief": "A theatre runs ticket sales across three cloud services. Use the service agreement to route four tickets to the team that controls the affected layer.",
+    "exhibit": "Service    Provider runs          Theatre controls\nBooth      Physical host          Guest OS and ticket app\nStage      Host, OS and runtime   Booking code and data\nRoster     Finished staff app     Users and sharing settings\n\nTeam       Responsibility\nIT         Theatre systems, users and sharing\nDevelopers Theatre application code\nProvider   Layers listed under Provider runs",
+    "tasks": [
+      {
+        "prompt": "IT must maintain Booth's guest operating system. Which service model matches Booth?",
+        "options": ["Software as a service (SaaS)", "Platform as a service (PaaS)", "Infrastructure as a service (IaaS)"],
+        "answer": 2,
+        "why": "Booth rents infrastructure. The theatre runs its own operating system and application, which is the distinguishing split for IaaS here."
+      },
+      {
+        "prompt": "Stage needs a scheduled update to the managed runtime. Who owns that update?",
+        "options": ["Theatre IT", "Provider", "Theatre developers"],
+        "answer": 1,
+        "why": "Stage is a managed platform. The provider operates the runtime that executes the theatre's booking code."
+      },
+      {
+        "prompt": "Roster's sharing setting includes former volunteers. Who should correct the audience?",
+        "options": ["Theatre IT", "Theatre developers", "Provider"],
+        "answer": 0,
+        "why": "Even with a finished application, the customer controls its users and sharing. The theatre assigns those decisions to IT."
+      },
+      {
+        "prompt": "A reviewed Stage pricing rule applies the matinee discount twice. Who should correct the rule?",
+        "options": ["Provider", "Theatre developers", "Theatre IT"],
+        "answer": 1,
+        "why": "The defect is in the booking logic. The provider runs the platform, while the theatre's developers maintain that logic."
+      }
+    ],
+    "handoff": "Route Booth system maintenance and Roster sharing to IT, Stage runtime maintenance to the provider and the discount rule to developers. The sharing list alone cannot show who viewed records; IT should check the access history.",
+    "sources": [
+      "source-material/text/CompTIA_Security_SY0-801_Exam_Objectives_2.0.txt",
+      "source-material/text/NIST.CSWP.29_CSF_2.0.txt"
+    ]
+  },
+  {
+    "title": "The dispatch restore drill",
+    "topic": "resilience-and-recovery",
+    "brief": "A courier depot ran a recovery drill. Score the recovery point objective (RPO) for data age and the recovery time objective (RTO) for usable service.",
+    "exhibit": "14:00  Dispatch unavailable     RPO 20 min   RTO 50 min\nRule   Use the newest verified copy. Service is usable\n       when a dispatcher successfully assigns a route.\n\nData through   Copy completed   Integrity check\n13:15          13:23            Passed\n13:42          13:51            Passed\n13:55          13:59            Failed\n\n14:39  Server online\n14:53  First successful route assignment",
+    "tasks": [
+      {
+        "prompt": "Which data point should the recovery team select under the drill rule?",
+        "options": ["13:42", "13:55", "13:15"],
+        "answer": 0,
+        "why": "The 13:42 point is the newest copy that passed verification. The fresher copy failed, and the earlier verified copy would sacrifice more data."
+      },
+      {
+        "prompt": "Using the newest verified copy, what data gap belongs on the scorecard?",
+        "options": ["9 minutes, RPO met", "5 minutes, RPO met", "18 minutes, RPO met"],
+        "answer": 2,
+        "why": "The data ends at 13:42, eighteen minutes before 14:00. The 13:51 completion time tells when copying finished, not which dispatches it included."
+      },
+      {
+        "prompt": "How did the team perform against the RTO?",
+        "options": ["Met by 11 minutes", "Missed by 3 minutes", "Met by 2 minutes"],
+        "answer": 1,
+        "why": "The deadline was 14:50. Dispatch could assign a route only at 14:53, so the 14:39 server status was too early to declare recovery."
+      },
+      {
+        "prompt": "Which follow-up targets the missed objective most directly?",
+        "options": ["Create data copies every five minutes", "Keep an additional week of verified copies", "Time the steps between startup and route assignment"],
+        "answer": 2,
+        "why": "Fourteen minutes elapsed after startup before dispatch worked. Measuring that interval can identify delays affecting service time; more copies mainly change recovery point choices."
+      }
+    ],
+    "handoff": "The verified 13:42 copy met the data target, but usable dispatch returned three minutes late. The cause of the 14-minute startup-to-assignment gap is unknown; record each step during the next drill.",
+    "sources": [
+      "source-material/text/CompTIA_Security_SY0-801_Exam_Objectives_2.0.txt",
+      "source-material/text/NIST.CSWP.29_CSF_2.0.txt"
+    ]
+  },
+  {
+    "title": "A smaller repair queue",
+    "topic": "data-protection",
+    "brief": "A repair shop is preparing a contractor's work queue. Select the records and display controls that satisfy the data owner's instructions.",
+    "exhibit": "Order   Site   Status   Item       Phone ending\n401     North  Open     Tablet     0281\n402     South  Open     Laptop     8112\n403     North  Closed   Phone      6634\n404     North  Open     Laptop     1907\n\nOwner: North open orders only. Show order, item and last\nfour phone digits. Keep full numbers in the source system.\nContractor asks to add customer names for easier lookup.",
+    "tasks": [
+      {
+        "prompt": "Which order IDs belong in the contractor's queue?",
+        "options": ["401, 402 and 404", "401 and 404", "401, 403 and 404"],
+        "answer": 1,
+        "why": "Both conditions must be true. Order 402 is open but at South, and order 403 is at North but closed."
+      },
+      {
+        "prompt": "Which control excludes ineligible orders from the returned records?",
+        "options": ["Row filtering", "Phone number masking", "Storage encryption"],
+        "answer": 0,
+        "why": "Filtering uses site and status to decide which rows to return. Hiding one field or protecting storage does not remove an out-of-scope row."
+      },
+      {
+        "prompt": "Which treatment preserves the full source number but returns only its approved ending?",
+        "options": ["Replace the stored number with its final four digits", "Return a random reference instead of the digits", "Mask the leading digits before returning the result"],
+        "answer": 2,
+        "why": "Dynamic masking limits what the recipient sees while preserving the original. A random reference would not show the required digits."
+      },
+      {
+        "prompt": "Who should decide whether customer names can be added?",
+        "options": ["The data owner who approved the use", "The operator running the daily export", "The custodian implementing the queue"],
+        "answer": 0,
+        "why": "The request expands the permitted fields. The owner decides whether that use is justified before the custodian implements any change."
+      }
+    ],
+    "handoff": "Only orders 401 and 404 qualify, with phone numbers limited to their final four digits. Keep names out pending the data owner's decision and have the custodian verify the contractor view before release.",
+    "sources": [
+      "source-material/text/CompTIA_Security_SY0-801_Exam_Objectives_2.0.txt",
+      "video-summaries/transcripts/15-obfuscation-comptia-security-sy0-801-v8-1-3.txt"
+    ]
+  },
+  {
+    "title": "Two alerts, one print job?",
+    "topic": "logging-and-investigations",
+    "brief": "A clinic wants to know whether two alerts mean two confidential print jobs were collected. Reconstruct events for job J71 on the same date using coordinated universal time (UTC).",
+    "exhibit": "Clocks synchronized. Each printer event has a unique ID.\nSource      Time             Job   Event\nClinic app  09:12 UTC-05:00  J71   Print requested\nCollector 1 14:13 UTC        J71   P88 queued at West\nCollector 2 14:13 UTC        J71   P88 queued at West\nWest tray   14:14 UTC        J17   P89 collected\nWest tray   14:15 UTC        J71   P90 printed\nTray collection records unavailable after 14:14 UTC.",
+    "tasks": [
+      {
+        "prompt": "What UTC time belongs beside the clinic's request in the working timeline?",
+        "options": ["04:12 UTC", "09:12 UTC", "14:12 UTC"],
+        "answer": 2,
+        "why": "The clinic clock is five hours behind UTC. Add five hours to 09:12 for the timeline and retain the original timestamp in the source record."
+      },
+      {
+        "prompt": "How many distinct queue events for J71 do the collectors show?",
+        "options": ["One", "Two", "Three"],
+        "answer": 0,
+        "why": "Both collectors forwarded event P88 for J71. Separate copies of the same unique event count once."
+      },
+      {
+        "prompt": "Which conclusion about J71 can you support?",
+        "options": ["It was collected at 14:14", "It printed at 14:15; collection is unknown", "It remained in the tray after 14:15"],
+        "answer": 1,
+        "why": "P90 confirms printing. The collection at 14:14 belongs to J17, and the later gap prevents a conclusion either way about pickup."
+      },
+      {
+        "prompt": "Which additional record would most directly resolve the pickup question?",
+        "options": ["The clinic's daily print request total", "A recovered tray collection record naming J71", "A third collector's copy of P88"],
+        "answer": 1,
+        "why": "A collection record tied to the same job would document the missing step. Request totals and queue entries describe earlier stages."
+      }
+    ],
+    "handoff": "The two alerts share queue event P88, and J71 printed at West at 14:15 UTC. Pickup remains unconfirmed; preserve the original logs and ask print services for the missing tray records.",
+    "sources": [
+      "source-material/text/NIST.SP.800-61r3_Incident_Response.txt",
+      "source-material/text/CompTIA_Security_SY0-801_Exam_Objectives_2.0.txt"
+    ]
+  },
+  {
+    "title": "A gap in the locker log",
+    "topic": "digital-forensics",
+    "brief": "A records officer is reviewing a sealed drive containing a warehouse camera export. Separate evidence about file integrity from evidence about who held the drive.",
+    "exhibit": "Case 52   Drive E7   All times UTC\n08:00  Bea collected export; reference digest secured\n08:10  Bea to Omar; both signed; delivery to locker 4\n08:25  Omar placed E7 in locker 4; receipt recorded\n09:40  Locker 4 released E7; recipient field blank\n10:05  Lab: Priya received E7 from Kai; both signed\n10:12  Lab copy digest matches secured reference\nPolicy: document every transfer; preserve original media.",
+    "tasks": [
+      {
+        "prompt": "Which interval needs a custody discrepancy report?",
+        "options": ["09:40 to 10:05", "08:10 to 08:25", "10:05 to 10:12"],
+        "answer": 0,
+        "why": "The locker release does not identify the recipient. Kai delivered E7 to the lab, but the record does not establish who held it after release."
+      },
+      {
+        "prompt": "What does the matching digest, a file fingerprint, support?",
+        "options": ["Kai collected E7 from the locker", "The lab copy matches the collected content", "The camera clock was correct at collection"],
+        "answer": 1,
+        "why": "The comparison supports content integrity against the secured reference. It tells us neither who handled the drive nor whether the camera time was accurate."
+      },
+      {
+        "prompt": "How should the records officer address the blank field?",
+        "options": ["Fill in Kai based on the later signature", "Close the gap using the matching digest", "Flag the gap and request independent release records"],
+        "answer": 2,
+        "why": "Preserve the incomplete entry and document the discrepancy. Locker access records or a contemporaneous receipt may establish the missing transfer."
+      },
+      {
+        "prompt": "Once review is authorized, which item should the analyst examine?",
+        "options": ["The verified lab copy with E7 secured", "The original E7 with the copy archived", "A shortened clip without the source metadata"],
+        "answer": 0,
+        "why": "The verified working copy preserves the source for later review. A shortened clip can omit context, and routine work on the original risks changing it."
+      }
+    ],
+    "handoff": "The lab copy matches the secured reference, but the 09:40 locker recipient is undocumented. Keep E7 secured, report the custody gap to the case lead and request the locker release audit record.",
+    "sources": [
+      "source-material/text/NIST.SP.800-61r3_Incident_Response.txt",
+      "source-material/text/CompTIA_Security_SY0-801_Exam_Objectives_2.0.txt"
+    ]
+  },
+  {
+    "title": "Stop the duplicate notices",
+    "topic": "incident-response",
+    "brief": "A council's reminder service is sending duplicate rent notices. Act as the on-call responder and choose actions within the approved incident plan.",
+    "exhibit": "11:00  Batch R6 sent 240 notices for 120 unique bills\n11:02  An additional 60 notices from R6 are queued\n11:03  Other batches normal; payment portal healthy\nPlan   Responder may pause one batch. Wider shutdown\n       requires incident lead approval. Logs expire in 1 h.\nGate   Correct cause, reconcile queue, pass a test batch\n       and obtain billing sign-off before resuming.",
+    "tasks": [
+      {
+        "prompt": "Which first action limits the ongoing impact within your authority?",
+        "options": ["Pause all council notifications", "Pause batch R6 and alert the incident lead", "Wait for billing to confirm the root cause"],
+        "answer": 1,
+        "why": "R6 still has notices queued. Pausing that batch contains further sends without disrupting other services or exceeding the plan."
+      },
+      {
+        "prompt": "If each bill should receive one notice, how many excess notices were already sent at 11:00?",
+        "options": ["60", "180", "120"],
+        "answer": 2,
+        "why": "Subtract 120 intended notices from 240 sent. The 60 queued notices are pending and do not belong in the sent total."
+      },
+      {
+        "prompt": "Which evidence should the response team prioritize preserving while the batch is paused?",
+        "options": ["The end-of-month billing totals", "The short-lived send logs and current R6 queue", "The most recent annual service review"],
+        "answer": 1,
+        "why": "The logs expire within an hour, and the queue can change. Together they help distinguish sent messages from pending ones and identify affected bills."
+      },
+      {
+        "prompt": "The cause is corrected, the queue reconciled and the test passed. What remains before resuming R6?",
+        "options": ["Wait for the next monthly billing cycle", "Obtain a wider shutdown approval", "Obtain billing's sign-off"],
+        "answer": 2,
+        "why": "The recovery gate requires business acceptance in addition to technical checks. Approval for a broader shutdown addresses a different decision."
+      }
+    ],
+    "handoff": "R6 sent 120 excess notices, with 60 more queued; the cause and distribution across bills are unknown. Pause R6, preserve the send records and coordinate recovery with billing before resuming.",
+    "sources": [
+      "source-material/text/NIST.SP.800-61r3_Incident_Response.txt",
+      "source-material/text/NIST.CSWP.29_CSF_2.0.txt"
+    ]
+  },
+  {
+    "title": "Is the review service worth it?",
+    "topic": "risk-management",
+    "brief": "A print company is pricing a review service to reduce losses from incorrect print runs. Complete the risk register using the planning estimates and compare annual costs.",
+    "exhibit": "Value of one print run                         $80,000\nShare lost when a run is incorrect                 25%\nCurrent frequency                      3 in 2 years\nEstimated frequency with review        1 in 2 years\nAnnual review fee                              $12,000\nLoss per incorrect run stays the same.\nDecision rule: recommend if expected net savings are positive.",
+    "tasks": [
+      {
+        "prompt": "What single loss expectancy (SLE) should you enter per incorrect run?",
+        "options": ["$80,000", "$60,000", "$20,000"],
+        "answer": 2,
+        "why": "Only a quarter of the run's value is lost. Multiply $80,000 by 0.25 to get $20,000 per event."
+      },
+      {
+        "prompt": "What is the current annualized rate of occurrence (ARO)?",
+        "options": ["1.5 events per year", "0.67 events per year", "3 events per year"],
+        "answer": 0,
+        "why": "Divide three events by two years. A rate can exceed one because multiple incidents can occur in a year."
+      },
+      {
+        "prompt": "What is the estimated annualized loss expectancy (ALE) with review, before the fee?",
+        "options": ["$30,000", "$10,000", "$22,000"],
+        "answer": 1,
+        "why": "One event every two years averages 0.5 per year. Multiply by $20,000 per event for $10,000 in expected annual losses. The fee is a separate planned expense."
+      },
+      {
+        "prompt": "What recommendation follows from the decision rule?",
+        "options": ["Recommend: $8,000 net annual savings", "Recommend: $20,000 net annual savings", "Decline: $2,000 net annual cost"],
+        "answer": 0,
+        "why": "Current ALE is $20,000 times 1.5, or $30,000. Subtract $10,000 in remaining losses and the $12,000 fee to get $8,000 in expected annual savings."
+      }
+    ],
+    "handoff": "The review service would save an estimated $8,000 annually after fees if the projected frequency holds. Recommend approval under the stated rule and have the risk owner track actual incorrect runs against the estimate.",
+    "sources": [
+      "source-material/text/CompTIA_Security_SY0-801_Exam_Objectives_2.0.txt",
+      "source-material/text/NIST.SP.800-30r1_Risk_Assessment.txt"
+    ]
+  },
+  {
+    "title": "Claim the outage credit",
+    "topic": "third-party-risk",
+    "brief": "A booking provider says its February service met the contract. Check the signed terms against the outage register and decide what procurement should do.",
+    "exhibit": "February: 28 days, 40,320 minutes; no overlapping outages\nInternal service objective: 99.95% availability\nSigned service-level agreement: at least 99.90% monthly\nCounted downtime = unplanned outage minutes only\nAvailability = 1 minus counted downtime / 40,320\nCredit: file evidence within 5 business days of month end\n\nApproved maintenance   32 min     Unplanned   18 and 24 min\nToday: business day 3 after month end",
+    "tasks": [
+      {
+        "prompt": "Which benchmark determines eligibility for the provider's credit?",
+        "options": ["The 99.95% internal objective", "The 99.90% signed commitment", "The prior month's measured availability"],
+        "answer": 1,
+        "why": "The signed service-level agreement defines the credit terms. An internal service-level objective can be stricter without changing the provider's obligation."
+      },
+      {
+        "prompt": "How much downtime counts under the signed formula?",
+        "options": ["74 minutes", "24 minutes", "42 minutes"],
+        "answer": 2,
+        "why": "Add both unplanned outages: 18 plus 24 equals 42. The agreement excludes the 32 minutes of approved maintenance."
+      },
+      {
+        "prompt": "Using the exact threshold before rounding, what was the provider's margin?",
+        "options": ["Missed by 1.68 minutes", "Met with 0 minutes to spare", "Missed by 33.68 minutes"],
+        "answer": 0,
+        "why": "The permitted downtime is 0.10% of 40,320, or 40.32 minutes. The 42 counted minutes exceed that by 1.68. Rounding the availability percentage too early hides the miss."
+      },
+      {
+        "prompt": "What should procurement do on business day 3?",
+        "options": ["Wait for the next monthly service report", "Deduct the credit immediately from the invoice", "Submit the outage records and calculation now"],
+        "answer": 2,
+        "why": "The five-business-day filing window is still open. The contract requires a supported claim and does not authorize an automatic deduction."
+      }
+    ],
+    "handoff": "February's 42 counted outage minutes exceeded the signed allowance by 1.68 minutes. Procurement should file the records and calculation today, then track the claim until the provider confirms the credit.",
+    "sources": [
+      "source-material/text/CompTIA_Security_SY0-801_Exam_Objectives_2.0.txt",
+      "source-material/text/NIST.CSWP.29_CSF_2.0.txt"
+    ]
+  }
+]

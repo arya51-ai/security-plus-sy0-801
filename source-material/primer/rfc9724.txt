@@ -1,0 +1,9 @@
+Title: RFC 9724 — State of Affairs for Randomized and Changing Media Access Control (MAC) Addresses
+URL: https://www.rfc-editor.org/rfc/rfc9724.txt
+Selected excerpts (spacing normalized).
+
+[Text immediately preceding Figure 1]
+Like any other kind of network interface based on IEEE 802 such as Ethernet (i.e., IEEE 802.3), Wi-Fi interfaces have an L2 address (also referred to as a MAC address) that can be seen by anybody who can receive the radio signal transmitted by the network interface. The format of these addresses (for 48-bit MAC addresses) is shown in Figure 1.
+
+[Locally administered addresses]
+Locally administered addresses override the burned-in address, and they can be set up by either the network administrator or the Operating System (OS) of the device to which the address pertains.

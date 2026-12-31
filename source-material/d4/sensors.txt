@@ -1,0 +1,19 @@
+Title: Microsoft Learn: What is agentless scanning in Defender for Cloud?
+URL: https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-agentless-data-collection
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] Agentless machine scanning in Microsoft Defender for Cloud - Microsoft Defender for Cloud | Microsoft Learn
+
+[E2] Agentless machine scanning in Microsoft Defender for Cloud improves the security posture of machines connected to Defender for Cloud.
+
+[E3] Agentless scanning doesn't need any installed agents or network connectivity, and doesn't affect machine performance. Agentless machine scanning:
+
+[E4] Scans for secrets on machines: Locate plain text secrets in your compute environment with agentless secrets scanning.
+
+[E5] Agentless scanning is available in the following Defender for Cloud plans:
+
+[E6] Agentless scanning is available for Azure VMs, AWS EC2 and GCP compute instances connected to Defender for Cloud.
+
+[E7] Defender for Cloud displays scanning results, which consolidates both the agent-based and agentless results on the Security alerts page.
+
+[E8] Defender for Cloud used specific roles and permissions to perform agentless scanning.

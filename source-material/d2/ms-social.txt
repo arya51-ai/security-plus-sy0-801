@@ -1,0 +1,8 @@
+Title: What Is Phishing? | Microsoft Security
+URL: https://www.microsoft.com/en-us/security/business/security-101/what-is-phishing
+
+Smishing : phishing via SMS, urging recipients to click on a link or provide information.
+
+Spear phishing : A targeted method where attackers impersonate a trusted source, like their boss, to steal information.
+
+Vishing : phishing via phone calls to collect sensitive information.

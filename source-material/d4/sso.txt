@@ -1,0 +1,23 @@
+Title: Microsoft Learn: Single sign-on options in Microsoft Entra ID
+URL: https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/what-is-single-sign-on
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] Single sign-on (SSO) lets users sign in once and reach many applications. This article explains what SSO is, why it helps ISVs and organizations, the SSO options in Microsoft Entra ID, and how the sign-in process works.
+
+[E2] With SSO, users sign in with one set of credentials. They can then open every assigned application without signing in again.
+
+[E3] SSO matters to two audiences. Independent software vendors (ISVs) build applications for enterprise customers. Organizations manage application access for their users. You might be a developer who integrates an app with Microsoft Entra ID, or an admin who plans an SSO rollout. In both roles, SSO basics help you improve security and the user experience.
+
+[E4] SSO offers clear benefits for two groups: ISVs and the people who use and manage apps.
+
+[E5] For ISVs, SSO makes an application easier to sell and support:
+
+[E6] Enterprise readiness: SSO makes your app a fit for enterprise customers.
+
+[E7] Competitive advantage: Enterprise buyers often require SSO.
+
+[E8] For users and admins, SSO improves daily access and security:
+
+[E9] The right SSO method depends on how an app authenticates and where it runs. Microsoft Entra ID supports several approaches.
+
+[E10] Federation-based SSO gives the richest integration. Microsoft Entra ID authenticates users and sends identity information to apps through standard protocols.

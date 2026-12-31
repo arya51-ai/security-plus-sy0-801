@@ -1,0 +1,10 @@
+Title: RFC 4217 – Securing FTP with TLS
+URL: https://www.rfc-editor.org/rfc/rfc4217.txt
+
+Abstract (excerpt)
+
+   This document describes a mechanism that can be used by FTP clients
+   and servers to implement security and authentication using the TLS
+   protocol defined by RFC 2246, "The TLS Protocol Version 1.0.", and
+   the extensions to the FTP protocol defined by RFC 2228, "FTP Security
+   Extensions".

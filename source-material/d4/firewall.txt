@@ -1,0 +1,13 @@
+Title: Fortinet: What is a firewall?
+URL: https://www.fortinet.com/resources/cyberglossary/firewall
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E2] First-generation firewalls began in 1989 with the packet filtering approach. These firewalls examine individual data packets, making decisions to allow or block them based on predefined rules. However, these were unable to identify if those packets contained malicious code (i.e., malware).
+
+[E3] Third-generation firewalls emerged in the latter half of the early 2000s. Often called proxy firewalls or application-level gateways, these act as intermediaries between a client and server, forwarding requests and filtering responses.
+
+[E4] Then, it decides to block or allow the traffic based on the data located in the “packet header.” This may include source and destination IP addresses, port numbers, protocols, and other information. Altogether, this process is called packet filtering.
+
+[E5] Application-level gateways, or proxy firewalls, act as an intermediary between internal and external systems. Notably, they operate at Layer 7 of the Open Systems Interconnection (OSI) model — the application layer. As the closest layer to the end-user, Layer 7 applications include web browsers, email clients, and instant messaging tools.
+
+[E6] Proxy firewalls intercept and analyze all incoming and outgoing traffic, applying granular security policies to control access and protect the network. They offer packet filtering, application-level inspection, URL filtering, and more.

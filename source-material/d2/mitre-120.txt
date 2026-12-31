@@ -1,0 +1,10 @@
+Title: CWE - CWE-120: Buffer Copy without Checking Size of Input (5.1)
+URL: https://cwe.mitre.org/data/definitions/120.html
+
+The product copies an input buffer to an output buffer without verifying that the size of the input buffer is less than the size of the output buffer.
+
+Use a language that does not allow this weakness to occur or provides constructs that make this weakness easier to avoid.
+
+Use a vetted library or framework that does not allow this weakness to occur or provides constructs that make this weakness easier to avoid.
+
+Comprehensive Categorization: Memory Safety

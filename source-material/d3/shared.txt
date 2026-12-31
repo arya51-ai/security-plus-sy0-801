@@ -1,0 +1,42 @@
+Title: Shared responsibility in the cloud - Microsoft Azure | Microsoft Learn
+URL: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
+
+Shared responsibility in the cloud
+
+As you consider and evaluate public cloud services, it's critical to understand the shared responsibility model and which security tasks the cloud provider handles and which tasks you handle. Workload responsibilities vary depending on whether the workload is hosted on software as a service (SaaS), platform as a service (PaaS), infrastructure as a service (IaaS), or in an on-premises datacenter:
+
+For generative AI workloads, see the AI shared responsibility model. For autonomous, tool-using AI agents, see the AI agent shared responsibility model.
+
+This article uses "responsibility" in a governance sense: who is expected to configure, operate, and monitor each control. It is illustrative guidance and is not intended to convey legal conclusions or to modify or contradict the terms of any agreement between you and Microsoft.
+
+Division of responsibility
+
+In an on-premises datacenter, you own the whole stack. As you move to the cloud, some responsibilities transfer to Microsoft. The following diagram illustrates the areas of responsibility between you and Microsoft, according to the type of deployment of your stack.
+
+For all cloud deployment types, you own your data and identities. You're responsible for protecting the security of your data and identities, on-premises resources, and the cloud components you control. Cloud components you control vary by service type.
+
+Responsibility matrix
+
+The following table details the division of responsibility between you and Microsoft for each area of your stack:
+
+Responsibilities you always retain
+
+Regardless of the type of deployment, you always retain the following responsibilities:
+
+Shared responsibilities explained
+
+Some responsibilities are shared between you and Microsoft, with the division varying by service model:
+
+Cloud security advantages
+
+The cloud offers significant advantages for solving longstanding information security challenges. In an on-premises environment, organizations likely have unmet responsibilities and limited resources to invest in security. This situation creates an environment where attackers can exploit vulnerabilities at all layers.
+
+Common examples of unmet responsibilities in traditional on-premises environments include:
+
+The following diagram shows a traditional approach where limited resources lead to many unmet security responsibilities. In the cloud-enabled approach, you can shift day-to-day security responsibilities to your cloud provider and reallocate your resources.
+
+In the cloud-enabled approach, you can also apply cloud-based security capabilities more effectively and use cloud intelligence to improve threat detection and response time. By shifting responsibilities to the cloud provider, organizations can get more security coverage. This shift helps them reallocate security resources and budget to other business priorities.
+
+Next step
+
+Learn more about shared responsibility and strategies to improve your security posture in the Well-Architected Framework's overview of the security pillar.

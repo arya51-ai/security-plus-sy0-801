@@ -1,0 +1,4 @@
+RFC 1796: Not All RFCs are Standards
+https://www.rfc-editor.org/rfc/rfc1796.txt
+
+Not All RFCs are Standards Status of this Memo This memo provides information for the Internet community. This memo does not specify an Internet standard of any kind. Distribution of this memo is unlimited. Abstract This document discusses the relationship of the Request for Comments (RFCs) notes to Internet Standards. Not All RFCs Are Standards The "Request for Comments" (RFC) document series is the official publication channel for Internet standards documents and other publications of the IESG, IAB, and Internet community. From time to time, and about every six months in the last few years, someone questions the rationality of publishing both Internet standards and informational documents as RFCs. The argument is generally that this introduces some confusion between "real standards" and "mere publications".

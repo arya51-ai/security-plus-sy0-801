@@ -1,0 +1,7 @@
+Title: Microsoft Learn: Investigate devices in Microsoft Defender for Endpoint
+URL: https://learn.microsoft.com/en-us/defender-endpoint/respond-machine-alerts
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E2] Isolating devices from the network is supported when Defender is running in passive mode on all supported Windows operating systems, macOS and Linux supported versions.
+
+[E5] The device isolation feature disconnects the compromised device from the network while retaining connectivity to the Defender for Endpoint service, which continues to monitor the device. On Windows 10, version 1709 or later, you can use selective isolation for more control over the network isolation level. You can also choose to enable Outlook and Microsoft Teams connectivity.

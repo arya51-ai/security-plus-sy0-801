@@ -1,0 +1,5 @@
+Title: Bugcrowd: Bug bounty program
+URL: https://www.bugcrowd.com/glossary/bug-bounty-program/
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] Reward and remediate. The first researcher to report a valid, in-scope issue is paid from the bounty pool, and the finding moves to the development team for a fix.

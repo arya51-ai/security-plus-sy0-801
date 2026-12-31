@@ -1,0 +1,9 @@
+Title: Microsoft Learn: SAML 2.0 single sign-on protocol
+URL: https://learn.microsoft.com/en-us/entra/identity-platform/single-sign-on-saml-protocol
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E2] This article covers the SAML 2.0 (Security Assertion Markup Language) authentication requests and responses that Microsoft Entra ID supports for single sign-on (SSO).
+
+[E3] XML Digital Signature urn:oasis:names:tc:SAML:2.0:ac:classes:XMLDSig
+
+[E4] This element specifies conditions that define the acceptable use of SAML assertions.

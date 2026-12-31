@@ -1,0 +1,17 @@
+Title: Microsoft Learn: Email authentication in Microsoft 365
+URL: https://learn.microsoft.com/en-us/defender-office-365/email-authentication-about
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] Sender Policy Framework (SPF): Specifies the source email servers that are authorized to send mail for the domain.
+
+[E2] DomainKeys Identified Mail (DKIM): Uses a domain to digitally sign important elements of the message to ensure the message remains unaltered in transit.
+
+[E3] Domain-based Message Authentication, Reporting and Conformance (DMARC): Specifies the action for messages that fail SPF or DKIM checks for senders in the domain, and specifies where to send the DMARC results (reporting).
+
+[E4] The MAIL FROM address (also known as the 5321.MailFrom address, P1 sender, or envelope sender) is the email address used in the transmission of the message between SMTP email servers. This address is typically recorded in the Return-Path header field in the message header (although the source email server can designate a different Return-Path email address). This email address is used in non-delivery reports (also known as NDRs or bounce messages).
+
+[E7] Identify valid sources of mail from the MAIL FROM domain.
+
+[E9] SPF validates sources for senders in the MAIL FROM domain only. SPF doesn't consider the domain in the From address or alignment between the MAIL FROM and From domains:
+
+[E12] The forwarding server isn't authorized to send mail from the original MAIL FROM domain, so the message can't pass SPF authentication (a false positive).

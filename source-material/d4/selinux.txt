@@ -1,0 +1,17 @@
+Title: Red Hat: What is SELinux?
+URL: https://www.redhat.com/en/topics/linux/what-is-selinux
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] SELinux defines access controls for the applications, processes, and files on a system. It uses security policies, which are a set of rules that tell SELinux what can or can’t be accessed, to enforce the access allowed by a policy.
+
+[E2] When an application or process, known as a subject, makes a request to access an object, like a file, SELinux checks with an access vector cache (AVC), where permissions are cached for subjects and objects.
+
+[E3] If SELinux is unable to make a decision about access based on the cached permissions, it sends the request to the security server. The security server checks for the security context of the app or process and the file. Security context is applied from the SELinux policy database. Permission is then granted or denied.
+
+[E4] The type label is the most important field because standard SELinux policies use it to control system permissions. The user, role, and level fields are reserved for advanced configurations, such as multilevel security (MLS) or multicategory security (MCS).
+
+[E5] With DAC, files and processes have owners. You can have the user own a file, a group own a file, or other, which can be anyone else. Users have the ability to change permissions on their own files.
+
+[E6] Unlike standard Linux permissions, SELinux uses centrally managed policies to control access. Because an action requires permission from both standard file settings (DAC) and SELinux, it acts as a safety net. Even if a directory's permissions are accidentally set to world-readable (chmod 777), SELinux can still block unauthorized processes from accessing it.
+
+[E7] SELinux policies let you be specific and cover a large number of processes. You can make changes with SELinux to limit access between users, files, directories, and more.

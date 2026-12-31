@@ -1,0 +1,15 @@
+Title: IBM: What is predictive analytics?
+URL: https://www.ibm.com/think/topics/predictive-analytics
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] Predictive analytics is a branch of advanced analytics that makes predictions about future outcomes by using historical data combined with statistical modeling, data mining techniques and machine learning.
+
+[E2] Today’s companies generate enormous amounts of data—from log files to images and video—stored across many different systems and repositories throughout the organization. To extract real-time insights from this data, data scientists apply deep learning and machine learning algorithms that identify patterns and predict future events.
+
+[E3] Predictive analytics works by using historical data and past patterns to forecast future outcomes. Predictive analytics draws on artificial intelligence (AI) and machine learning (ML) techniques to automate the data process and analyze large datasets quickly.
+
+[E4] Descriptive analytics: Analyzing historical data to understand what happened in the past.
+
+[E5] Diagnostic analytics: Using historical data to learn why something happened in the past.
+
+[E6] Predictive analytics: Examining historical and current data to predict future trends and patterns.

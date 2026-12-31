@@ -1,0 +1,12 @@
+Title: Avoiding Social Engineering and Phishing Attacks | CISA
+URL: https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks
+
+Vishing is the social engineering approach that leverages voice communication.
+
+Smishing is a form of social engineering that exploits SMS, or text, messages.
+
+Be suspicious of unsolicited phone calls, visits, or email messages from individuals asking about employees or other internal information. If an unknown individual claims to be from a legitimate organization, try to verify his or her identity directly with the company.
+
+If you are unsure whether an email request is legitimate, try to verify it by contacting the company directly. Do not use contact information provided on a website connected to the request; instead, check previous statements for contact information. Information about known phishing attacks is also available online from groups such as the Anti-Phishing Working Group. (See the APWG eCrime Research Papers ).
+
+If you believe you might have revealed sensitive information about your organization, report it to the appropriate people within the organization, including network administrators. They can be alert for any suspicious or unusual activity.

@@ -1,0 +1,15 @@
+Title: OpenTelemetry: Traces
+URL: https://opentelemetry.io/docs/concepts/signals/traces/
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] Traces give us the big picture of what happens when a request is made to an application. Whether your application is a monolith with a single database or a sophisticated mesh of services, traces are essential to understanding the full “path” a request takes in your application.
+
+[E2] A Tracer creates spans containing more information about what is happening for a given operation, such as a request in a service. Tracers are created from Tracer Providers.
+
+[E3] Spans can be nested, as is implied by the presence of a parent span ID: child spans represent sub-operations. This allows spans to more accurately capture the work done in an application.
+
+[E4] The Trace ID representing the trace that the span is a part of
+
+[E5] Because Span Context contains the Trace ID, it is used when creating Span Links.
+
+[E6] Since span events also contain attributes, the question of when to use events instead of attributes might not always have an obvious answer. To inform your decision, consider whether a specific timestamp is meaningful.

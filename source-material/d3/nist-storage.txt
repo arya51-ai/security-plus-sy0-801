@@ -1,0 +1,322 @@
+Title: NIST SP 800-209: Security Guidelines for Storage Infrastructure
+URL: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-209.pdf
+
+[PDF page 40]
+NIST SP 800-209
+SECURITY GUIDELINES FOR STORAGE INFRASTRUCTURE
+Continuous data protection, and,
+Point-in-time copies and snapshots.
+•
+•
+The security recommendations in this section provide the due diligence aspects associated with
+implementing each of the controls above. Additional adjacent requirements are included in
+sections 4.7, “Isolation”, and 4.8, “Restoration Assurance”.
+In discussing various aspects of storage management, access, usage and protection, it is useful to
+identify and differentiate between different data planes. A data plane is a loosely grouped set of
+access methods, protocols, communication, access control and authorization, and operations that
+are applicable to a data object (or a set of related data objects). Note that the provided list is by
+no means binding, some of the mentioned aspects could be omitted, and other – such as network
+filtering rules, the roles and authorization mechanisms used to allow I/O, etc. can be added. For
+example, a block-device could be associated with one or more of the following planes:
+“Data consumption plane” - defined in this example as the set of access protocols used to
+perform I/O operations, the I/O operations themselves, and the physical and logical
+network connections used to perform such operations.
+“Data management plane” - includes protocols, operations and network access used to
+create and destroy the device, to configure its attributes, to map it to hosts, etc.
+“Data protection plane” - includes protocols, operations and network access used to
+replicate, snapshot, backup and archive the content of the device.
+•
+•
+•
+The chosen design and implementation can greatly influence the degree of separation between
+different planes. Separation is a function of multiple variables, including – but not limited to:
+•
+•
+•
+•
+Network Layer 2 separation – e.g., using different Virtual Local Area Networks
+(VLANs) will increase separation between planes, while using the same ones will
+reduce it.
+Network logical separation – e.g., using separate IP subnets, will increase separation,
+while using the same subnet will reduce it.
+Filtering and ACLs – e.g., adding ACLs to prevent management operations on data
+consumption planes will increase its separation from the data management plane.
+Authorization – e.g., using different users and roles for each plane and restricting each
+role permissions only to rights associated with that plane.
+As a general rule, increasing granularity and separation of data planes can positively impact
+the security of data assets at a potential cost of increased management and administration
+overhead, and of additional network-related requirements (additional switch ports, I/O
+controllers, etc.). In the above example, poor separation between data consumption and data
+protection planes might allow an adversary that gains control over a host that is mapped to
+the block device not only to corrupt the content of the device, but also to damage copies and
+backups. Poor separation between data consumption and data management planes might
+allow the adversary to impact other storage devices.
+30
+
+[PDF page 41]
+NIST SP 800-209
+4.2.1
+SECURITY GUIDELINES FOR STORAGE INFRASTRUCTURE
+Data Backup and Recovery, and Archiving
+DP-SS-R1: A data protection plan or policy should be established prior to deployment and
+should include, at the minimum, the following:
+(a) Tiering, frequency, and number of copies specification, to meet organization recovery goals.
+Specification may include more than one tier (e.g., continuous, hourly, daily, weekly, etc.),
+and should include for each tier:
+a. Frequency and retention - e.g., 48 hourly snapshots, 30 daily backups
+b. Type – e.g., full, incremental, continuous (such as file versioning, journal or log
+shipping and archiving), replication, point-in-time copies, etc.
+(b) Types of media to be used.
+(c) Encryption requirements – for data at rest (in particular, encryption methods applied to
+backup data should be at least as secure as encryption of the protected data), and for data in
+transit. Encryption key retention and key rotation should also be considered.
+(d) Other protection requirements, such as digital signing, archiving, location, facility security
+(including fire, explosion, and magnetic interference protection), immutability and locking,
+minimum number of copies per backup set, and the geographic distribution of such copies.
+(e) Reference to applicable regulatory frameworks with appropriate controls.
+(f) Comprehensive lifecycle management that includes tracking of data copies and backups
+against protection and retention policies, including affirmative deletion of no longer needed
+ones.
+(g) Restore procedures.
+DP-SS-R2: The data protection plan or policy should be comprehensive enough to:
+(a) Cover all data assets of the enterprise irrespective of where they reside (i.e., on-premises or
+in the cloud). It is acceptable to refrain from protecting data assets with no significance to the
+organization, or that can be re-created from other protected data sources within the required
+RTO, but such omissions should be documented.
+(b) Be organized by the type of data involved (e.g., Tier 1, Tier 2, etc.).
+(c) Consider data integrity at the application and business process levels (e.g., if two components
+should be recovered to the same point in time to function properly, then federated
+consistency mechanisms or equivalent should be planned and implemented).
+(d) Consider the required restoration speed to meet business or regulatory requirements - so that
+implementation would be based on technology stacks with appropriate characteristics (e.g.,
+disk-based, point-in-time copies such as snapshots or clones, vs. tape or over-WAN
+recovery).
+DP-SS-R3: In addition to a backup plan or policy, standard operating procedures relating to the
+backup should:
+(a) Monitor the execution of backups based on policy and associated notification mechanisms.
+(b) Periodically test backups (at least monthly for critical data) to verify their integrity and their
+ability to be restored. For applications with strict restoration speed requirements, an end-toend test restore should be performed (e.g., a complete recovery of the dataset to a sandbox
+recovery environment, simulating real-life restoration scenarios).
+(c) An up-to-date recovery catalog should be kept to track each copy (including backup,
+replication, Point-in-Time copies, etc.) that records which anti-malware tools it has been
+31
+
+[PDF page 43]
+NIST SP 800-209
+SECURITY GUIDELINES FOR STORAGE INFRASTRUCTURE
+referred to by vendors as “Snapshots”, “Clones”, etc.), filesystem-level copies, database-level
+copies, cloud storage pool copies, etc.
+DP-SS-R10: When point-in-time copies, such as snapshots, are used as part of the backup
+scheme, they should be configured accordingly:
+(a) To meet the recovery point objective (RPO) requirements of the target data sets in the
+snapshot. For example, if the business or compliance standards require that no more than five
+minutes of committed data could be lost in recovery, then the snapshot interval should be five
+minutes or less.
+(b) To meet retention requirements. For example, if hourly copies are required for at least 48
+hours, ensure that a sufficient number of hourly snapshots is preserved.
+DP-SS-R11: Obsolete snapshots and clones should be removed to reduce the attack surface.
+4.2.4
+Continuous Data Protection
+DP-SS-R12 – Security considerations for using continuous data protection: Other than the
+functional benefits (e.g., improved RPO, finer-grained retention), the use of continuous data
+protection techniques (e.g., CDP, versioning of source data or of replicas in cloud file- and
+object-storage, and transaction log shipping) can also assist in improving forensics for sensitive
+data. While potentially extremely time consuming, replaying to previous versions of data can
+help learn more about the attack profile, its timing, etc.
+4.3
+Authentication and Data Access Control
+Storage infrastructure systems are administered by designated users who use various accounts to
+access these systems. The administrative users and their management hosts constitute an
+important attack surface that can be exploited by attackers. Since the individuals who manage the
+storage systems and infrastructure are generally privileged users, the allocation and use of
+privileged access rights should be restricted and controlled. Inappropriate use of system
+administration privileges can be a major contributing factor to the failures or breaches of storage
+systems.
+A "least privilege model" that leverages specific roles should be implemented. According to ISO
+Standard ISO/IEC 27040 [10], the following roles should be implemented and used within
+storage technologies:
+•
+•
+•
+Security Administrator – This role has "view” and “modify" rights to establish and
+manage accounts, create and associate roles and permissions for all user and
+administrative operations, creation of policies regarding all authenticators (e.g., shared
+secrets), manage certificate and key stores, manage encryption and key management,
+manage auditing and logging, and set access controls.
+Storage Administrator – This role has "view” and “modify" rights for all aspects of the
+storage system. No access is granted to security-related elements or data.
+Security Auditor – This role has "view" rights that allow for entitlement reviews,
+verification of security parameters and configurations, and inspections of audit logs. No
+access is granted to the storage, configuration, or data.
+33
+
+[PDF page 47]
+NIST SP 800-209
+SECURITY GUIDELINES FOR STORAGE INFRASTRUCTURE
+AC-SS-R23 – Implement a “message of the day” and “login banner” notice: The “message
+of the day” or “login banner” notice should appear before every login to any storage
+infrastructure component or system via UI, Command Line Interface (CLI), or API (if
+applicable). The message should include a legal notice and a warning that the user is accessing a
+restricted system with sensitive data, as well as any additional warnings and meaningful
+messages according to the organization’s security and privacy policies.
+4.3.5
+SAN-Specific Recommendations
+The topic of SAN-related access control involves multiple aspects. Some overlap with Network
+Configuration and Administrative Access, which are covered in other sections.
+To eliminate repetition:
+• Access control recommendations closely related to the network infrastructure (e.g.,
+switch, port, HBAs, and NICs configuration; additional zoning guidelines) and protocols
+are discussed in Section 4.6. Encryption of data in transit (one of the mechanisms for
+access control) is covered in Section 4.9.
+• Administrative access is discussed in Section 4.10.
+• Data-related access control is discussed in this section and covers block device-related
+access control, implementation of zoning and access control specification for joining the
+fabric.
+For a complete appreciation of all access control aspects, please refer to all three sections.
+AC-SS-R24 – Block-device access control: The set of hosts that can access a set of SAN
+storage devices should be restricted through zoning (software or hardware) and masking to the
+minimum required access.
+AC-SS-R25 – Block-device copy and replica access control: The set of hosts that can access a
+set of SAN-replicated block-devices, snapshots, and other types of point-in-time copies of such
+block-devices should be restricted through zoning and masking to the minimum required access.
+In many cases, a host granted access to a device should not be allowed to access a copy.
+AC-SS-R26: The permission for default zone (which may be product-specific) should always be
+configured as “deny all.”
+AC-SS-R27: The zoning should be implemented in a switched SAN fabric based on sound logic
+particularly as it relates to the separation of environments and traffic type, which should be
+separated to the maximum possible extent, by:
+(a) Environment: development vs. test vs. production, etc.
+(b) Type of traffic: data access vs. management vs. replication vs. backup
+(c) Type of hosts: virtualized vs. physical
+(d) Storage device type: tape vs. disk
+AC-SS-R28: When software zoning is implemented, hosts should only be allowed to connect to
+storage devices provided by the simple name server (SNS) – by looking it up at the software
+zoning table – and not directly using device discovery.
+37
+
+[PDF page 54]
+NIST SP 800-209
+•
+SECURITY GUIDELINES FOR STORAGE INFRASTRUCTURE
+Hard zoning – Hard zoning uses physical port numbers on SAN switches, thereby
+physically blocking access to a zone from any device outside of the zone. This type of
+zoning protects from WWN spoofing attacks as it does not rely on host identity. If the
+organization’s physical access is thoroughly protected (i.e., it is improbable that an
+intruder will access a physical port), this method may be preferable.
+NC-SS-R8 – Limit which SAN Fibre-Channel physical and logical ports can be used for
+management on all SAN switches and storage arrays.
+NC-SS-R9 – Limit communication between switches: Limit communication between SAN
+switches based on security policies, while ensuring that switches can only communicate with
+switches that are necessary.
+NC-SS-R10 – Persistently disable unused SAN ports to prevent the accidental or deliberate
+connection of unauthorized equipment
+4.6.2
+IP Storage Networking
+NC-SS-R11 – IP storage network separation: When it comes to storage-related
+communication over IP networks, sound logic should be applied to the separation of
+environments and traffic type (at both layer 2 and layer 3 of the network stack). Sensitive
+environments should be separated to the maximum possible extent, based on:
+(a) Type of traffic: data access protocols vs. management vs. replication vs. backup vs. host
+and application networking
+(b) In sensitive environments, further separate the management traffic of different solutions,
+vendors, and technologies. For example, if two or more storage solutions are in use (e.g.,
+different array technologies, Server-Based SAN products, switch technologies, storage
+virtualization, or any combination thereof), and each one has a separate set of
+management tools, management traffic for each environment should be separated from
+the others.
+(c) Data access protocols (e.g., iSCSI vs. NFS vs. proprietary vendor protocols, such as
+Server-based SAN).
+(d) Type of servers or hosts accessing data: virtualized hosts vs. physical hosts
+NC-SS-R12 – IP or Ethernet management ports of SAN switches should reside in an
+isolated subnet, including separation from subnets used for data access between hosts and
+storage and for host-to-host communication.
+44
+
+[PDF page 57]
+NIST SP 800-209
+SECURITY GUIDELINES FOR STORAGE INFRASTRUCTURE
+authentication. Note that the use of authentication does not provide encryption or integrity
+protection to the channel.
+NC-SS-R26 – Use of Network Data Management Protocol (NDMP) security features:
+NDMP provides means for direct transport between storage arrays and backup devices. When
+used the following security features should be configured, including:
+(a) Access control over which hosts can initiate NDMP sessions.
+(b) The challenge-response authentication (do not use the plaintext authentication option)
+(c) Log NDMP connection attempts.
+(d) An NMDP password that meets the organizational password policy (e.g., length,
+complexity, etc.)
+(e) Restricted NDMP-related rights that require user only.
+(f) Encrypted NDMP control connections.
+(g) NDMP throttling per session or per server.
+NC-SS-R27 – Use TLS in LDAP: Use TLS to secure LDAP connections when setting up
+Active Directory options for storage systems.
+NC-SS-R28 – Additional protocols: When additional protocols such as SymAPI, Storage
+Management Initiative Specification (SMI-S), Global Name Server (GNS), and others are used,
+consider adapting the recommendations in Sections 4.6.2 and 4.6.3 for their use. In particular:
+(a) Isolate traffic for data access and management from other environments.
+(b) Limit TCP and UDP ports.
+(c) Enable encryption.
+4.7
+Isolation
+When production data is damaged or lost, organizations should be able to recover it using
+replicated or backed up data copies. If the damage is the result of a malicious attack, and the
+attackers were also able to compromise the backup data copies, the attack on the production
+environment can have a devastating effect since the organization will not have the ability to
+recover. To improve resilience of backup copies, sufficient isolation should be guaranteed
+between data assets and their recovery copies.
+In this context, organizations should distinguish between at least two separate data protection
+scenarios:
+• Non-malicious recovery – requiring data copies that can be used in the event of a natural
+disaster, hardware failure, human error, etc. These can include local copies (e.g.,
+snapshots taken before performing maintenance), DR copies, backups, and long-term
+archives. The “closer” the copy is to the production environment, the more likely it is to
+be mapped to compute systems for the purpose of testing and DR.
+• Cyber-attack recovery – requiring data copes that are hardened, locked, and kept in
+isolation. The design should strive to achieve a state where these copies could not be
+impacted by anything, including scenarios wherein production volumes or other types of
+copies they are linked to have been compromised.
+47
+
+[PDF page 60]
+NIST SP 800-209
+SECURITY GUIDELINES FOR STORAGE INFRASTRUCTURE
+(c) Disabling exposed data ports (e.g., USB, network).
+(d) Using power conditioning, or separated power circuits.
+IS-SS-R9 – Perform periodic isolation reviews: The above isolation recommendations should
+be checked at least once per year, as part of a periodic audit to ensure that there are no
+configuration gaps or drifts that may compromise the isolation of the cyber-attack recovery copy.
+Sensitive and high-value storage systems may require at least a quarterly audit, and after every
+major change - whichever comes first. Audit results should be documented.
+IS-SS-R10 – Consider the use of immutable storage, which could help further isolate and
+protect recovery data (e.g., retention locking, vault locking, immutability policies).
+4.8
+Restoration Assurance
+To ensure successful recovery from BC or DR events, and a cyber-attack, it is not enough to
+simply have a process in place. Organizations should also verify that all components of critical
+data assets are protected and can be restored faithfully, consistently, and completely and that the
+speed and currency of restoration are aligned with business and regulatory requirements. In many
+cases, organizations have backups of their critical systems but do not regularly check whether
+these backups can actually be used to restore the system. However, due to configuration drifts,
+changes in the environment, or even a malicious attack that compromises the backups, they are
+faced with a reality in which they cannot use the backed-up data to recover. The following
+security recommendations apply for obtaining restoration assurance.
+RA-SS-R1 – Ensure the completeness of recovery copies: All storage elements that contain
+components of critical data assets should be protected and backed up to support both DR and
+cyber-attack recovery. This includes storage volumes, critical file systems, databases, software
+images, certificates, encryption keys, startup files, catalog info, ACLs, virtualization settings, and
+configuration files.
+RA-SS-R2 – Protect all dependent components: Dependent components, such as Active
+Directory and DNS, external key management systems should be protected to enable full
+recovery. If automated build-processes are used to configure storage, source-code repositories,
+build-environment, and build-procedures should be protected as well.
+RA-SS-R3 – The availability of all relevant software and hardware components: All of the
+relevant software and hardware components (e.g., drivers, firmware) used to run the system
+should be backed up, protected, and available for a restore operation.
+RA-SS-R4 – The elected backup and data copies technologies and media should match
+organizational RTO requirements: Recovery time objective (RTO), is a Key Performance
+Indicator (KPI) used to define the expected recovery speed. The ability to meet RTOs should be
+examined holistically, including all dependent and related components (e.g., restoration of data,
+configuration files, encryption keys) while also balancing the actual recovery speed that is
+required with the cost that it would take to align all of the dependent components to enable this
+expected recovery speed.
+50

@@ -1,0 +1,185 @@
+Title: NIST SP 800-188: De-Identifying Government Datasets: Techniques and Governance
+URL: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-188.pdf
+
+[PDF page 67]
+NIST SP 800-188
+September 2023
+data that are encrypted with a weak key, organizations must utilize administrative controls
+to ensure that keys are both unpredictable and suitably protected.
+Because encryption may be reversed and both approaches may be the subject of a successful brute force attack, the use of encryption or hashing to protect direct identifers is not
+recommended [66, 154].
+4.3.3.
+De-Identifying Numeric Quasi-Identifers
+Once a determination is made regarding quasi-identifers, they should be transformed. A
+variety of techniques are available to transform quasi-identifers:
+• Top and bottom coding. Outlier values that are above or below certain values are
+coded appropriately. For example, the Safe Harbor method under the HIPAA Privacy
+Rule calls for ages over 89 to be “aggregated into a single category of age 90 or
+older” [162, § 164.514 (b)(2)].
+• Micro aggregation. Individual microdata are combined into small groups that preserve data analysis capabilities while providing for some disclosure protection.
+• Generalize categories with small counts. When preparing contingency tables, several categories with small values may be combined. For example, rather than reporting that there are two people with blue eyes, one person with green eyes, and one
+person with hazel eyes, it may be reported that there are four people with blue, green,
+or hazel eyes.
+• Data suppression. Cells in contingency tables with counts lower than a predefned
+threshold can be suppressed to prevent the identifcation of attribute combinations
+with small numbers [171].
+• Blanking and imputing. Specifc values that are highly identifying can be removed
+and replaced with imputed values.
+• Attribute or record swapping. Attributes or data values are swapped within a set of
+similar records. For example, data that represent families in two similar towns within
+a county might be swapped. “Swapping has the additional quality of removing any
+100-percent assurance that a given record belongs to a given household” [160, p.
+31] while preserving the accuracy of regional statistics, such as sums and averages.
+In this case, the average number of children per family in the county would be unaffected by data swapping. However, swapping may damage or destroy important
+relationships within the data and introduce systematic biases, depending on how the
+swapping candidates are selected, so it must be performed carefully to avoid these
+issues.
+• Noise addition. Also called “noise infusion,” and “noise injection” (and occasionally “partially synthetic data”), this approach adds small random values to attributes.
+53
+
+[PDF page 68]
+NIST SP 800-188
+September 2023
+For example, instead of reporting that a person is 84 years old, the person may be
+reported as being 79 years old. Noise addition increases variance in reported statistics and leads to regression dilution, also known as attenuation bias, in estimated
+regression coeffcients and decreased correlations among attributes [47, 8]. When
+combined with a requirement for the non-negative reporting of attributes, such as
+age or population, noise addition may also introduce systematic bias since more values are increased in value than decreased.
+These techniques (and others) are described in detail in several publications, including:
+• The Data Protection Toolkit (BETA). A website maintained by the Federal Committee on Statistical Methodology for the purpose of promoting data access while
+protecting confdentiality throughout the federal statistical system [40], which can be
+found at https://nces.ed.gov/fcsm/dpt.
+• The Anonymisation Decision-Making Framework (2nd Edition). By Mark Elliot, Elaine MacKey and Kieron O’Hara, UKAN, University of Manchester, Manchester, UK, 2020. This 119-page book provides tutorials and worked examples for
+de-identifying data and calculating risk [56].
+• IHE IT Infrastructure Handbook: De-Identifcation. Integrating the Healthcare
+Enterprise, June 6, 2014. IHE offers a variety of guides, including one on deidentifcation at http://www.ihe.net/User Handbooks [78].
+Swapping and noise addition both introduce noise into the dataset, such that records literally contain incorrect data. Certain kinds of noise addition have been mathematically
+proven to provide formal privacy guarantees. Swapping has no such guarantees.
+All of these techniques impact data accuracy, but whether they impact data utility depends
+on the downstream uses of the data. For example, top-coding household incomes will not
+impact a measurement of the 90-10 quantile ratio, but it will impact a measurement of the
+top 1 % of household incomes [129].
+Statistical agencies should document the specifc statistical disclosure techniques that they
+used when performing statistical disclosure limitation. Where possible, statistical agencies
+should document the specifc parameters used in data-protecting transformations [8]. This
+documentation should accompany the release of de-identifed data. Without such transparency, data users may reach erroneous conclusions regarding their working data [72,
+150, 76, 6].
+4.3.4.
+De-Identifying Dates
+Dates can exist in many ways in a dataset. Dates may be in particular kinds of typed
+columns, such as a date of birth or the date of an encounter. Dates may be present as a
+number, such as the number of days since an epoch like January 1, 1900. Dates may be
+54
+
+[PDF page 86]
+5.
+Software Requirements, Evaluation, and Validation
+Agencies should clearly defne the requirements for de-identifcation algorithms and the
+software that implements those algorithms. They should be sure that the algorithms that
+they intend to use are validated, that the software implements the algorithms as expected,
+and that the data that result from the operation of the software are correct.
+Today, there a growing number of algorithms and tools for performing de-identifcation,
+data masking, and other privacy-preserving operations. NIST maintains a list of some
+of these tools38 . Such tools are also increasingly being evaluated in academic literature [144] and by NIST [135, 1]. Although there are no widely accepted performance
+standards or certifcation procedures at present, NIST is conducting a series of Collaborative Challenges “designed to spur research, innovation, and understanding of data deidentifcation techniques.” Details of the NIST Collaborative Challenges program can be
+found at https://www.nist.gov/itl/applied-cybersecurity/privacy-engineering/collaborationspace/challenges/collaborative-0.
+5.1.
+Evaluate the Privacy-Preserving Techniques
+Software evaluation should begin with a determination of the privacy preserving techniques
+used by the software. The agency should determine that the algorithm is appropriate for
+the task at hand and that it has not been superseded by a new algorithm or approach that
+provides a more appropriate risk/utility trade-off.
+There have been decades of research in the feld of statistical disclosure limitation and
+de-identifcation, and understanding in the feld has evolved over time. Agencies should
+not base their technical evaluation of a technique solely on the fact that the technique has
+been published in peer-reviewed literature or that the agency has a long history of using
+the technique and has not experienced any problems. Instead, it is necessary to evaluate
+proposed techniques through the totality of scientifc experience and with regard to current
+threats.
+Traditional statistical disclosure limitation and de-identifcation techniques base their risk
+assessments – in part – on an expectation of what kinds of data are available to a data
+intruder to conduct a linkage attack. Where possible, these assumptions should be documented and published along with a description of the privacy-preserving techniques that
+were used to transform the datasets prior to release so that they can be reviewed by external
+experts and the scientifc community.
+38 https://www.nist.gov/itl/applied-cybersecurity/privacy-engineering/collaboration-space/focus-areas/de-
+id/tools
+72
+
+[PDF page 87]
+NIST SP 800-188
+September 2023
+Because our understanding of privacy technology and the capabilities of privacy attacks are
+rapidly evolving, techniques that have been previously established should be periodically
+reviewed. New vulnerabilities may be discovered in techniques that have been previously
+accepted. Alternatively, new techniques may be developed that allow agencies to reevaluate
+the trade-offs they have made with respect to privacy risk and data usability.
+5.2.
+De-Identifcation Tools
+A de-identifcation tool is a program that is involved in the creation of de-identifed datasets.
+5.2.1.
+De-Identifcation Tool Features
+De-identifcation tools may perform many functions, including:
+• Detecting identifying information
+• Calculating re-identifcation risk
+• Performing de-identifcation
+• Mapping identifers to pseudonyms
+• Providing for the selective revelation of pseudonyms
+De-identifcation tools may handle a variety of data modalities. For example, tools may
+be designed for tabular data or for multimedia. Tools may attempt to de-identify all data
+types or be developed for specifc modalities. A potential risk of using de-identifcation
+tools is that a tool could be equipped to handle some but not all of the different modalities
+in a dataset. For example, a tool could de-identify the categorical information in a table
+according to a de-identifcation standard but might not detect or attempt to address the
+presence of identifying information in a text feld. For this reason, de-identifcation tools
+should be validated for the specifc kinds of data that the agency intends to use.
+5.2.2.
+Data Provenance and File Formats
+Output fles created by de-identifcation tools and data masking tools can record provenance
+information, such as metadata regarding input datasets, the de-identifcation methods used,
+and the resulting decrease in data accuracy. Output fles can also be explicitly marked to indicate that they have been de-identifed. For example, de-identifcation profles that are part
+of the Digital Imaging and Communications in Medicine (DICOM) specifcation indicate
+which elements are direct versus quasi-identifers and which de-identifcation algorithms
+have been employed [43, Appendix E, “Attribute Confdentiality Profles”].
+5.2.3.
+Data Masking Tools
+Data masking tools are programs that can remove or replace designated felds in a dataset
+while maintaining relationships between tables. These tools can be used to remove direct
+73
+
+[PDF page 88]
+NIST SP 800-188
+September 2023
+identifers but generally cannot identify or modify quasi-identifers in a manner consistent
+with a privacy policy or risk analysis.
+Data masking tools were developed to allow software developers and testers access to
+datasets that contain realistic test data while providing minimal privacy protection. Absent
+additional controls or data manipulations, data masking tools should not be used for the
+de-identifcation of datasets that are intended for public release nor as the sole mechanism
+to ensure confdentiality in non-public data sharing.
+5.3.
+Evaluating De-Identifcation Software
+Once techniques are evaluated and approved, agencies should ensure that the techniques are
+faithfully executed by their chosen software. Privacy software evaluation should consider
+the trade-off between data usability and privacy protection. Privacy software evaluation
+should also seek to detect and minimize the chances of tool error and user error.
+For example, agencies should verify:
+• Correctness. The software properly implements the chosen algorithms.
+• Containment. The software does not leak identifying information in expected or
+unexpected ways, such as through the inaccuracies of foating-point arithmetic or the
+differences in execution time (if observable to a data intruder).
+• Usability. The software can be operated effciently and with minimal error, and users
+can detect and correct errors when they happen.
+Agencies should also evaluate the performance of the de-identifcation software, such as:
+• Effciency. How long does it take to run on a dataset of a typical size?
+• Scalability. How much does it slow down when moving from a dataset of N to 100N?
+• Repeatability. If the tool is run twice on the same dataset, are the results similar? If
+two different people run the tool, do they get similar results?
+• Transparency. Is the tool’s algorithm documented? Is the tool’s source code available? Is it possible for interested researchers or members of the public to obtain the
+tool and test it for themselves? These characteristics are common for open-source
+software but may not be present in proprietary software.
+Ideally, software should be able to track the accumulated privacy leakage from multiple
+data releases.
+5.4.
+Evaluating Data Accuracy
+The feld of statistical disclosure limitation (SDL) has developed approaches for gauging
+the impact of SDL techniques on microdata [172]. The literature examines the mathe74

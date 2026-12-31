@@ -1,0 +1,20 @@
+Title: Failover Clustering | Microsoft Learn
+URL: https://learn.microsoft.com/en-us/windows-server/failover-clustering/failover-clustering-overview
+
+Failover Clustering in Windows Server and Azure Local
+
+Failover clustering is a powerful strategy to ensure high availability and uninterrupted operations in critical environments. It involves a configuration of independent computers, known as nodes, which work together to enhance the availability and scalability of applications and services, now referred to as clustered roles. These nodes are interconnected through both physical cabling and software.
+
+If a failure occurs in one or more nodes, the remaining nodes automatically take over the workload, a process called failover, minimizing disruptions. Additionally, the health of clustered roles is continuously monitored. If any issues are detected, the roles are either restarted or migrated to another node to maintain seamless operation. This proactive approach ensures that services remain consistently available, even if hardware or software failures occur.
+
+Networking is a crucial role in failover clusters by enabling reliable communication and efficient data exchange among cluster nodes and with external clients. Clusters often employ dedicated private networks for internal functions such as heartbeat signals and cluster management, while separate public networks handle client access and application data. This network separation enhances performance and security by isolating critical cluster traffic from external disruptions. It also increases fault tolerance, ensuring that internal cluster operations remain uninterrupted and that client connections maintain high availability during failover events.
+
+The cluster's health is continuously monitored through heartbeat signals, which help detect any issues. If a problem arises, the system can automatically initiate a failover to maintain service continuity. To protect sensitive data and meet organizational standards, failover clusters incorporate robust security measures such as encryption to secure data both in transit and at rest. They also use granular access control to manage permissions and access rights effectively.
+
+To learn more about failover clustering in Azure Local, see Understanding cluster and pool quorum.
+
+Active and passive failover configuration
+
+Failover clusters can be set up in two primary configurations, active-active and active-passive. Each configuration has its own trade-offs, with active-active focusing on performance and resource efficiency, while active-passive emphasizes simplicity and reliability in failover scenarios. The choice depends on specific organizational needs and the criticality of applications being clustered.
+
+In an active-active failover cluster, all nodes are active and work together simultaneously to balance the workload across the cluster. This configuration distributes tasks, processing power, or services among all available nodes, making efficient use of resources. Here’s how it works: Load balancing: Each node handles a portion of the total workload, enhancing performance and ensuring that no single node becomes a bottleneck. This equal distribution can improve responsiveness and throughput, as multiple nodes are servicing requests concurrently. Resource utilization: An active-active setup maximizes resource utilization since all nodes are operational and contributing to the cluster’s performance. This setup is ideal for environments where maximizing available resources is critical. Fault tolerance: If one node fails, the remaining nodes in the cluster can continue to handle the workload. The loss of a node might temporarily reduce overall capacity, but the system remains operational without service disruptions.

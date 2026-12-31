@@ -1,0 +1,23 @@
+Title: Microsoft Learn: What is Microsoft Entra Privileged Identity Management?
+URL: https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] What is Privileged Identity Management? - Microsoft Entra ID Governance | Microsoft Learn
+
+[E2] What is Microsoft Entra Privileged Identity Management?
+
+[E3] Privileged Identity Management (PIM) is a service in Microsoft Entra ID that enables you to manage, control, and monitor access to important resources in your organization. These resources include resources in Microsoft Entra ID, Azure, and other Microsoft Online Services such as Microsoft 365 or Microsoft Intune. The following video explains important PIM concepts and features.
+
+[E4] PIM also supports eligible and active assignments for application-defined roles through PIM for app roles (preview). Users can activate eligible app roles when they need them and deactivate them when they finish.
+
+[E5] However, users still need to carry out privileged operations in Microsoft Entra ID, Azure, Microsoft 365, or SaaS apps. Organizations can give users just-in-time privileged access to Azure and Microsoft Entra resources and can oversee what those users are doing with their privileged access.
+
+[E6] Using Privileged Identity Management requires licenses. For more information on licensing, see Microsoft Entra ID Governance licensing fundamentals .
+
+[E7] Privileged Identity Management provides time-based and approval-based role activation to mitigate the risks of excessive, unnecessary, or misused access permissions on resources that you care about. Here are some of the key features of Privileged Identity Management:
+
+[E8] Provide just-in-time privileged access to Microsoft Entra ID and Azure resources
+
+[E9] Assign time-bound access to resources using start and end dates
+
+[E10] Require approval to activate privileged roles

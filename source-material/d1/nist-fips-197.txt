@@ -1,0 +1,4 @@
+Title: NIST FIPS 197: Advanced Encryption Standard (AES), Abstract
+URL: https://csrc.nist.gov/pubs/fips/197/final
+
+Three members of the Rijndael family are specified in this Standard: AES-128, AES-192, and AES-256. Each of them transforms data in blocks of 128 bits, and the numerical suffix indicates the bit length of the associated cryptographic keys.

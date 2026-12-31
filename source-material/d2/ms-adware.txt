@@ -1,0 +1,4 @@
+Title: What Is Malware? Definition and Types | Microsoft Security
+URL: https://www.microsoft.com/en-us/security/business/security-101/what-is-malware
+
+Types of malware include ransomware, adware, botnets, cryptojacking, spyware, and trojans, each with distinct methods of attack and damage potential.

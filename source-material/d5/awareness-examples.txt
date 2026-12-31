@@ -1,0 +1,23 @@
+U.S. Army: OPSEC Awareness Month: Avoid oversharing on social media, practice OPSEC
+https://www.army.mil/article/285316/opsec_awareness_month_avoid_oversharing_on_social_media_practice_opsec
+
+Even seemingly innocent posts about a family member’s deployment or redeployment date can put them at risk. Small bits of information can be assembled to make big pictures.
+
+CISA: Protect the Physical Security of Your Digital Devices
+https://www.cisa.gov/resources-tools/training/protect-physical-security-your-digital-devices
+
+Do not insert unknown media storage devices (e.g., thumb drives) into your computer.
+
+Do not charge your device in a public USB port without a data blocker.
+
+North Dakota Information Technology: Make Multifactor Authentication a Habit, “Don’t Approve Unexpected Requests”
+https://www.ndit.nd.gov/services/cybersecurity/stay-cyber-smart/make-multifactor-authentication-habit
+
+If you receive an MFA notification or security code request you didn’t initiate, don’t approve it. An unexpected request may mean someone has your password.
+
+Instead:
+
+1. Deny the request.
+2. Change your password immediately.
+3. Check the account for unauthorized activity.
+4. Report the incident if appropriate.

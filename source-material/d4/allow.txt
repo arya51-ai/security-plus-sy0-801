@@ -1,0 +1,13 @@
+Title: Microsoft Learn: AppLocker allow and deny actions on rules
+URL: https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/applocker/understanding-applocker-allow-and-deny-actions-on-rules
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] Understanding AppLocker allow and deny actions on rules | Microsoft Learn
+
+[E2] Understanding AppLocker allow and deny actions on rules
+
+[E3] This article explains the differences between allow and deny actions on AppLocker rules.
+
+[E4] Each AppLocker rule collection functions as an explicit allowlist of files. You can only run files that are covered by one or more allow rules within the rule collection. You can also create rules that explicitly deny some files from running. All other files not covered by an explicit Allow or Deny rule are implicitly blocked from running. Understanding this block by default, allow by exception behavior is critical when analyzing how your policy affects users in your organization.
+
+[E5] When AppLocker applies rules, it first checks whether any explicit deny actions are specified in the rule list. If you deny a file from running in a rule collection, the deny action takes precedence over any allow action and can't be overridden. Then, AppLocker checks for any explicit allow actions for the file. Because AppLocker functions as an allowlist by default, if no rule explicitly allows or denies a file from running, AppLocker's default deny action blocks the file.

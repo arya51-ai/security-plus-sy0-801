@@ -1,0 +1,10 @@
+Title: Authentication - OWASP Cheat Sheet Series
+URL: https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html
+
+Ensure credential rotation when a password leak occurs, at the time of compromise identification or when authenticator technology changes. Avoid requiring periodic password changes; instead, encourage users to pick strong passwords and enable Multifactor Authentication Cheat Sheet (MFA). According to NIST guidelines, verifiers should not mandate arbitrary password changes (e.g., periodically).
+
+Multi-Factor Authentication (MFA) Require an additional layer of verification for sensitive actions or events
+
+Incorrectly implemented error messages in the case of authentication functionality can be used for the purposes of user ID and password enumeration. An application should respond (both HTTP and HTML) in a generic manner.
+
+The account registration feature should also be taken into consideration, and the same approach of a generic error message can be applied regarding the case in which the user exists.

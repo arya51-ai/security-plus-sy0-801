@@ -1,0 +1,22 @@
+Title: 12 Protecting Data · Security+ | HSM Press
+URL: https://hsmpress.com/secplus-801/12-protecting-data
+
+Structured data is organized according to a predefined schema, typically rows and columns with defined data types.
+
+Unstructured data has no predefined data model.
+
+- Sensitive — information whose disclosure could harm the organization or individuals and that should be limited to those who need it.
+
+- Confidential — in a commercial scheme, data restricted to specific authorized people: contracts, internal financials, customer lists, employee records.
+
+- Restricted — the highest commercial tier in many schemes; access limited to a small named group and subject to the strongest controls.
+
+Critical describes data whose loss or corruption would stop essential business functions—regardless of whether it is secret.
+
+Data transposition rearranges data rather than replacing it, reordering characters, fields, or records so that values are scrambled or disconnected from identities—for example, shuffling a salary column among the rows of a test dataset so each record holds a real value belonging to someone else.
+
+The data operator is the person or system that performs routine operations on the data: entering records, running reports, executing jobs.
+
+Data location refers to where data physically resides—which country, region, data center, or device.
+
+Data placement is the deliberate decision about where to store or process data to satisfy security, legal, performance, and resilience requirements.

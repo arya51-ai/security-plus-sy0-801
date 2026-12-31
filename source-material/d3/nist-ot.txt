@@ -1,0 +1,988 @@
+Title: NIST SP 800-82 Rev. 3: Guide to Operational Technology (OT) Security
+URL: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-82r3.pdf
+
+[PDF page 19]
+NIST SP 800-82r3
+September 2023
+Guide to Operational Technology (OT) Security
+OT cybersecurity programs should always be part of broader OT safety and reliability programs
+at both industrial sites and enterprise cybersecurity programs because cybersecurity is essential
+to the safe and reliable operation of modern industrial processes. Threats to OT systems can
+come from numerous sources, including hostile governments, terrorist groups, disgruntled
+employees, malicious intruders, complexities, natural disasters, malicious actions by insiders,
+and unintentional actions such human error or failure to follow established policies and
+procedures. OT security objectives typically prioritize integrity and availability, followed by
+confidentiality, but also must consider safety as an overarching priority.
+Possible incidents that an OT system may face include:
+•
+Blocked or delayed flow of information through OT networks, which could disrupt OT
+operation, including loss of view and loss of control
+•
+Unauthorized changes to instructions, commands, or alarm thresholds that could damage,
+disable, or shut down equipment, create environmental impacts, and/or endanger human
+life
+•
+Inaccurate information sent to system operators, either to disguise unauthorized changes
+or to cause operators to initiate inappropriate actions that could have various negative
+effects
+•
+Modified OT software or configuration settings or OT software infected with malware,
+which could have various negative effects
+•
+Interference with the operation of equipment protection systems, which could endanger
+costly and difficult-to-replace equipment
+•
+Interference with the operation of safety systems, which could endanger human life
+Major security objectives for an OT implementation should include the following:
+•
+Restrict logical access to the OT network, network activity, and systems. This may
+include using unidirectional gateways, utilizing a demilitarized zone (DMZ) network
+architecture with firewalls to prevent network traffic from passing directly between the
+corporate and OT networks, and having separate authentication mechanisms and
+credentials for users of the corporate and OT networks. The OT system should also use a
+network topology that has multiple layers, with the most critical communications
+occurring in the most secure and reliable layer.
+•
+Restrict physical access to the OT network and devices. Unauthorized physical access
+to components can seriously disrupt the OT’s functionality. A combination of physical
+access controls should be used, such as locks, card readers, and/or guards.
+•
+Protect individual OT components from exploitation. This includes deploying security
+patches in as expeditious a manner as possible after testing them under field conditions,
+disabling all unused ports and services and ensuring that they remain disabled, restricting
+OT user privileges to only those that are required for each user’s role, tracking and
+monitoring audit trails, and using security controls such as antivirus software and file
+integrity checking software where technically feasible to prevent, deter, detect, and
+mitigate malware. Keys of OT assets like programmable logic controllers (PLCs) and
+2
+
+[PDF page 21]
+NIST SP 800-82r3
+September 2023
+Guide to Operational Technology (OT) Security
+•
+Implementing a network topology for the OT system that has multiple layers, with the
+most critical communications occurring in the most secure and reliable layer
+•
+Providing logical separation between the corporate and OT networks (e.g., stateful
+inspection firewalls between the networks, unidirectional gateways)
+•
+Considering where physical separation may be required as opposed to logical separation
+•
+Employing a DMZ network architecture (e.g., prevent direct traffic between the corporate
+and OT networks)
+•
+Using multi-factor authentication for remote access to the OT system
+•
+Ensuring that critical components are redundant and are on redundant networks
+•
+Designing critical systems for graceful degradation (fault tolerant) to prevent catastrophic
+cascading events
+•
+Disabling unused ports and services on OT devices after testing to ensure that this will
+not impact OT operation
+•
+Restricting physical access to the OT network and devices
+•
+Restricting OT user privileges to only those that are required to perform each user’s
+function (e.g., establishing role-based access control, configuring each role based on the
+principle of least privilege)
+•
+Using separate authentication mechanisms and credentials for users of the OT network
+and the corporate network (i.e., OT network accounts do not use corporate network user
+accounts)
+•
+Using modern technology, such as smart cards for user authentication
+•
+Implementing security controls (e.g., intrusion detection software, antivirus software, file
+integrity checking software) where technically feasible to prevent, deter, detect, and
+mitigate the introduction, exposure, and propagation of malicious software to, within, and
+from the OT system
+•
+Applying security techniques, such as encryption and/or cryptographic hashes, to OT data
+storage and communications where appropriate
+•
+Expeditiously deploying security patches after testing all patches under field conditions
+on a test system, if possible, before installation on the OT system
+•
+Tracking and monitoring audit trails on critical areas of the OT system
+•
+Employing reliable and secure network protocols and services where feasible
+4
+
+[PDF page 27]
+NIST SP 800-82r3
+September 2023
+Guide to Operational Technology (OT) Security
+SCADA systems and DCS are often networked together. This is the case for electric power
+control centers and generation facilities. Although electric power generation facility operation is
+controlled by a DCS, the DCS must communicate with the SCADA system to coordinate
+production output with transmission and distribution demands.
+Electric power is often thought to be one of the most prevalent sources of disruptions of
+interdependent critical infrastructures. For example, a cascading failure can be initiated by a
+disruption of the microwave communications network used for an electric power transmission
+SCADA system. The lack of monitoring and control capabilities could cause a large generating
+unit to be taken offline and lead to the loss of power at a transmission substation. This loss could
+cause a major imbalance, triggering a cascading failure across the power grid and resulting in
+large area blackouts that potentially affect oil and natural gas production, refinery operations,
+water treatment systems, wastewater collection systems, and pipeline transport systems that rely
+on the grid for electric power.
+OT System Operation, Architectures, and Components
+As Fig. 1 depicts, a typical OT system contains numerous control loops, human-machine
+interfaces, and remote diagnostics and maintenance tools. The system is built using an array of
+network protocols on layered network architectures. Some critical processes may also include
+safety systems.
+A control loop utilizes sensors, actuators, and controllers to manipulate some controlled process.
+A sensor is a device that produces a measurement of some physical property and then sends this
+information as controlled variables to the controller. The controller interprets the measurements
+and generates corresponding manipulated variables based on a control algorithm and target set
+points, which it transmits to the actuators. Actuators – such as control valves, breakers, switches,
+and motors – are used to directly manipulate the controlled process based on commands from the
+controller.
+In a typical monitoring system, there are generally no direct connections between the sensors and
+any actuators. Sensor values are transmitted to a monitoring station to be analyzed by a human.
+However, these types of systems can still be considered OT systems (albeit with a human in the
+loop) because the objective of the monitoring system is likely to identify and ultimately mitigate
+an event or condition (e.g., a door alerting that it has been forced open, resulting in security
+personnel being sent to investigate; an environmental sensor that detects high temperatures in a
+server room, resulting in control center personnel activating an auxiliary air conditioning unit).
+Operators and engineers use human-machine interfaces (HMIs) to monitor and configure set
+points, control algorithms, and adjust and establish parameters in the controller. The HMI also
+displays process status information and historical information. Diagnostics and maintenance
+utilities are used to prevent, identify, and recover from abnormal operation or failures.
+Sometimes, control loops are nested and/or cascading, whereby the set point for one loop is
+based on the process variable determined by another loop. Supervisory-level loops and lowerlevel loops operate continuously over the duration of a process with cycle times ranging in the
+order of milliseconds to minutes.
+10
+
+[PDF page 36]
+NIST SP 800-82r3
+September 2023
+Guide to Operational Technology (OT) Security
+2.3.3. Distributed Control Systems
+A distributed control system (DCS) is used to control production systems within the same
+geographic location for industries such as oil refineries, water and wastewater treatment, electric
+power generation, chemical manufacturing, automotive production, and pharmaceutical
+processing. These systems are usually process control or discrete part control systems.
+A DCS is integrated as a control architecture that contains a supervisory level of control to
+oversee multiple integrated sub-systems that are responsible for controlling the details of a
+localized process. A DCS uses a centralized supervisory control loop to mediate a group of
+localized controllers that share the overall tasks of carrying out an entire production process
+[Erickson]. Product and process control are usually achieved by deploying feedback or
+feedforward control loops, whereby key product and/or process conditions are automatically
+maintained around a desired set point. Specific process controllers or more capable PLCs are
+employed in the field and tuned to provide the desired tolerance and the rate of self-correction
+during process upsets. By modularizing the production system, a DCS reduces the impact of a
+single fault on the overall system. In many modern systems, the DCS is interfaced with the
+corporate enterprise network to give business operations a view of production.
+Figure 7 shows an example implementation of the components and general configuration of a
+DCS. This DCS encompasses an entire facility, from the bottom-level production processes up to
+the corporate enterprise layer. In this example, a supervisory controller (control server)
+communicates to its subordinates via a control network. The supervisor sends set points to and
+requests data from the distributed field controllers. The distributed controllers control their
+process actuators based on control server commands and sensor feedback from process sensors.
+Figure 7 also gives examples of low-level controllers found on a DCS system. The field control
+devices shown include a machine controller, a PLC, and a process controller. The machine
+controller interfaces with sensors and actuators using point-to-point wiring, while the other three
+field devices incorporate fieldbus networks to interface with process sensors and actuators.
+Fieldbus networks eliminate the need for point-to-point wiring between a controller and
+individual field sensors and actuators. Additionally, a fieldbus allows for greater functionality
+beyond control, including field device diagnostics, and can accomplish control algorithms within
+the fieldbus, thereby avoiding signal routing back to the PLC for every control operation.
+Standard industrial communication protocols designed by industry groups such as Modbus and
+Fieldbus [Berge] are often used on control networks and fieldbus networks.
+In addition to the supervisory-level and field-level control loops, intermediate levels of control
+may also exist. For example, in the case of a DCS controlling a discrete part manufacturing
+facility, there could be an intermediate level supervisor for each cell within the plant. This
+supervisor encompasses a manufacturing cell containing a machine controller that processes a
+part and a robot controller that handles raw stock and final products. There could be several of
+these cells that manage field-level controllers under the main DCS supervisory control loop.
+19
+
+[PDF page 42]
+NIST SP 800-82r3
+September 2023
+Guide to Operational Technology (OT) Security
+server is the repository for user information, access privileges, and audit logs. Depending on the
+system, the server might be on-premises or managed in the cloud.
+While this guide contains recommendations that are applicable and could be used as a reference
+to protect a PACS against cybersecurity threats, readers are encouraged to perform a risk-based
+assessment on their systems and tailor the recommended guidelines and solutions to meet their
+specific security, business, and operational requirements.
+2.3.7. Safety Systems
+Many of the physical processes that OT systems control have the potential to create hazardous
+situations to human life and safety, property, and the environment. Safety systems are designed
+to reduce the likelihood and/or consequence of these potentially hazardous situations by bringing
+the system to a safe state. There are several types of safety systems related to OT environments,
+including emergency shut down (ESD), process safety shutdown (PSS), and fire and gas systems
+(FGS).
+One of the more well-known types of safety system is the safety instrumented system (SIS),
+which is composed of one or more safety instrumented functions (SIFs). An SIF is an engineered
+system that is typically comprised of sensors, logic solvers, and final control elements (e.g.,
+actuators) whose purpose is to bring a system to a safe state when predetermined thresholds are
+violated. An SIS is implemented as part of an overall risk reduction strategy to reduce the
+likelihood and/or potential consequences of a previously identified event so that it is within the
+organization’s risk tolerance. Although numerous other terms are associated with safety systems,
+the SIS is specifically designed in accordance with [IEC61511]. An SIS is typically found in
+chemical, refinery, and nuclear processes.
+An SIS is often independent from all other control systems in such a manner that a failure of the
+basic process control system (BPCS) will not impact SIS functionality in a deleterious manner.
+Historically, an SIS was designed to be stand-alone, physically and logically separated, and airgapped from the rest of the control system. In the configuration shown in Fig. 11, the SIS and
+BPCS operate completely independent of each other with no direct communication between the
+systems. However, some modern SISs have been designed to allow communication with the
+control system. These types of SISs are called Integrated Control and Safety Systems (ICSSs).
+An ICSS solution may be an all-in-one device from a single vendor or incorporate multiple
+devices from multiple vendors. While an ICSS combines the functionality of both control and
+safety systems, the SIS must still comply with the requirements outlined in [IEC61511]. One of
+the advantages to this ICSS methodology is the ability to communicate information from the SIS
+to the BPCS.
+While this guide contains recommendations that are applicable and could be used as a reference
+to protect safety systems against cybersecurity threats, readers are encouraged to perform a riskbased assessment on their systems and tailor the recommended guidelines and solutions to meet
+their specific security, business, and operational requirements.
+25
+
+[PDF page 46]
+NIST SP 800-82r3
+September 2023
+Guide to Operational Technology (OT) Security
+Some special considerations when securing OT include:
+•
+Timeliness and performance requirements. OT systems are generally time-critical,
+with the criterion for acceptable levels of delay and jitter dictated by the individual
+installation. Some systems require reliable, deterministic responses. High throughput is
+typically not essential to OT. In contrast, IT systems typically require high throughput
+and can withstand some level of delay and jitter. For some OT, automated response times
+or system responses to human interaction is critical. Many OT systems utilize real-time
+OSs (RTOS), where real-time refers to timeliness requirements. The units of real time are
+highly application-dependent and must be explicitly stated.
+•
+Availability requirements. Many OT processes are continuous in nature. Unexpected
+outages of systems that control industrial processes are unacceptable. Outages must often
+be planned and scheduled days or weeks in advance. Exhaustive pre-deployment testing
+is essential to ensuring high availability (i.e., reliability) for the OT. OT systems often
+cannot be stopped and started without affecting production. In some cases, the products
+produced or equipment being used are more important than the information being
+relayed. Therefore, typical IT strategies (e.g., rebooting a component) are usually not
+acceptable for OT due to adverse impacts on the requirements for high availability,
+reliability, and maintainability. Some OT employ redundant components – often running
+in parallel – to provide continuity when primary components are unavailable.
+•
+Risk management requirements. In a typical IT system, primary concerns include data
+confidentiality and integrity. For OT, primary concerns include safety, fault tolerance to
+prevent the loss of life or endangerment of public health or confidence, regulatory
+compliance, loss of equipment, loss of intellectual property, or lost or damaged products.
+The personnel responsible for operating, securing, and maintaining OT must understand
+the important link between safety and security. Any security measure that impairs safety
+is unacceptable.
+•
+Physical effects. Field devices (e.g., PLCs, operator stations, DCS controllers) are
+directly responsible for controlling physical processes. OT can have complex interactions
+with physical processes and consequences in the OT domain that can manifest in physical
+events. Understanding these potential physical effects often requires communication
+between experts in OT and experts in the particular physical domain.
+•
+System operation. OT OSs and control networks are often quite different from their IT
+counterparts and require different skill sets, experience, and levels of expertise. Control
+networks are typically managed by control engineers rather than IT personnel. Assuming
+that differences are insignificant can have disastrous consequences on system operations.
+•
+Resource constraints. OT and their real-time operating systems (RTOSs) are often
+resource-constrained systems that do not include typical contemporary IT security
+capabilities. Legacy systems often lack resources that are common on modern IT
+systems. Many systems may also lack desired features, including encryption capabilities,
+error logging, and password protection. Indiscriminate use of IT security practices in OT
+may cause availability and timing disruptions. There may not be computing resources
+available on OT components to retrofit these systems with current security capabilities.
+Adding resources or features may not be possible.
+29
+
+[PDF page 51]
+NIST SP 800-82r3
+September 2023
+Guide to Operational Technology (OT) Security
+objectives and scope of the OT security program, including the business organizations affected,
+the systems and networks involved, the budget and resources required, and the division of
+responsibilities.
+The organization may already have an information security program in place or have developed
+one for its IT systems. The OT cybersecurity manager should identify which existing practices to
+leverage and which practices are specific to the OT system. Ultimately, it will be more effective
+for the team to share resources with others in the organization that have similar objectives.
+Business Case for the OT Cybersecurity Program
+The cybersecurity of OT systems is a critical component in the overall security of the
+organization. Cybersecurity events could potentially impact the organization’s mission and
+objectives, the environment, regulatory compliance, and even human safety. OT systems can also
+be used as an entry point to organizational IT systems and other enterprise systems. As OT
+systems are increasingly being connected to IT networks, relying on traditional measures (e.g.,
+air gaps) is not enough to protect such systems from cyber attacks. Therefore, security measures
+tailored to the OT system are required to protect the organization. An OT cybersecurity program
+considers the characteristics of OT systems that require special consideration in order to mitigate
+these risks.
+3.2.1. Benefits of Cybersecurity Investments
+OT cybersecurity supports the mission and business functions of the organization and provides
+additional benefits, including:
+•
+Improving OT system safety, reliability, and availability
+•
+Improving OT system efficiency
+•
+Reducing community concerns
+•
+Reducing legal liabilities
+•
+Meeting regulatory requirements
+•
+Helping with insurance coverage and costs
+A strong OT cybersecurity program is fundamental to a sustainable business operation and can
+potentially enhance system reliability and availability. This includes minimizing unintentional
+OT system information security impacts from inappropriate testing, policies, and misconfigured
+systems. Cyber attacks can also have other significant impacts, such as:
+•
+Physical impacts. Physical impacts encompass the set of direct consequences of OT
+failure, particularly personal injury and the loss of life. Other effects include the loss of
+property (including data) and potential damage to the environment.
+•
+Economic impacts. Economic impacts are a second-order effect of physical impacts that
+ensue from an OT incident, which in turn inflict a greater economic loss on the facility,
+organization, or others who are dependent on the OT systems. The unavailability of
+critical infrastructure (e.g., electrical power, transportation) can have economic impacts
+34
+
+[PDF page 89]
+NIST SP 800-82r3
+September 2023
+Guide to Operational Technology (OT) Security
+Additional, organizations may consider incorporating a DMZ as an enforcement boundary
+between network segments, as depicted in Fig. 16. Implementing network segmentation utilizing
+levels, tiers, or zones allows organizations to control access to sensitive information and
+components while also considering operational performance and safety.
+Fig. 16. High-level example of the Purdue model and IIoT model for network segmentation with DMZ
+segments
+OT-Specific Recommendations and Guidance
+Whether using a risk-based approach, functional model, or other
+organizing principle, grouping components into levels, tiers, or zones is a
+precursor activity before organizations can consider applying isolation
+devices to protect and monitor communications between levels, tiers, or
+zones. When organizing assets, organizations should consider how the
+zone and isolation configuration impact their day-to-day operations,
+safety, and response capabilities.
+When properly configured, network architectures support segmentation and isolation by
+enforcing security policies and controlling network communications. Organizations typically
+utilize their mapped data flows to identify required communications. These requirements are
+then incorporated into the network architecture and configured into the policy engines of the
+network devices to support monitoring communication between segments and permitting only
+authorized communications. Network devices that support traffic enforcement capabilities (e.g.,
+switches, routers, firewalls, and unidirectional gateways or data-diodes) can be used to
+implement network segmentation and isolation.
+72
+
+[PDF page 90]
+NIST SP 800-82r3
+September 2023
+Guide to Operational Technology (OT) Security
+Firewalls are commonly used to support network isolation and employed as boundary protection
+devices to control connections and information flows between network segments. Firewalls may
+be deployed as network devices or directly run on some hosts. Firewalls are very flexible
+isolation devices and typically constitute the primary mechanism for protecting OT devices.
+OT-Specific Recommendations and Guidance
+Appropriate firewall configuration is essential to properly securing the
+network segments. Firewall rulesets should be established to only permit
+connections between adjacent levels, tiers, or zones. For example,
+organizations that utilize a Purdue model architecture should implement
+firewall rules and connection paths that prevent Level 4 devices from
+directly communicating with Level 2, 1, or 0 devices. A similar concept
+would be applied to ISA/IEC 62443 and IIC architectures.
+One area of considerable variation in practice associated with firewall
+rules is the control of outbound traffic from the control network.
+Allowing outbound connections from lower levels, tiers, or zones could
+represent a significant risk if unmanaged. Organizations should consider
+making outbound rules as stringent as inbound rules to reduce these
+risks.
+An alternative to firewalls is a unidirectional gateway or data diode that
+permits authorized communication in only one direction. The use of
+unidirectional gateways may provide additional protections associated
+with system compromises at higher levels or tiers within the
+environment. For example, a unidirectional gateway deployed between
+Layers 2 and 3 may protect Layer 0, 1, and 2 devices from a
+cybersecurity event that occurs at Layers 3, 4, or 5.
+5.2.3.2.
+Centralized Logging
+Network and computing devices (e.g., routers, gateways, switches, firewalls, servers, and
+workstations) should be configured to log events to support monitoring, alerting, and incident
+response analysis. Logging capabilities are typically available for recording events in
+applications, OSs, and network communications. A centralized log management platform can
+assist organizations with supporting log retention, monitoring, and analysis efforts.
+OT-Specific Recommendations and Guidance
+Organizations should review their available logging capabilities and
+configure them to record the operational and cybersecurity events that
+are appropriate for their environment.
+Organizations should establish how long event logs should be retained
+and ensure that adequate storage is available to support log retention
+requirements.
+73
+
+[PDF page 91]
+NIST SP 800-82r3
+September 2023
+5.2.3.3.
+Guide to Operational Technology (OT) Security
+Network Monitoring
+Network monitoring involves reviewing alerts and logs and analyzing them for signs of possible
+cybersecurity incidents. Tools and capabilities that support behavior anomaly detection (BAD),
+security information and event management (SIEM), intrusion detection systems (IDS), and
+intrusion prevention systems (IPS) can assist organizations with monitoring traffic throughout
+the network and generate alerts when they identify anomalous or suspicious traffic. Some other
+capabilities to consider for network monitoring include:
+•
+Asset management, including discovering and inventorying devices connected to the
+network
+•
+Baselining typical network traffic, data flows, and device-to-device communications
+•
+Diagnosing network performance issues
+•
+Identifying misconfigurations or malfunctions of networked devices
+Organizations may also want to consider incorporating additional services and capabilities, such
+as threat intelligence monitoring, to assist with establishing and maintaining an effective network
+monitoring capability.
+OT-Specific Recommendations and Guidance
+OT system traffic is typically more deterministic (i.e., repeatable,
+predictable, and designed) than IT network traffic, which can leveraged
+to support network monitoring for anomaly and error detection.
+Organizations should understand the normal state of the OT network as a
+prerequisite for implementing network security monitoring to help
+distinguish attacks from transient conditions or normal operations within
+the environment. Implementing network monitoring in a passive (e.g.,
+listen or learning) mode and analyzing the information to differentiate
+between known and unknown communication may be a necessary first
+step in implementing network security monitoring.
+Organizations should consider the effects of encrypted network
+communications on their network monitoring capabilities and
+deployment strategies. For example, a BAD system or IDS may be
+unable to determine whether encrypted network communication is
+malicious and could generate false positive or negative alerts for the
+traffic. Changing the data collection point to capture network traffic
+before or after encryption (e.g., using host-based network monitoring
+tools) could help improve monitoring capabilities when encrypted
+communication is expected.
+IDS and IPS products are effective at detecting and preventing wellknown internet attacks, and some IDS and IPS vendors have
+incorporated attack signatures for various OT protocols, such as Modbus,
+Distributed Network Protocol 3 (DNP3), and Inter-Control Center
+Communications Protocol (ICCP). An effective IDS/IPS deployment
+typically involves both host-based and network-based capabilities.
+74
+
+[PDF page 96]
+NIST SP 800-82r3
+September 2023
+Guide to Operational Technology (OT) Security
+Encryption can also be used on hard local storage to protect information
+at rest. Full disk encryption is recommended for portable laptops and
+devices. Organizations may also want to consider encrypting folders that
+contain sensitive files.
+Organizations must also consider that encryption can negatively impact
+other defense tools, such as network monitoring. For example, an IDS
+might not be able to determine whether an encrypted packet is malicious,
+resulting in either false-positive or false-negative alerts.
+Organizations should also create procedures to manage changes to
+control logic to protect against the risk that improperly tested or
+malicious changes to logic could disrupt the system.
+Additional Cybersecurity Architecture Considerations
+Organizations should include considerations for supporting cyber-related safety, availability,
+geographically distributed systems, environmental considerations, and regulatory requirements
+into the security architecture designs and implementations for OT and IIoT environments. The
+following subsections discuss these considerations in more detail.
+5.3.1. Cyber-Related Safety Considerations
+OT systems are generally designed with specific safety goals, depending on both the business
+environment and regulatory requirements. Organizations should consider whether the additional
+communication and cybersecurity requirements of safety systems (e.g., segmentation and the
+isolation of safety systems from other OT systems) is required. Additionally, safety requirements
+can influence the selection of security mechanisms. For example, safety considerations may
+require that an organization use physical separation as opposed to logical separation.
+OT systems typically employ fail-to-a-known-state design (i.e., fail-safe design) in the event of
+an unexpected situation or a component failure. Fail-safe design considers placing the equipment
+or process in a safe state that prevents injury to individuals or the destruction of property and
+avoids cascading events or secondary hazards. Cyber-related events, such as the loss of network
+communications, could trigger these fail-safe events. To minimize false positives, organizations
+should define the thresholds at which OT components can operate with reduced or disrupted
+capabilities, such as lost network communications.
+5.3.2. Availability Considerations
+Operational continuity management requires managing availability at multiple levels, including
+data, applications, IT infrastructure, power, and other supporting utilities (e.g., HVAC, water,
+steam, compressed air, etc.). The failure of these systems can have a cascading effect on OT
+systems and can adversely impact the OT operation. Different availability considerations are
+presented below.
+79
+
+[PDF page 119]
+NIST SP 800-82r3
+September 2023
+6.2.1.3.
+Guide to Operational Technology (OT) Security
+Network Segmentation and Isolation (PR.AC-5)
+As discussed in Section 5, a common architecture for supporting a defense-in-depth
+cybersecurity approach involves the use of network segmentation or zoning to organize devices
+by location or function. Network segmentation is typically implemented physically using
+different network switches or logically using virtual local area network (VLAN) configurations.
+When properly configured, network segmentation helps enforce security policies and segmented
+traffic at the Ethernet layer and facilitates network isolation.
+For network isolation, organizations typically utilize their mapped data flows to identify required
+communications between segments. Network isolation devices, such as gateways (including
+unidirectional gateways or data-diodes) and firewalls, are then configured to enforce these
+communication restrictions by monitoring all communication traffic and only permitting
+explicitly authorized communication between segments.
+Supplemental guidance for access controls can be found in the following documents:
+•
+NIST SP 800-41, Rev. 1, Guidelines on Firewalls and Firewall Policy
+•
+NIST SP 800-207, Zero Trust Architecture
+•
+NIST SP 1800-15, Securing Small-Business and Home Internet of Things (IoT) Devices:
+Mitigating Network-Based Attacks Using Manufacturer Usage Description (MUD)
+OT-Specific Recommendations and Guidance
+The use of network segmentation and isolation should support an
+organization’s OT cybersecurity defense-in-depth architecture, as
+described in Section 5.
+While VLANs can be a cost-effective solution for OT network
+segmentation, organizations should consider utilizing physically separate
+switches for segmenting high-criticality devices, such as those that
+support safety systems.
+When configuring network isolation devices, organizations may find it
+difficult to determine which network traffic is necessary for proper OT
+operations. In these situations, organizations might consider temporarily
+allowing and recording all communication between the network
+segments. This can provide reviewable logs to identify and document
+authorized communication for implementing network isolation rules.
+This activity may also reveal previously unknown or undocumented
+communication that needs to be reviewed by the organization.
+Organizations should also consider whether regulatory requirements
+stipulate the type of network isolation devices required for OT
+environments or specific network segments. If organizations choose to
+utilize firewalls to support network isolation, modern firewalls should be
+considered, such as stateful and deep packet inspection devices and
+devices specifically designed to support OT environments. Organizations
+should enforce a deny-all, permit-by-exception policy where possible
+and also review the Centre for the Protection of National Infrastructure’s
+102
+
+[PDF page 131]
+NIST SP 800-82r3
+September 2023
+Guide to Operational Technology (OT) Security
+•
+Power. Reliable power for OT is essential, so a UPS should be
+provided for critical systems. If the site has an emergency
+generator, the UPS battery life may only need to last for a few
+seconds. However, if the site relies on external power, the UPS
+battery life may need to last for hours. At a minimum, it should
+be sized so that the system can be shut down safely.
+6.2.4.5.
+Response and Recovery Plans (PR.IP-9) and Response and Recovery
+Plan Testing (PR.IP-10)
+Organizations should develop and maintain response plans, including incident response and
+business continuity. Response plans should be measured against the service being provided, not
+just the system that was compromised. Organizations should consider a systematic approach to
+response planning, such as the process described in CISA’s Cybersecurity Incident and
+Vulnerability Response Playbooks [CISA-CIVR]. Common planning steps include preparation,
+detection and analysis, containment, recovery, post-incident activity, communication, and
+coordination. Organizations should also regularly review and update their response plans.
+The response plans should be documented in paper form or on an offline system (i.e., air gapped)
+that cannot be compromised during a cyber attack. Individuals should be trained on where to find
+the response plan and the actions to take as part of an incident response. Additionally, during the
+preparation of the incident response plan, input should be obtained from the various
+stakeholders, including operations, engineering, IT, system support vendors, management,
+organized labor, legal, and safety. These stakeholders should also review and approve the plan.
+Business continuity planning addresses the overall issue of maintaining or reestablishing
+production in the case of an interruption. An outage can take days, weeks, or months to recover
+from a natural disaster or minutes or hours to recover from a malware infection or a mechanical
+or electrical failure. Business continuity plans (BCPs) are often written to cover many types of
+incidents involving several different disciplines. The BCP for cybersecurity incidents should
+broadly cover long-term outages, including disaster recovery, and short-term outages that require
+operational recovery. It is important to work with physical security on developing the BCP
+related to cybersecurity incidents. This collaboration with physical security should include the
+identification of critical equipment and the associated countermeasures in place to prevent an
+incident.
+Before creating a BCP to address potential outages, it is important to specify the recovery
+objectives for the various systems and subsystems involved based on typical business needs.
+There are two distinct types of objectives: system recovery and data recovery. System recovery
+involves the recovery of communication links and processing capabilities and is usually specified
+in terms of a recovery time objective (RTO). Management should define the acceptable RTO,
+and technical personnel should work to achieve that target. Data recovery involves the recovery
+of data that describes production or product conditions in the past and is usually specified in
+terms of a recovery point objective (RPO). This is defined as the time for which an absence of
+data can be tolerated. The RTO and RPO may justify investment in spare inventory if recovery
+objectives cannot be met by other means.
+Once the recovery objectives are defined, a list of potential interruptions should be created, and
+the recovery procedure should be developed and described. A contingency plan is then created
+114
+
+[PDF page 142]
+NIST SP 800-82r3
+September 2023
+Guide to Operational Technology (OT) Security
+Regression testing is also advised. It is not uncommon for patches to
+have an adverse impact on other software. A patch may remove a
+vulnerability, but it can also introduce a greater risk from a production or
+safety perspective. Patching the vulnerability may also change the way
+the OS or application works with control applications, causing the
+control application to lose some of its functionality. Many OT systems
+utilize older versions of OSs that are no longer supported by the vendor,
+so patches may not be available.
+Organizations should implement a systematic, accountable, and
+documented OT patch management process for managing exposure to
+vulnerabilities. The patch management process should include guidance
+on how to monitor for patches, when to apply patches, how to test the
+patches (e.g., with vendors or on offline systems), and how to select
+compensating controls to limit exposure of the vulnerable system when
+patching is delayed.
+Many OT vulnerabilities are published to CISA as advisories. However,
+not all vendors report known vulnerabilities to CISA. Organizations can
+often stay informed of vulnerabilities by subscribing to vendor-specific
+notifications in addition to CISA alerts and advisories. Private
+cybersecurity companies also offer services to assist organizations with
+staying informed about known vulnerabilities within their OT
+environment. An organization is responsible for staying informed and
+determining when patches should be applied as part of their documented
+patch management process.
+When and how to deploy patches should be determined by
+knowledgeable OT personnel. Consider separating the automated process
+for OT patch management from the automated process for non-OT
+applications. Patching should be deployed during planned OT outages.
+Organizations may be required to follow industry-specific guidance on
+patch management. Otherwise, they may develop patch management
+procedures based on existing standards, such as NIST SP 800-40, Rev. 4
+[SP800-40r4]; NERC CIP-007, or ISA 62443-2-3, Patch Management in
+the IACS Environment.
+6.2.12.
+Time Synchronization
+Time synchronization solutions enable an organization to synchronize time across many devices.
+This is important for many functions, including event and log correlation, authentication
+mechanisms, access control, and quality of service.
+Supplemental guidance can be found in the following documents:
+•
+NIST SP 800-92, Guide to Computer Security Log Management
+•
+NIST IR 8323, Foundational PNT Profile: Applying the Cybersecurity Framework for
+the Responsible Use of Positioning, Navigation, and Timing (PNT) Services
+125
+
+[PDF page 178]
+NIST SP 800-82r3
+September 2023
+Guide to Operational Technology (OT) Security
+configuration control
+Process for controlling modifications to hardware, firmware, software, and documentation to ensure the information
+system is protected against improper modifications before, during, and after system implementation. [CNSS4009]
+(adapted)
+control
+The part of the OT system used to monitor and control the physical process. This includes all control servers, field
+devices, actuators, sensors, and their supporting communication systems.
+control algorithm
+A mathematical representation of the control action to be performed. [ISADICT]
+control center
+An equipment structure or group of structures from which a process is measured, controlled, and/or monitored.
+[ANSI-ISA-51-1]
+control loop
+A control loop consists of sensors for measurement, controller hardware (e.g., PLCs), actuators (e.g., control valves,
+breakers, switches, and motors), and the communication of variables. Controlled variables are transmitted to the
+controller from the sensors. The controller interprets the signals and generates corresponding manipulated variables
+based on set points, which it transmits to the actuators. Process changes from disturbances result in new sensor
+signals, identifying the state of the process, to again be transmitted to the controller.
+control network
+Those networks of an enterprise typically connected to equipment that controls physical processes and that is time or
+safety critical. The control network can be subdivided into zones, and there can be multiple separate control
+networks within one enterprise and site.
+control server
+A controller that also acts as a server that hosts the control software that communicates with lower-level control
+devices, such as remote terminal units (RTUs) and programmable logic controllers (PLCs), over an OT network. In
+a SCADA system, this is often called a SCADA server, MTU, or supervisory controller.
+control system
+A system in which deliberate guidance or manipulation is used to achieve a prescribed value for a variable. Control
+systems include SCADA, DCS, PLCs, BAS, and other types of OT measurement and control systems.
+controlled variable
+The variable that the control system attempts to keep at the set point value. The set point may be constant or
+variable. [ISADICT]
+controller
+A device or program that operates automatically to regulate a controlled variable. [ANSI-ISA-51-1]
+cycle time
+The time, usually expressed in seconds, for a controller to complete one control loop where sensor signals are read
+into memory, control algorithms are executed, and corresponding control signals are transmitted to actuators that
+create changes to the process resulting in new sensor signals. [ISADICT]
+data diode
+A network appliance or device that allows data to travel only in one direction. Also referred to as a unidirectional
+gateway, deterministic one-way boundary device, or unidirectional network.
+data historian
+A centralized database that supports data analysis using statistical process control techniques.
+database
+A repository of information that usually holds plant-wide information including process data, recipes, personnel
+data, and financial data. [IR6859] (adapted)
+161
+
+[PDF page 179]
+NIST SP 800-82r3
+September 2023
+Guide to Operational Technology (OT) Security
+demilitarized zone
+An interface on a routing firewall that is similar to the interfaces found on the firewall’s protected side. Traffic
+moving between the DMZ and other interfaces on the protected side of the firewall still goes through the firewall
+and can have firewall protection policies applied. [SP800-41r1]
+denial of service
+The prevention of authorized access to a system resource or the delaying of system operations and functions.
+[RFC4949]
+diagnostics
+Information concerning known failure modes and their characteristics. Such information can be used in
+troubleshooting and failure analysis to help pinpoint the cause of a failure and help define suitable corrective
+measures. [ISADICT]
+disaster recovery plan
+A written plan for processing critical applications in the event of a major hardware or software failure or destruction
+of facilities. [SP800-34r1] (adapted)
+discrete process
+A type of process where a specified quantity of material moves as a unit (part or group of parts) between work
+stations and each unit maintains its unique identity. [ISADICT]
+distributed control system
+In a control system, refers to control achieved by intelligence that is distributed about the process to be controlled,
+rather than by a centrally located single unit. [ISADICT]
+disturbance
+An undesired change in a variable being applied to a system that tends to adversely affect the value of a controlled
+variable. [ANSI-ISA-51-1]
+domain
+An environment or context that includes a set of system resources and a set of system entities that have the right to
+access the resources as defined by a common security policy, security model, or security architecture. [RFC4949]
+(adapted)
+encryption
+Cryptographic transformation of data (called “plaintext”) into a form (called “ciphertext”) that conceals the data’s
+original meaning to prevent it from being known or used. If the transformation is reversible, the corresponding
+reversal process is called “decryption,” which is a transformation that restores encrypted data to its original state.
+[RFC4949] (adapted)
+enterprise
+An organization that coordinates the operation of one or more processing sites.
+fault tolerant
+A system having the built-in capability to provide continued, correct execution of its assigned function in the
+presence of a hardware and/or software fault.
+field device
+Equipment that is connected to the field side on an ICS. Types of field devices include RTUs, PLCs, actuators,
+sensors, HMIs, and associated communications.
+field site
+A subsystem that is identified by physical, geographical, or logical segmentation within the ICS. A field site may
+contain RTUs, PLCs, actuators, sensors, HMIs, and associated communications.
+162
+
+[PDF page 183]
+NIST SP 800-82r3
+September 2023
+Guide to Operational Technology (OT) Security
+real time
+Pertaining to the performance of a computation during the actual time that the related physical process transpires so
+that the results of the computation can be used to guide the physical process.
+redundant control server
+A backup to the control server that maintains the current state of the control server at all times. [IR6859]
+relay
+An electromechanical device that completes or interrupts an electrical circuit by physically moving conductive
+contacts. The resultant motion can be coupled to another mechanism such as a valve or breaker. [ISADICT]
+remote access
+Access to an organizational system by a user (or a process acting on behalf of a user) communicating through an
+external network. [SP800-53r5]
+remote diagnostics
+Diagnostic activities conducted by individuals who are outside of an information system security perimeter.
+remote maintenance
+Maintenance activities conducted by individuals communicating through an external network. [SP800-53r5]
+remote terminal unit
+A computer with radio interfacing used in remote situations where communications via wire is unavailable. Usually
+used to communicate with remote field equipment. PLCs with radio communication capabilities are also used in
+place of RTUs. [IR6859]
+risk
+The level of impact on agency operations (including mission, functions, image, or reputation), agency assets, or
+individuals resulting from the operation of an information system, given the potential impact of a threat and the
+likelihood of that threat occurring. [FIPS200] (adapted)
+risk assessment
+The process of identifying risks to agency operations (including mission, functions, image, or reputation), agency
+assets, or individuals by determining the probability of occurrence, the resulting impact, and additional security
+controls that would mitigate this impact. Part of risk management, synonymous with risk analysis. Incorporates
+threat and vulnerability analyses. [SP800-39] (adapted)
+risk management
+The process of managing risks to organizational operations (including mission, functions, image, reputation),
+organizational assets, individuals, other organizations, and the Nation, resulting from the operation of an information
+system, and includes: (i) the conduct of a risk assessment; (ii) the implementation of a risk mitigation strategy; and
+(iii) employment of techniques and procedures for the continuous monitoring of the security state of the information
+system. [FIPS200] (adapted)
+router
+A computer that is a gateway between two networks at OSI layer 3 and that relays and directs data packets through
+that inter-network. The most common form of router operates on IP packets. [RFC4949] (adapted)
+safety instrumented system
+A system that is composed of sensors, logic solvers, and final control elements whose purpose is to take the process
+to a safe state when predetermined conditions are violated. Other terms commonly used include emergency
+shutdown system (ESS), safety shutdown system (SSD), and safety interlock system (SIS). [ANSI-ISA-84]
+SCADA server
+The device that acts as the master in a SCADA system.
+166
+
+[PDF page 185]
+NIST SP 800-82r3
+September 2023
+Guide to Operational Technology (OT) Security
+threat source
+The intent and method targeted at the intentional exploitation of a vulnerability or a situation and method that may
+accidentally trigger a vulnerability. Synonymous with threat agent. [FIPS200]
+Transmission Control Protocol
+TCP is one of the main protocols in TCP/IP networks. Whereas the IP protocol deals only with packets, TCP enables
+two hosts to establish a connection and exchange streams of data. TCP guarantees the delivery of data and also
+guarantees that packets will be delivered in the same order in which they were sent.
+Trojan horse
+A computer program that appears to have a useful function, but also has a hidden and potentially malicious function
+that evades security mechanisms, sometimes by exploiting legitimate authorizations of a system entity that invokes
+the program. [RFC4949]
+unauthorized access
+A person gains logical or physical access without permission to a network, system, application, data, or other
+resource. [SP800-61]
+unidirectional gateway
+Unidirectional gateways are a combination of hardware and software. The hardware permits data to flow from one
+network to another but is physically unable to send any information at all back to the source network. The software
+replicates databases and emulates protocol servers and devices.
+valve
+An in-line device in a fluid-flow system that can interrupt flow, regulate the rate of flow, or divert flow to another
+branch of the system. [ISADICT]
+virtual private network
+A restricted-use, logical (i.e., artificial or simulated) computer network that is constructed from the system resources
+of a relatively public, physical (i.e., real) network (such as the Internet), often by using encryption (located at hosts
+or gateways), and often by tunneling links of the virtual network across the real network. [RFC4949] (adapted)
+virus
+A hidden, self-replicating section of computer software, usually malicious logic, that propagates by infecting (i.e.,
+inserting a copy of itself into and becoming part of) another program. A virus cannot run by itself; it requires that its
+host program be run to make the virus active. [RFC4949] (adapted)
+vulnerability
+Weakness in an information system, system security procedures, internal controls, or implementation that could be
+exploited or triggered by a threat source. [FIPS200]
+wide area network
+A physical or logical network that provides data communications to a larger number of independent users than are
+typically served by a local area network (LAN) and that is usually spread over a larger geographic area than that of a
+LAN.
+wireless device
+Any device that can connect to an OT network via radio or infrared waves, usually to collect or monitor data but
+also to modify control set points in some cases.
+workstation
+A computer used for tasks such as programming, engineering, and design. [IR6859]
+worm
+A computer program that can run independently, can propagate a complete working version of itself onto other hosts
+on a network, and may consume computer resources destructively. [RFC4949] (adapted)
+168
+
+[PDF page 224]
+NIST SP 800-82r3
+September 2023
+Guide to Operational Technology (OT) Security
+Appendix E. OT Security Capabilities and Tools
+This appendix provides an overview of key security technologies that are available to or being
+developed to support the OT community. There are several security products that are marketed
+specifically for OT, while others are general IT security products that are also applicable to OT.
+Many cybersecurity products are marketed as a single platform that combines the capabilities
+and tools listed here. Each organization should make a risk-based determination on whether to
+employ the security technologies and tools mentioned in this appendix.
+E.1.
+Network Segmentation and Isolation
+Network segmentation and separation technologies allow OT network owners to implement
+cybersecurity strategies that isolate devices and network traffic by both physical and logical
+means. Popular tooling for this capability area is described below.
+E.1.1. Firewalls
+Firewalls can be used to logically enforce user-defined rule sets on network traffic. Commonly
+placed at network boundaries, firewalls can limit both incoming and outgoing traffic based on a
+variety of data characteristics.
+There are several types of general IT firewalls. Basic packet filtering firewalls directly inspect
+current network traffic at OSI Layers 3 and 4 to inform decisions on whether to drop or forward
+packets to their destination. Conversely, stateful inspection firewalls draw upon the memory of
+both past and present network connections when making filtering decisions, thereby offering
+more capabilities at an increased computational cost. Next generation firewalls (NGFWs) expand
+upon stateful inspection firewalls by adding features such as application filtering, deep packet
+inspection, VPN traffic awareness, adaptive rules, and threat detection.
+Several vendors also offer OT-specific firewalls with unique feature sets. For example, they
+often provide built-in parsers for common OT protocols, such as DNP3, CIP, and Modbus,
+allowing for deep packet inspection of OT traffic.
+E.1.2. Unidirectional Gateways
+Unidirectional gateways, also referred to as data diodes, are designed to only allow data
+transmission in a single direction. Unlike a firewall, data diodes cannot be programmed to allow
+data to flow in both directions because the hardware is incapable. A common use case is placing
+a data diode at the boundary between the operational network and the enterprise network. The
+data diode would allow network traffic to leave the operational network but not enter, preventing
+a potential avenue of cyber attack.
+E.1.3. Virtual Local Area Networks (VLANs)
+A VLAN can be used to logically separate areas within a network when physical separation may
+not be feasible due to cost or other prohibitive measures. VLANs are implemented on modern
+network switching equipment that logically separates network traffic based on switch ports. For
+example, an 8-port switch can be configured to separate traffic into two VLANs. One VLAN
+207
+
+[PDF page 301]
+NIST SP 800-82r3
+September 2023
+Guide to Operational Technology (OT) Security
+When the OT cannot support the specific system and communications protection requirements of
+a control, the organization employs compensating controls in accordance with the general
+tailoring guidance. Examples of compensating controls are given with each control as
+appropriate.
+SC-1
+POLICY AND PROCEDURES
+CNTL
+NO.
+SC-1
+CONTROL NAME
+Control Enhancement Name
+Policy and Procedures
+CONTROL BASELINES
+LOW
+MOD
+Select
+Select
+HIGH
+Select
+OT Discussion: The policy specifically addresses the unique properties and requirements of OT
+and the relationship to non-OT systems.
+SC-2
+SEPARATION OF SYSTEM AND USER FUNCTIONALITY
+CNTL
+NO.
+SC-2
+CONTROL NAME
+Control Enhancement Name
+CONTROL BASELINES
+LOW
+Separation of System and User Functionality
+MOD
+Select
+HIGH
+Select
+OT Discussion: Physical separation includes using separate systems for managing the OT and for
+operating OT components. Logical separation includes the use of different user accounts for
+administrative and operator privileges. Example compensating controls include providing
+increased auditing measures.
+SC-3
+SECURITY FUNCTION ISOLATION
+CNTL
+NO.
+SC-3
+CONTROL NAME
+Control Enhancement Name
+CONTROL BASELINES
+LOW
+MOD
+Security Function Isolation
+HIGH
+Select
+OT Discussion: Organizations consider implementing this control when designing new
+architectures or updating existing components. An example compensating control includes
+access controls.
+SC-4
+INFORMATION IN SHARED SYSTEM RESOURCES
+CNTL
+NO.
+SC-4
+CONTROL NAME
+Control Enhancement Name
+Information in Shared System Resources
+CONTROL BASELINES
+LOW
+MOD
+HIGH
+Select
+Select
+OT Discussion: This control is especially relevant for OT systems that process confidential data.
+Example compensating controls include engineering the use of the OT to prevent sharing system
+resources.
+284

@@ -1,0 +1,34 @@
+Title: Secure group managed service accounts - Microsoft Entra | Microsoft Learn
+URL: https://learn.microsoft.com/en-us/entra/architecture/service-accounts-group-managed
+
+Secure group managed service accounts
+
+Group managed service accounts (gMSAs) are domain accounts to help secure services. gMSAs can run on one server, or in a server farm, such as systems behind a network load balancing or Internet Information Services (IIS) server. After you configure your services to use a gMSA principal, account password management is handled by the Windows operating system (OS).
+
+Benefits of gMSAs
+
+Set strong passwords - 240-byte, randomly generated passwords: the complexity and length of gMSA passwords minimizes the likelihood of compromise by brute force or dictionary attacks
+
+Cycle passwords regularly - password management goes to the Windows OS, which changes the password every 30 days. Service and domain administrators don't need to schedule password changes, or manage service outages.
+
+Support deployment to server farms - deploy gMSAs to multiple servers to support load balanced solutions where multiple hosts run the same service
+
+Support simplified service principal name (SPN) management - set up an SPN with PowerShell, when you create an account. In addition, services that support automatic SPN registrations might do so against the gMSA, if the gMSA permissions are set correctly.
+
+Using gMSAs
+
+If you can't use a gMSA or sMSA supported by your service, configure the service to run as a standard user account. Service and domain administrators are required to observe strong password management processes to help keep the account secure.
+
+Assess gMSA security posture
+
+gMSAs are more secure than standard user accounts, which require ongoing password management. However, consider gMSA scope of access in relation to security posture. Potential security issues and mitigations for using gMSAs are shown in the following table:
+
+gMSA is a member of privileged groups
+
+- Review your group memberships. Create a PowerShell script to enumerate group memberships. Filter the resultant CSV file by gMSA file names - Remove the gMSA from privileged groups - Grant the gMSA rights and permissions it requires to run its service. See your service vendor.
+
+- Audit access to sensitive resources - Archive audit logs to a SIEM, such as Azure Log Analytics or Microsoft Sentinel - Remove unnecessary resource permissions if there's an unnecessary access level
+
+Move to a gMSA
+
+Change your service identity to gMSA.

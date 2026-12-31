@@ -1,0 +1,281 @@
+NIST IR 8286B: Prioritizing Cybersecurity Risk for Enterprise Risk Management (2022 edition, terminology only)
+https://nvlpubs.nist.gov/nistpubs/ir/2022/NIST.IR.8286B.pdf
+
+[PDF page 25]
+NISTIR 8286B                                                                      PRIORITIZING CYBERSECURITY RISK
+                                                                                                                                                                            FOR ENTERPRISE RISK MANAGEMENT
+
+
+                                                                                           has driven an automobile has experienced this by both applying risk mitigation techniques (e.g.,
+                                                                                           seat belts, airbags) and risk sharing methods (e.g., automobile insurance). The goal of the risk
+                                                                                           owner is to evaluate the options that will best achieve the balance among value, risk, and
+                                                                                           resources.
+                                                                                                                      Table 1: Response Types for Negative Cybersecurity Risks
+
+                                                                                             Type                                                     Description
+                                                                                            Accept     Accept cybersecurity risk within risk tolerance levels. No additional risk response action is needed
+                                                                                                       except for monitoring.
+                                                                                            Transfer   For cybersecurity risks that fall outside of tolerance levels, reduce them to an acceptable level by
+                                                                                                       sharing a portion of the consequences with another party (e.g., cybersecurity insurance). While some of
+                                                                                                       the financial consequences may be transferrable, there are often consequences that cannot be
+
+
+
+
+This publication is available free of charge from: https://doi.org/10.6028/NIST.IR.8286B
+                                                                                                       transferred, like the loss of customer trust. (Sometimes referenced as Sharing.)
+                                                                                            Mitigate   Apply actions (e.g., security controls discussed in Section 3.5.1) that reduce the threats, vulnerabilities,
+                                                                                                       and impacts of a given risk to an acceptable level. Responses could include those that help prevent a
+                                                                                                       loss (i.e., reducing the probability of occurrence or the likelihood that a threat event materializes or
+                                                                                                       succeeds) or that help limit such a loss by decreasing damage and liability.
+                                                                                            Avoid      Take actions to eliminate the activities or conditions that give rise to risk. Avoiding risk may be the best
+                                                                                                       option if there is no cost-effective method for reducing the cybersecurity risk to an acceptable level. The
+                                                                                                       cost of the lost opportunity associated with such a decision should be considered as well.
+
+
+                                                                                           For each risk in the register, and considering the priority established above, the risk owner steps
+                                                                                           through the decision points (in the listed order) illustrated in Figure 9 and considers methods and
+                                                                                           options to bring the residual risk exposure to within an acceptable range. Details about each
+                                                                                           response option are provided below.
+
+
+
+
+                                                                                                                                   Figure 9: Risk Response Workflow
+
+                                                                                           When performing the risk decision workflow, remember that constraints (e.g., mandatory
+                                                                                           regulatory requirements) may impact the decisions. For example, while a business unit manager
+                                                                                           may wrongly decide that placing customer pharmaceutical records on an unencrypted laptop
+                                                                                           represents an acceptable low risk, consumer protection and health information protection
+                                                                                           regulations make that decision unsuitable. There may also be instances where a given risk
+                                                                                           response has been pre-established, perhaps based on previous issues, stakeholder expectations, or
+                                                                                           industry best practices.
+
+                                                                                           Whichever method is selected for dealing with risks for which response resources are not
+                                                                                           currently available, it is important to remember that “ignore risk” is not among the available
+                                                                                           choices since that would represent passive acceptance of the risk. Even if all mitigation and
+                                                                                           transfer options are not currently practical, there must be a clear plan for how that situation will
+
+                                                                                                                                                     14
+
+[PDF page 26]
+NISTIR 8286B                                                         PRIORITIZING CYBERSECURITY RISK
+                                                                                                                                                               FOR ENTERPRISE RISK MANAGEMENT
+
+
+                                                                                           be remedied, and the residual risk must be included in enterprise risk reporting processes,
+                                                                                           including the CSRR (and associated POA&M documents, if applicable).
+
+                                                                                           As risk response decisions occur throughout the enterprise, reporting about performance and
+                                                                                           trends also takes place. Many cybersecurity incidents have become notorious because senior
+                                                                                           leaders were unaware that serious risks were being accepted by lower levels of management.
+
+                                                                                           As response activities in the risk management, life cycle occur, performance and trending
+                                                                                           metrics are collected and shared (including KPIs and KRIs) to help risk practitioners monitor the
+                                                                                           effects of these uncertainties on mission objectives. This information collection and sharing
+                                                                                           might be aided by the use of a GRC product. Monitoring and communication help to convey
+                                                                                           other information, such as an understanding of any risks that are outside of the risk tolerance
+
+
+
+
+This publication is available free of charge from: https://doi.org/10.6028/NIST.IR.8286B
+                                                                                           range and yet are not treated to an acceptable level. By definition, someone has “accepted” such
+                                                                                           a risk, indicating either a need to adjust the tolerance or to take some action to offset the potential
+                                                                                           impact (e.g., setting aside reserve funding to deal with the implications should the risk scenario
+                                                                                           occur). Where decisions are being made based on previous iterations, performance results and
+                                                                                           ongoing risk trends may influence the next round through the workflow.
+
+                                                                                           A key challenge with risk response is that one can often offset the financial impact of a risk, but
+                                                                                           other factors like reputation, regulatory compliance, or volatility might still have a significant
+                                                                                           impact on the enterprise. Cybersecurity insurance may reduce some financial costs of a
+                                                                                           ransomware attack, but the enterprise’s reputation may still be tainted in customers’ memories,
+                                                                                           potentially impacting shareholder sentiment and leading to stock volatility. Since downstream
+                                                                                           risk consequences can create combined enterprise impact, the use of risk treatment methods may
+                                                                                           also need to be combined to ensure that potential impacts are maintained at acceptable levels.
+
+                                                                                           Figure 10 illustrates several risks shown in an excerpt of a CSRR. The sections below describe
+                                                                                           some of the considerations that led to the proposed responses and provide RDR excerpts with
+                                                                                           additional detail.
+
+
+
+
+                                                                                                                       Figure 10: Example Risk Responses in the CSRR
+
+                                                                                           2.3.1   Risk Acceptance
+
+                                                                                           The first risk response evaluation is to consider whether the exposure presented by the risk
+                                                                                           scenario is already at an acceptable level based on relevant risk tolerance statements. Notably,
+                                                                                           such a decision does not indicate that the risk is negligible or unimportant. The risk must be
+                                                                                           reported, monitored, and managed to ensure that risk conditions remain in an acceptable range as
+
+                                                                                                                                             15
+
+[PDF page 27]
+NISTIR 8286B                                                                PRIORITIZING CYBERSECURITY RISK
+                                                                                                                                                                      FOR ENTERPRISE RISK MANAGEMENT
+
+
+                                                                                           established by risk tolerance. The risk owner might choose to accept the risk while applying a
+                                                                                           financial control to address a cybersecurity risk. In such a case, the risk reserves are not intended
+                                                                                           to transfer risk impact or mitigate risk exposure but rather to provide resources that may be used
+                                                                                           as a counterbalance if risk factors change.
+
+                                                                                           Figure 11, below, draws from NISTIR 8286 Figure 7, a notional CSRR with illustrative
+                                                                                           examples. Risk 1 of that example describes the loss of a computing device from the visitor
+                                                                                           reception area of a company. In this case, the owner of that endpoint confirms that there is no
+                                                                                           confidential or corporate information on the device. While a computer lock cable was added, the
+                                                                                           likelihood that the computer would be stolen from this area is still high since the reception area is
+                                                                                           often unattended, but the system owner accepts that risk and has updated the CSRR.
+
+
+
+
+This publication is available free of charge from: https://doi.org/10.6028/NIST.IR.8286B
+                                                                                            Risk Description                  A personal computer is stolen from the reception area.
+                                                                                            Risk Category                     Physical and Environmental Protection (PE).
+                                                                                            Current Risk Analysis
+                                                                                            Likelihood before controls (%):   Impact before controls ($):       Exposure Rating before controls ($):
+                                                                                            75 %                              $2,000                            $1,500
+                                                                                            Planned Risk Response             Select all that apply: ☑ Accept ☐ Avoid ☐ Transfer ☐ Mitigate
+                                                                                            Planned Risk Response             None required. See Decision Memo from Betsy Smith dated 05 May 2021.
+                                                                                            Description
+                                                                                            Resource Requirements for         None required.
+                                                                                            Planned Risk Response
+                                                                                            Planned Response Cost ($)         None required.
+                                                                                                                     Figure 11: RDR Excerpt – Example for an Acceptable Risk
+
+                                                                                           2.3.2   Risk Avoidance
+
+                                                                                           In some cases, if the risk exposure rating exceeds risk tolerance limits, the risk owner may
+                                                                                           determine that the best course of action is not to conduct the activity that results in the risk
+                                                                                           scenario. While it is rare that no combination of risk transfer and mitigation would bring the
+                                                                                           exposure to an acceptable level, there may be times when avoiding the risk is the wisest choice.
+                                                                                           This response type is exemplified by a manufacturer that has decided not to connect industrial
+                                                                                           control systems to the Internet, as shown in Figure 12. While such connectivity might bring some
+                                                                                           benefits, such as remote support and maintenance capabilities, the system owner may decide that
+                                                                                           the potentially harmful impact may outweigh those benefits or that the cost of reaching an
+                                                                                           acceptable level of risk would not be a reasonable investment of resources.
+
+                                                                                           Enterprise risk strategy may wish to declare the conditions under which risk must be avoided. In
+                                                                                           other cases, the decision about whether to avoid risk may occur after all other options have been
+                                                                                           exhausted. As with other risk considerations, this decision process may be cyclic.
+
+
+
+
+                                                                                                                                                  16
+
+[PDF page 28]
+NISTIR 8286B                                                                 PRIORITIZING CYBERSECURITY RISK
+                                                                                                                                                                       FOR ENTERPRISE RISK MANAGEMENT
+
+
+                                                                                            Risk Description                  An unauthorized external party connects to manufacturing control systems
+                                                                                                                              and alters 3D printing programming, corrupting a significant portion of
+                                                                                                                              manufactured goods.
+                                                                                            Risk Category                     Access Control (AC).
+                                                                                            Current Risk Analysis
+                                                                                            Likelihood before controls (%):   Impact before controls ($):        Exposure Rating before controls ($):
+                                                                                            37 %                              $1,000,000                         $370,000
+                                                                                            Planned Risk Response             Select all that apply: ☐ Accept ☑ Avoid ☐ Transfer ☐ Mitigate
+                                                                                            Planned Risk Response             While there might be corrective controls that could be applied, the CEO,
+                                                                                            Description                       guided by the governing body, has expressed zero risk appetite for any
+                                                                                                                              consequence that could jeopardize customer trust, as might occur with a
+
+
+
+
+This publication is available free of charge from: https://doi.org/10.6028/NIST.IR.8286B
+                                                                                                                              breach of the manufacturing processes.
+
+                                                                                                                              To ensure that this risk does not occur, the board has determined to avoid
+                                                                                                                              this risk by prohibiting the interconnection of manufacturing systems to any
+                                                                                                                              other network, including other enterprise internetworks.
+                                                                                            Resource Requirements for         None required.
+                                                                                            Planned Risk Response
+                                                                                            Planned Response Cost ($)         None required.
+                                                                                                                        Figure 12: RDR Excerpt – Example of Risk Avoidance
+
+                                                                                           2.3.3   Risk Transfer
+
+                                                                                           If a risk in the register cannot be accepted or fully avoided, another option would be to determine
+                                                                                           if some or all of the exposure could be transferred to (or shared with) another entity. The most
+                                                                                           frequent example of this activity is the use of an insurance provision that would help to offset the
+                                                                                           financial impact of a given risk scenario. Another common example of risk transfer is
+                                                                                           outsourcing some risky activity, such as handling payment card transactions.
+
+                                                                                           Figure 13 illustrates notional risk 3 from NISTIR 8286, Figure 7, which describes a condition
+                                                                                           where communications circuits are disrupted by a natural disaster. Because it would be rare for
+                                                                                           this enterprise to experience such a disaster, the risk owner has decided to purchase cybersecurity
+                                                                                           insurance that will reimburse the financial losses of such an outage. Note that, based on the
+                                                                                           discussion above, if the priority of this risk has been elevated (perhaps to meet a critical service-
+                                                                                           level agreement), then the potential impact may need to be reevaluated and the CSRR updated
+                                                                                           accordingly. In such a case, additional steps (such as mitigation, described below) may need to
+                                                                                           be added.
+
+
+
+
+                                                                                                                                                     17
+
+[PDF page 29]
+NISTIR 8286B                                                                  PRIORITIZING CYBERSECURITY RISK
+                                                                                                                                                                        FOR ENTERPRISE RISK MANAGEMENT
+
+
+                                                                                            Risk Description                  A natural disaster disrupts communications circuits impeding customer
+                                                                                                                              access.
+                                                                                            Risk Category                     Contingency Planning (CP).
+                                                                                            Current Risk Analysis
+                                                                                            Likelihood before controls (%):   Impact before controls ($):         Exposure Rating before controls ($):
+                                                                                            10 %                              $1,500,000                          $150,000
+                                                                                            Planned Risk Response             Select all that apply: ☐ Accept ☐ Avoid ☑ Transfer ☐ Mitigate
+                                                                                            Planned Risk Response             Add additional coverage to enterprise disaster recovery policy to ensure the
+                                                                                            Description                       direct losses caused by customer communication disruption from a covered
+                                                                                                                              event.
+                                                                                            Resource Requirements for         Existing disaster recovery/business continuity staff planning will address this
+
+
+
+
+This publication is available free of charge from: https://doi.org/10.6028/NIST.IR.8286B
+                                                                                            Planned Risk Response             risk. The cost to manage the restoration of services is already built into the
+                                                                                                                              incident response planning budget.
+
+                                                                                                                              Public communications resources that are necessary to manage public
+                                                                                                                              announcements, periodic updates, and recovery communications are
+                                                                                                                              included in the Public Affairs budget.
+                                                                                            Planned Response Cost ($)         Policy: $150,000 per year
+                                                                                            Notes                             All reviewers should keep in mind that this approach will provide direct
+                                                                                                                              reimbursement of some losses (to be determined based on policy specifics),
+                                                                                                                              but there will be enterprise reputational consequences based on customer
+                                                                                                                              frustration, and there may be additional financial consequences if the outage
+                                                                                                                              results in a missed service-level agreement with a major customer. Additional
+                                                                                                                              research regarding this risk is necessary to ensure adequate treatment.
+                                                                                                                        Figure 13: RDR Excerpt – Example of Risk Transfer
+
+                                                                                           2.3.4    Risk Mitigation
+
+                                                                                           The most common method of responding to risk is to mitigate risk conditions, generally through
+                                                                                           the application of various technical, managerial, and operational controls that reduce the
+                                                                                           likelihood and impact of a risk occurrence. For many of the scenarios described in the CSRR,
+                                                                                           mitigation occurs through the direct treatment of cybersecurity-related factors. In general, risk
+                                                                                           managers apply combinations of internal and external human resources, enterprise processes, and
+                                                                                           various types of information and technology to achieve an acceptable level of risk. Types of
+                                                                                           controls include:
+
+                                                                                              •     Preventative: Reduce or eliminate specific instances of a vulnerability. For example,
+                                                                                                    network architects ensure physical or logical separation among network enclaves to help
+                                                                                                    isolate suspicious or malicious activities to the smallest area possible.
+
+                                                                                              •     Deterrent: Reduce the likelihood of a threat event by dissuading a threat actor. Example:
+                                                                                                    a warning banner that notifies a system user before they attempt to authenticate that the
+                                                                                                    system is closely monitored and that illicit activities may result in criminal prosecution.
+                                                                                                    The banner’s key purpose is to dissuade unauthorized actions.
+
+                                                                                              •     Detective: Provide warning of a successful or attempted threat event. For example, an
+                                                                                                    intrusion detection system (IDS) alerts an operator in the Security Operations Center
+
+                                                                                                                                                   18

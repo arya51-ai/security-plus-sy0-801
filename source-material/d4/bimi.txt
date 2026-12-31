@@ -1,0 +1,9 @@
+Title: Google Workspace Admin Help: Set up BIMI
+URL: https://support.google.com/a/answer/10911320?hl=en
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E2] You can use the Brand Indicators for Message Identification (BIMI) standard to add your organization's logo to outgoing email messages sent from your organization or domain. Email clients that support BIMI display the logo along with your messages in the recipient's mailbox. Logos used with BIMI are verified by a third party, so recipients can be sure logos in their inbox are legitimate.
+
+[E3] BIMI requires third-party certification for your domain and logo. The third-party certification must be a Verified Mark Certificate (VMC) or a Common Mark Certificate (CMC). For details about logo requirements for VMCs and CMCs, go to Before you begin.
+
+[E4] To use your logo with BIMI, you must get a VMC (recommended) or a CMC issued by a CA.

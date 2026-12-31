@@ -1,0 +1,19 @@
+Title: IBM: What is agentic AI?
+URL: https://www.ibm.com/think/topics/agentic-ai
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] Unlike traditional AI models, which operate within predefined constraints and require human intervention, agentic AI exhibits autonomy, goal-driven behavior and adaptability. The term “agentic” refers to these models’ agency, or, their capacity to act independently and purposefully.
+
+[E2] The most important advancement of agentic systems is that they allow for autonomy to perform tasks without constant human oversight. Agentic systems can maintain long-term goals, manage multistep problem-solving tasks and track progress over time.
+
+[E3] Agentic AI solutions can be deployed across virtually any AI use case in any real-world ecosystem. Agents can integrate within complex workflows to perform business processes autonomously.
+
+[E4] In autonomous vehicles, real-time data sources such as GPS and sensor data can improve navigation and safety.
+
+[E5] In healthcare, agents can monitor patient data, adjust treatment recommendations based on new test results and provide real-time feedback to clinicians through chatbots.
+
+[E6] AI can streamline supply chain management through process automation and optimization, autonomously placing orders with suppliers or adjusting production schedules to maintain optimal inventory levels.
+
+[E7] Agentic AI systems have massive potential for the enterprise. Their autonomy is their primary benefit, but this autonomous nature can bring serious consequences if agentic systems go “off the rails.” The usual AI risks apply, but can be magnified in agentic systems.
+
+[E8] Some agentic AI systems can become self-reinforcing, escalating behaviors in an unintended direction. This issue happens when the AI optimizes too aggressively for a particular metric without safeguards. And because agentic systems are often composed of multiple autonomous agents working together, there are opportunities for failure. Traffic jams, bottlenecks, resource conflicts—all of these errors have the potential to cascade. It’s important for models to have clearly-defined goals that can be measured, with feedback loops in place so models can move ever closer to the organization’s intention over time.

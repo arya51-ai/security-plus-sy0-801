@@ -1,0 +1,8 @@
+Title: CVSS v4.0 User Guide
+URL: https://www.first.org/cvss/v4.0/user-guide
+
+Numerical CVSS Scores have very different meanings based on the metrics used to calculate them. Regarding prioritization, the usefulness of a numerical CVSS score is directly proportional to the CVSS metrics leveraged to generate that score. Therefore, numerical CVSS scores should be enumerated using nomenclature that communicates the metrics used in its generation.
+
+CVSS Base Score (CVSS-B) Measures Severity, not Risk
+
+The CVSS Specification Document has been updated to emphasize and clarify the fact that CVSS Base (CVSS-B) scores are designed to measure the severity of a vulnerability and should not be used alone to assess risk.

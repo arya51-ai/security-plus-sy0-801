@@ -1,0 +1,164 @@
+Title: RFC 6960: X.509 Internet Public Key Infrastructure Online Certificate Status Protocol - OCSP
+URL: https://www.rfc-editor.org/rfc/rfc6960.txt
+Excerpts: 2.2, 3.2
+
+2.2.  Response
+
+   OCSP responses can be of various types.  An OCSP response consists of
+   a response type and the bytes of the actual response.  There is one
+   basic type of OCSP response that MUST be supported by all OCSP
+   servers and clients.  The rest of this section pertains only to this
+   basic response type.
+
+   All definitive response messages SHALL be digitally signed.  The key
+   used to sign the response MUST belong to one of the following:
+
+   - the CA who issued the certificate in question
+
+   - a Trusted Responder whose public key is trusted by the requestor
+
+   - a CA Designated Responder (Authorized Responder, defined in
+     Section 4.2.2.2) who holds a specially marked certificate issued
+     directly by the CA, indicating that the responder may issue OCSP
+     responses for that CA
+
+   A definitive response message is composed of:
+
+   - version of the response syntax
+
+   - identifier of the responder
+
+   - time when the response was generated
+
+   - responses for each of the certificates in a request
+
+   - optional extensions
+
+   - signature algorithm OID
+
+   - signature computed across a hash of the response
+
+
+
+
+Santesson, et al.            Standards Track                    [Page 6]
+
+RFC 6960                        PKIX OCSP                      June 2013
+
+
+   The response for each of the certificates in a request consists of:
+
+   - target certificate identifier
+
+   - certificate status value
+
+   - response validity interval
+
+   - optional extensions
+
+   This specification defines the following definitive response
+   indicators for use in the certificate status value:
+
+   - good
+
+   - revoked
+
+   - unknown
+
+   The "good" state indicates a positive response to the status inquiry.
+   At a minimum, this positive response indicates that no certificate
+   with the requested certificate serial number currently within its
+   validity interval is revoked.  This state does not necessarily mean
+   that the certificate was ever issued or that the time at which the
+   response was produced is within the certificate's validity interval.
+   Response extensions may be used to convey additional information on
+   assertions made by the responder regarding the status of the
+   certificate, such as a positive statement about issuance, validity,
+   etc.
+
+   The "revoked" state indicates that the certificate has been revoked,
+   either temporarily (the revocation reason is certificateHold) or
+   permanently.  This state MAY also be returned if the associated CA
+   has no record of ever having issued a certificate with the
+   certificate serial number in the request, using any current or
+   previous issuing key (referred to as a "non-issued" certificate in
+   this document).
+
+   The "unknown" state indicates that the responder doesn't know about
+   the certificate being requested, usually because the request
+   indicates an unrecognized issuer that is not served by this
+   responder.
+
+   NOTE: The "revoked" status indicates that a certificate with the
+         requested serial number should be rejected, while the "unknown"
+         status indicates that the status could not be determined by
+         this responder, thereby allowing the client to decide whether
+         it wants to try another source of status information (such as a
+
+
+
+Santesson, et al.            Standards Track                    [Page 7]
+
+RFC 6960                        PKIX OCSP                      June 2013
+
+
+         CRL).  This makes the "revoked" response suitable for
+         non-issued certificates (as defined above) where the intention
+         of the responder is to cause the client to reject the
+         certificate rather than trying another source of status
+         information.  The "revoked" status is still optional for
+         non-issued certificates in order to maintain backwards
+         compatibility with deployments of RFC 2560.  For example, the
+         responder may not have any knowledge about whether a requested
+         serial number has been assigned to any issued certificate, or
+         the responder may provide pre-produced responses in accordance
+         with RFC 5019 and, for that reason, is not capable of providing
+         a signed response for all non-issued certificate serial
+         numbers.
+
+   When a responder sends a "revoked" response to a status request for a
+   non-issued certificate, the responder MUST include the extended
+   revoked definition response extension (Section 4.4.8) in the
+   response, indicating that the OCSP responder supports the extended
+   definition of the "revoked" state to also cover non-issued
+   certificates.  In addition, the SingleResponse related to this
+   non-issued certificate:
+
+   - MUST specify the revocation reason certificateHold (6),
+
+   - MUST specify the revocationTime January 1, 1970, and
+
+   - MUST NOT include a CRL references extension (Section 4.4.2) or any
+     CRL entry extensions (Section 4.4.5).
+
+3.2.  Signed Response Acceptance Requirements
+
+   Prior to accepting a signed response for a particular certificate as
+   valid, OCSP clients SHALL confirm that:
+
+   1. The certificate identified in a received response corresponds to
+      the certificate that was identified in the corresponding request;
+
+   2. The signature on the response is valid;
+
+
+
+
+
+Santesson, et al.            Standards Track                   [Page 10]
+
+RFC 6960                        PKIX OCSP                      June 2013
+
+
+   3. The identity of the signer matches the intended recipient of the
+      request;
+
+   4. The signer is currently authorized to provide a response for the
+      certificate in question;
+
+   5. The time at which the status being indicated is known to be
+      correct (thisUpdate) is sufficiently recent;
+
+   6. When available, the time at or before which newer information will
+      be available about the status of the certificate (nextUpdate) is
+      greater than the current time.

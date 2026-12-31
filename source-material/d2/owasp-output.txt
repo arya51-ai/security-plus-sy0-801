@@ -1,0 +1,8 @@
+Title: OWASP LLM05: 2025 Improper Output Handling
+URL: https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/
+
+Treat the model as any other user, adopting a zero-trust approach, and apply proper input validation on responses coming from the model to backend functions.
+
+Follow the OWASP ASVS (Application Security Verification Standard) guidelines to ensure effective input validation and sanitization.
+
+Encode model output back to users to mitigate undesired code execution by JavaScript or Markdown. OWASP ASVS provides detailed guidance on output encoding.

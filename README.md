@@ -1,42 +1,58 @@
-# CompTIA Security+ SY0-801 Exam Prep
+# Security+ Study
 
-Fast-track study bank for the CompTIA Security+ SY0-801 (V8) exam.
+I built this to study for CompTIA Security+ SY0-801. It is an offline desktop app for Mac, Windows, and Linux, with lessons, drills, flashcards, field cases, and a timed mock.
 
-The goal is to pass as quickly as possible by watching Professor Messer's SY0-801 videos, capturing what matters, and turning each video into notes and test material that lock the concepts in.
+Download a build from the [latest release](https://github.com/arya51-ai/security-plus-sy0-801/releases/latest).
 
-## How this repo is used
+## Install
 
-1. Watch a Professor Messer video.
-2. Write a short summary in `video-summaries/`, tied to the matching notes.
-3. Add or update study notes in `study-notes/`, organized by exam domain and topic.
-4. Add practice questions in `practice-questions/`, with answers and explanations.
+On a Mac, open the `.dmg` and drag Security+ Study into Applications. If macOS blocks the first launch, right-click the app and choose Open.
 
-Notes, questions, and video summaries are added as videos are watched. This repo starts empty on purpose.
+On Windows, run the installer or the portable `.exe`.
 
-## Folders
+On Linux, run the AppImage or install the `.deb`.
 
-| Folder | Purpose |
-| --- | --- |
-| `study-notes/` | Notes organized by SY0-801 exam domain and topic |
-| `practice-questions/` | Practice questions with answers and explanations |
-| `video-summaries/` | One summary per video watched, linked to the notes |
+You can also clone the repo and open `canvas.html` in a browser.
 
-### Study notes by domain
+## First session
 
-- `study-notes/01-general-security-concepts/` — Domain 1.0 General Security Concepts (16%)
-- `study-notes/02-threats-vulnerabilities-and-attacks/` — Domain 2.0 Threats, Vulnerabilities, and Attacks (24%)
-- `study-notes/03-security-architecture/` — Domain 3.0 Security Architecture (19%)
-- `study-notes/04-security-operations/` — Domain 4.0 Security Operations (27%)
-- `study-notes/05-security-program-management-and-oversight/` — Domain 5.0 Security Program Management and Oversight (14%)
+Open the app and start the first lesson. A motel front desk loses power before a file is saved. Guess what happens, then read the explanation and try the questions.
 
-## Exam snapshot
+If you already know the basics, take the diagnostic.
 
-- Exam: CompTIA Security+ SY0-801 V8
-- Questions: maximum of 90 (multiple-choice and performance-based)
-- Length: 90 minutes
-- Passing score: 750 (scale of 100–900)
+## Contents
 
-## Source material
+The bank has 5 beginner lessons and 50 core topics covering all 27 objective groups. There are 515 practice questions with explanations, 150 flashcards, 12 field cases, and a 90-minute weighted mock.
 
-- Professor Messer SY0-801 course: https://www.professormesser.com/sy0-801-certification-course/sy0-801-security-plus-course/
-- CompTIA Security+ V8: https://www.comptia.org/en-us/certifications/security/v8/
+Progress stays on the machine. A practice score is not a CompTIA score.
+
+## Exam weights
+
+- General Security Concepts, 16%
+- Threats, Vulnerabilities, and Attacks, 24%
+- Security Architecture, 19%
+- Security Operations, 27%
+- Security Program Management and Oversight, 14%
+
+## Notes
+
+This is an independent study aid. CompTIA does not endorse it. The questions are original, and they are not live exam items.
+
+Official objectives are on the [CompTIA Security+ V8](https://www.comptia.org/en-us/certifications/security/v8/) page. The passing score is 750 on a 100 to 900 scale.
+
+See [Sources](SOURCES.md) for the public references.
+
+## Build from source
+
+You need Node 22 or newer.
+
+```bash
+npm install --prefix desktop
+npm --prefix desktop start
+```
+
+Mac: `npm --prefix desktop run dist:mac`
+
+Windows: `npm --prefix desktop run dist:win`
+
+Linux: `npm --prefix desktop run dist:linux`

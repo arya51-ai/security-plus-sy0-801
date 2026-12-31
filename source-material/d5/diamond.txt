@@ -1,0 +1,4 @@
+Caltagirone, Pendergast and Betz: The Diamond Model of Intrusion Analysis, Abstract
+https://www.activeresponse.org/wp-content/uploads/2013/07/diamond.pdf
+
+The model establishes the basic atomic element of any intrusion activity, the event, composed of four core features: adversary, infrastructure, capability, and victim.

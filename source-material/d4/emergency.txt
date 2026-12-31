@@ -1,0 +1,15 @@
+Title: Microsoft Learn: Manage emergency access accounts in Microsoft Entra ID
+URL: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] Manage emergency access admin accounts - Microsoft Entra ID | Microsoft Learn
+
+[E2] It's important to prevent accidentally locking yourself out of your Microsoft Entra organization because you can't sign in or activate a role. You can reduce the impact of accidental lack of administrative access by creating two or more emergency access accounts in your organization.
+
+[E3] User accounts with the Global Administrator role have high privileges in the system, and this role includes emergency access accounts with the Global Administrator role. Use emergency access accounts only for emergency or "break glass" scenarios where normal administrative accounts can't be used. Restrict emergency account use to only the times when it's absolutely necessary.
+
+[E4] This article provides guidelines for managing emergency access accounts in Microsoft Entra ID.
+
+[E5] An organization might need to use an emergency access account in the following situations:
+
+[E6] Unforeseen circumstances such as a natural disaster emergency, during which a mobile phone or other networks might be unavailable.

@@ -1,0 +1,449 @@
+NIST SP 800-50 Rev. 1: Building a Cybersecurity and Privacy Learning Program
+https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-50r1.pdf
+
+[PDF page 17]
+NIST SP 800-50r1                                                          Building a Cybersecurity and
+September 2024                                                               Privacy Learning Program
+1.4. Developing a Cybersecurity and Privacy Culture
+Developing a cybersecurity and privacy culture is an important component of establishing a
+successful CPLP. The culture of the organization should emphasize, reinforce, and drive its
+desired behaviors toward cybersecurity and privacy. Risks increase when the dominant culture
+fails to recognize the value of engaging individuals in the efforts to support cybersecurity and
+privacy best practices. There are two risk sectors that the CPLP can address:
+1. Technical risks — Systems are poorly designed, unpatched, or similarly compromised
+from the ideal state. This can be addressed with topic-based and role-based training
+designed for practitioners with significant cybersecurity and/or privacy responsibilities.
+2. Human risks — Individuals fail to maintain their cybersecurity and privacy standards, or
+systems have been poorly configured and allow individuals to expose the organization
+to undue threats through a variety of human failures.
+When a CPLP is valued in the organization’s culture, the ability to address both types of risk
+increases. The organization’s leaders establish a CPLP as a significant component of managing
+risks by supporting, championing, and participating in learning activities, from awareness
+campaigns to role-based training. CPLP learning managers create rigorous measurement
+systems to evaluate the workforce’s attitudes, engagement, and support for the program. CPLP
+activities contribute to and help measure the organization’s cybersecurity and privacy culture.
+Human resource leaders reinforce those cultural norms by ensuring that CPLP messaging is part
+of onboarding and other workplace materials. Together, these efforts set the tone for the
+entire organization.
+People are an organization’s greatest asset. A cybersecurity and privacy culture supports an
+environment in which the entire workforce is well-versed in cybersecurity and privacy risk
+management needs, expectations, and values. An organization, in turn, supports an effective
+cybersecurity and privacy culture when it understands the needs of the workforce and provides
+education and training to help employees and contractors learn expected cybersecurity and
+privacy behaviors. Any effective learning activity can be incorporated into a CPLP when it is
+respectful, inclusive, and helps learners understand their roles in the organization. The content
+should indicate to the learner that they are a valued participant in helping the organization
+manage risks. The workforce appreciates that they will contribute to the organization’s positive
+cybersecurity and privacy culture with the knowledge and skills they acquire by participating in
+the CPLP.
+Organizations and system owners must develop a CPLP approach that champions every user’s
+responsibility to protect information and assets. New technologies and risks will continue to
+require an organization-wide approach to managing cybersecurity and privacy risks. The NIST
+Cybersecurity Framework (CSF) [8], Privacy Framework [9], and Risk Management Framework
+(RMF) [10] highlight the importance of awareness and training for personnel as well as
+monitoring and improving risk management practices.
+7
+
+[PDF page 32]
+NIST SP 800-50r1                                                                        Building a Cybersecurity and
+September 2024                                                                             Privacy Learning Program
+Table 2. Examples of learning goals, objectives, and outcomes
+Measurement
+Assessment                                      Technique
+Learning Term              Perspective                                  Measurement
+Method                                          (quantitative and
+qualitative)
+Goal: Help learners        Organization,         Assessed by the        Did the course           Presenter and
+understand the             Instructional         organization or        content provide          program feedback,
+benefits of using          Design Team, or       learning team by       learners with an         open-ended
+approved generative        Instructor            looking at the         understanding of the     surveys, reports
+artificial intelligence                          learning content       benefits of using AI?    from participants
+(AI) tools that are
+relevant to their work
+role
+Objective: Teach           Organization,         Assessed by the        Were generative AI       Presenter and
+learners how to (1)        Instructional         organization or        tools covered in the     program feedback,
+identify approved          Design Team, or       learning team by       learning material?       open-ended
+generative AI tools, (2)   Instructor            looking at the         Were decision            surveys, reports
+select the appropriate                           learning content       criteria presented by    from participants,
+generative AI tool that                                                 work roles? Were         observations of
+is relevant to their                                                    benefits per AI tool     learning program
+work role, and (3) use                                                  presented?               participants
+the approved
+generative AI tool to
+enhance their work
+duties
+Outcome: Teach             Learner               Assessed by the        Was the learner able     Interactive
+learners how to access                           organization or        to access AI tools       assessments,
+approved generative                              learning team to       and use the tools to     quizzes, lab-based
+AI tools and create a                            determine the          create an AI activity?   demonstrations,
+generative AI activity                           learner’s ability to                            oral evaluations,
+relevant to their work                           demonstrate their                               and observations
+role                                             new knowledge or                                of learning
+skills                                          program
+participants
+CPLP managers should build programs with efficient data gathering techniques to provide
+effective reporting information. This will likely include collecting data on employees that may
+carry a heightened sensitivity due to context (e.g., training records are often part of
+employment or contract records and can be tied to performance evaluations or result in
+consequences for failure to take required training). CPLP managers must identify and manage
+the cybersecurity and privacy risks associated with processing learning data, including risks
+associated with learning management systems (LMSs) and reporting practices.
+2.4.1.1. Quantitative Measurements
+Quantitative measurements are expressed in numerical form and are usually referred to as
+objective data. The combination of quantitative and qualitative measurements provides a
+holistic understanding of the CPLP.
+22
+
+[PDF page 33]
+NIST SP 800-50r1                                                         Building a Cybersecurity and
+September 2024                                                              Privacy Learning Program
+Some common examples of quantitative learning program data include:
+•   Training attendance, performance assessments, and completion rates
+•   Closed-ended employee survey feedback
+•   Cost of development and delivery per participant
+•   Usage of online or other digital learning programs, such as the number of logins, time
+spent online accessing the content, and how often the site or content is accessed
+•   Tracking the number of participants who attempted and obtained commercial
+certifications
+•   Cybersecurity incident data limited to employee-generated incidents or topics that can
+be mitigated or addressed in the learning programs
+•   Metrics on incident reporting that demonstrate employee ability to recognize and
+report potential cybersecurity events
+•   Phishing or other simulated attack response tracking
+•   Longitudinal data that depicts program impacts, including employee behavior change,
+over time (e.g., employee implementation of operating system updates in a timely
+fashion, increased adoption of multi-factor authentication, adherence to password
+management rules)
+•   Employee testing data before the learning program, immediately after the learning
+program, and three months after attending the course to assess knowledge retention
+•   Performance data by department, including technical performance measurements
+•   Frequency of updating the training material to evaluate relevancy
+•   Extent of cybersecurity or privacy events, such as reduced downtime or outages due to
+events (these may be indicators for role-based training)
+•   Ability to recognize and report privacy information disclosures or misuse, as evidenced
+by employee adoption of reporting tools
+•   Changes following technical training may also provide measurements, such as reduction
+of accounts with privileged access, identification of high-value assets, new network
+segmentation, or additional controls written in acquisition and budget documentation
+2.4.1.2. Qualitative Measurements
+Qualitative measurements are based on descriptive data, for example, data collected through
+observations, interviews, focus groups, or open-ended text fields in surveys and can provide
+insight into the learning experience.
+Some common examples of qualitative learning program data include:
+•   Instructor/presenter observations and feedback
+23
+
+[PDF page 34]
+NIST SP 800-50r1                                                           Building a Cybersecurity and
+September 2024                                                                Privacy Learning Program
+•   Attitude surveys related to workforce support for the cybersecurity and privacy culture
+•   Open-ended feedback or survey fields
+•   Detailed reports from participants, such as written feedback sent to the program
+•   Focus group discussions with participants, instructors, or other stakeholders
+•   Observations of learning program instruction and interactions
+•   Observations and analyses of instructional case studies
+•   Interviews with participants, instructors, or other stakeholders
+•   Suggestion box submissions
+2.4.2. From Measurements to Metrics
+Developing metrics can be one of the most important yet challenging parts of the CPLP effort.
+How the organization defines and collects measurements will lead to the definition and analysis
+of the metrics. An effective set of metrics can help improve content quality and learner
+engagement, obtain support from the organization, increase funding, reveal impacts on the
+cybersecurity and privacy risk management program, and demonstrate returns on investment.
+In recent learning program research efforts by NIST, participants reported [6] that despite best
+intentions, their organizations often used a limited number of metrics that did not provide a
+complete view of program effectiveness.
+The following examples show how measurements provide the data for metrics:
+Course Attendance
+•   Metric: The percentage of learners who registered and attended the learning course
+•   Measurements: Registration and attendance records (quantitative)
+•   Analysis: Identify differences or trends in how many learners registered versus how
+many attended
+Course Completion
+•   Metric: The percentage and attributes of learners who completed the learning course
+•   Measurement: The number of learners, their work roles, and their organization, who
+attended and completed a course (quantitative)
+•   Analysis: Identify differences or trends in how many learners attended and how many of
+those in attendance completed the course
+Engagement During Courses
+•   Metric: The level of interaction from participants, such as how many engaged in
+discussions or completed interactive elements
+24
+
+[PDF page 35]
+NIST SP 800-50r1                                                         Building a Cybersecurity and
+September 2024                                                              Privacy Learning Program
+•   Measurement: Number of learners who participated in group activities or lab activities
+(quantitative), comments and feedback received from learners (qualitative), and how
+many participants posed questions or participated in chat features (quantitative)
+•   Analysis: Identify trends based on how many learners participated in engagement
+activities and whether there was positive or negative feedback from participants about
+the activity
+Course Cost per Participant
+•   Metric: The cost of the program compared with the number of participants who
+attended the course
+•   Measurement: The cost of the course (quantitative) and the number who attended the
+course (quantitative)
+•   Analysis: Identify cost effectiveness by reviewing attendance versus costs
+Behavior Change per Participant
+•   Metric: Percentage of participants who changed a behavior in the workplace (e.g.,
+reported a suspected phishing email)
+•   Measurement: Number of participants who received a phishing test email and reported
+it appropriately (quantitative)
+•   Analysis: Identify the impact of training on recognizing phishing emails and how they are
+reported
+CPLP managers rely on CPLP measurements and metrics to assess the effectiveness of their
+learning programs and ensure that the learning outcomes are achieved. SP 800-55v1 [12]
+provides guidance on the selection and aggregation of information security measurements and
+the development of an information security measurement program.
+2.5. Learning Program Audience Segments
+When considering the organizational personnel whose learning objectives will be addressed
+with the CPLP, it is recommended to view each individual as belonging to one or more learning
+program audience segment. Every person who participates in the CPLP is counted in the “all
+users” group. The second group includes privileged access account holders who have
+organization-approved access to restricted systems or data that requires special care. These
+individuals will receive additional cybersecurity and privacy training to minimize risks to
+systems and data. The third group includes employees and contractors with significant
+cybersecurity and/or privacy responsibilities who require an individualized program of role-
+based training to ensure that their knowledge and skills are sufficient to execute the tasks
+required for their work. There will likely be some overlap between the privileged access
+account holders and those with significant cybersecurity and/or privacy responsibilities. Figure
+4 shows the groups and how they overlap.
+25
+
+[PDF page 36]
+NIST SP 800-50r1                                                                                          Building a Cybersecurity and
+September 2024                                                                                               Privacy Learning Program
+Fig. 4. CPLP learning program audience segments
+2.5.1. All Users
+In a typical scenario, all of the organization’s personnel will participate in the CPLP, agree to
+abide by the acceptable use policy or standards of behavior, complete the recurring 10 learning
+program training, and attend, complete, view, and receive the other various ongoing program
+elements.
+SP 800-53r5 [11] control AT-2, Awareness and Training, refers to “all user” training as
+cybersecurity and privacy “literacy” training. As part of or after completing the recurring
+training, users will sign a rules of behavior policy that defines the behaviors required to gain
+and keep system access. SP 800-53r5 also indicates that the training will need to be updated for
+any system changes or following any organization-defined events:
+Subsequent literacy training may be satisfied by one or more short ad
+hoc sessions and include topical information on recent attack schemes,
+changes to organizational security and privacy policies, revised security
+and privacy expectations, or a subset of topics from the initial training.
+Updating literacy training and awareness content on a regular basis
+helps to ensure that the content remains relevant. Events that may
+precipitate an update to literacy training and awareness content
+include, but are not limited to, assessment or audit findings, security
+incidents or breaches, or changes in applicable laws, Executive Orders,
+directives, regulations, policies, standards, and guidelines.
+All users in the workforce (commonly referred to as “system users” and “general users”) are
+critical to reducing unintentional errors and vulnerabilities. The organization’s personnel may
+10 Federal agencies and organizations should refer to current FISMA requirements to determine frequency of the All User programs.
+26
+
+[PDF page 37]
+NIST SP 800-50r1                                                          Building a Cybersecurity and
+September 2024                                                               Privacy Learning Program
+include full-time and part-time employees, contractors, consultants, foreign or domestic guest
+researchers, visitors, guests, other agency personnel, and other collaborators or associates who
+require access. All users must:
+•   Understand and comply with the organization’s cybersecurity, physical security, and
+privacy policies and procedures
+•   Understand and accept the rules of behavior for the systems and applications to which
+they have access
+•   Work with management to meet training needs
+•   Be aware of actions they can take to better protect their organization’s information and
+environment
+Examples of topics that the CPLP may address include:
+•   Understanding how cybersecurity and privacy activities support the organization’s
+mission and business objectives
+•   Using proper passwords or multi-factor authentication
+•   Handling data
+•   Using AI or other enterprise tools
+•   Learning remote access procedures
+•   Collecting and protecting PII
+•   Reporting any suspected incidents or violations of cybersecurity and privacy policies
+•   Following the rules established to avoid social engineering attacks (e.g., ransomware
+and phishing) and to deter the spread of spam and malware
+•   Identifying and addressing privacy risks during information processing
+•   Knowing where to find the organization’s cybersecurity and privacy resources and
+points of contact
+The organization may also be able to identify those who are subject to or who pose greater
+human risk due to their role, the applications they use, or simply because they have not yet
+committed to adopting best practices for cybersecurity and privacy. The CPLP manager — in
+consultation with the individual’s manager and the IT department — should develop additional
+mechanisms for identifying risky behaviors and metrics for evaluating participation in the “all
+user” learning program and consider ways to incentivize behavioral change in positive, non-
+punitive ways.
+2.5.2. Privileged Access Account Holders
+Individuals with privileged access accounts are trusted with additional access or responsibilities
+to perform functions that ordinary users are not authorized to perform, such as configuring
+network management and granting system access (e.g., system administration privileges). Due
+27
+
+[PDF page 38]
+NIST SP 800-50r1                                                           Building a Cybersecurity and
+September 2024                                                                Privacy Learning Program
+to their ability to access critical resources, privileged access account holders require additional
+training to ensure that they understand their account access privileges and do not accidently
+cause or exploit vulnerabilities or misuse data. For each type of privileged access account, the
+CPLP manager must coordinate training with the account holder’s manager or supervisor,
+human capital officer, and training managers to ensure that training is delivered and kept
+current.
+2.5.3. Staff With Significant Cybersecurity and/or Privacy Responsibilities
+Personnel with significant cybersecurity and/or privacy responsibilities — including some
+privileged access account holders (e.g., “super users”) — have rights or access to sensitive or
+critical systems and will require additional training. For example, a manager of an HR
+environment who ensures that the system is properly configured and available or a Chief
+Human Capital Officer (CHCO) who collaborates on setting policies for the system will have
+significant cybersecurity and privacy responsibilities. Network and IT administrators who
+manage the system and network access are privileged access account holders. If their work
+roles include monitoring for data loss or other privacy and cybersecurity issues, then they also
+have significant cybersecurity and/or privacy responsibilities that require additional role-based
+training. This access can be rescinded when a holder’s work role changes.
+SP 800-53r5 [11] control AT-3, Role-Based Training, provides a definition for the training
+required:
+Comprehensive role-based training addresses management,
+operational, and technical roles and responsibilities covering physical,
+personnel, and technical controls. Role-based training also includes
+policies, procedures, tools, methods, and artifacts for the security and
+privacy roles defined. Organizations provide the training necessary for
+individuals to fulfill their responsibilities related to operations and
+supply chain risk management within the context of organizational
+security and privacy programs. Role-based training also applies to
+contractors who provide services to federal agencies.
+This training is typically associated with job duties determined by organizational leaders (e.g.,
+the agency’s CIO, CPO, or CISO) and the employee’s manager or supervisor and is documented
+in the employee’s performance plan. Personnel in these work roles may require professional
+development to maintain their status or memberships, such as annual certifications or courses.
+Examples of typical role-based training recipients include the CISO, privacy officers,
+cybersecurity managers, cybersecurity and privacy analysts, and incident responders.
+Cybersecurity work roles and competency areas are explored in SP 800-181r1 [5], which
+describes the knowledge, skills, and tasks associated with cybersecurity-related work.
+2.5.4. Determining Who Has Significant Cybersecurity and/or Privacy Responsibilities
+FISMA [2] requires personnel with significant cybersecurity and/or privacy responsibilities to
+receive role-based training. Additional guidance can be found in SP 800-37r2 [10], SP 800-53r5
+28
+
+[PDF page 41]
+NIST SP 800-50r1                                                                                             Building a Cybersecurity and
+September 2024                                                                                                  Privacy Learning Program
+and measuring behaviors for phishing threats. 11 These exercises offer opportunities to collect
+metrics and measurements, which are usually referred to as “click-through” or reported
+measurements. These types of measurements indicate whether the user reported the email as
+a phishing attempt or whether they clicked on a link or opened an attachment. Some
+organizations include “report phishing” capabilities on their email platform (e.g., a button on
+the platform’s menu) to encourage best practices.
+The organization’s legal team should be included in the design and review of planned phishing
+exercises to avoid negative impacts, such as using legitimate brands or naming federal
+organizations in the phishing “bait,” which could result in emails or calls to those entities. In
+addition, since employees may not like being tricked, it is important to tell employees that the
+organization is conducting phishing exercises on a random basis and that the results will be
+used to guide future learning activities. These activities should not be punitive, nor should any
+employee be called out for their response. When viewed as learning opportunities, the phishing
+exercises can provide important data on vulnerabilities and which employees may need
+additional learning support.
+Other experiential learning exercises may be better suited for those with significant
+cybersecurity or privacy responsibilities (e.g., role-based training), such as tabletop exercises
+and contingency plan scenarios. Additional examples may be found in NIST SP 800-84, Guide to
+Test, Training, and Exercise Programs for IT Plans and Capabilities [13].
+2.7.3. Training Content
+Training is a broad term that includes the learning program content designed to increase or
+improve job-related knowledge and skills. Some of the techniques that an organization can
+employ include:
+•     Synchronous training: Instructors and learners participate together in a virtual or
+physical classroom-based learning environment.
+•     Asynchronous training: The learner can access material individually and on demand.
+This is sometimes called “self-paced” because the learner accesses content based on
+their schedule.
+•     Virtual-led: Instruction occurs in a virtual or simulated environment and is presented or
+facilitated by an instructor in real time.
+•     Cyber range: Instruction takes place in a safe, web-based practice environment (i.e.,
+sandbox) and delivers hands-on realistic training, scenarios, challenges, and exercises.
+•     Podcasts: Learning is asynchronous, self-paced, and audio-based.
+•     Animations: Animations can visually represent a process, system, or complex
+cybersecurity or privacy concept.
+11 The NIST Phish Scale considers employee context in its method for determining the difficulty of a simulated phishing email. See additional
+information https://doi.org/10.6028/NIST.TN.2276 .
+31
+
+[PDF page 42]
+NIST SP 800-50r1                                                           Building a Cybersecurity and
+September 2024                                                                Privacy Learning Program
+•   Demonstration: The instructor provides the learner with the step-by-step actions of a
+process or activity. This can be delivered in-person, recorded, or via other methods.
+•   Scenario-based exercise: The facilitator leads discussions on topical, situation-driven
+scenarios that may be customized to the organization or a specific department. These
+are also referred to as “tabletop” exercises.
+•   Self-paced online training: This asynchronous technique is currently popular for
+distributed environments. Attendees of a web-based session can study independently
+and learn at their own pace. Testing and accountability features can gauge performance.
+Web-based training can include video, audio, and interactive techniques, such as drag-
+and-drop or fill-in-the-blank exam responses.
+•   On-site instructor-led training: This is one of the oldest and most popular techniques
+for delivering training material to an audience. The biggest advantage of this technique
+is the interactive nature of the instruction. It can also include peer presentations and
+mentoring.
+Blending various training delivery techniques can be an effective way to present material and
+hold an audience’s attention. For example, showing videos during an instructor-led session
+allows the audience to focus on a different source of information. The video can also reinforce
+what the instructor has been presenting.
+2.8. Establishing the CPLP Plan Priorities
+During the planning phase of the CPLP life cycle, evaluate the organization’s critical risk factors
+to determine the learning priorities. If a phased approach is necessary due to budget
+constraints or resource availability, some factors to consider are:
+•   Role and organizational impact — It is very common to address priority in terms of
+organizational roles and risks. Broad-based awareness initiatives that address the
+enterprise-wide mandate may receive high priority because the rules of good
+cybersecurity and privacy practices can be delivered to the workforce quickly. It is also
+common to look at high-trust/high-impact positions (see Sec. 1.6) and ensure that they
+receive high priority in the rollout strategy. These types of positions are typically
+commensurate with the type of access that these users possess, or the specialized
+requirements assigned to their roles and job duties. In addition, the protection of high-
+value or critical assets or the deployment of privacy-sensitive products or services can
+also drive priorities.
+•   State of current compliance — This involves looking at major gaps in the CPLP (e.g., gap
+analysis) and targeting deficient areas for attention.
+•   Availability of materials and resources — Determine whether appropriate learning
+materials and necessary resources are readily available for the program element.
+Repurpose and utilize existing materials in new ways, when possible.
+32
+
+[PDF page 57]
+NIST SP 800-50r1                                                              Building a Cybersecurity and
+September 2024                                                                   Privacy Learning Program
+•      Understand why the organization is adopting a multi-factor authentication token
+method
+•      Identify their role in using multi-factor authentication
+•      Install the authentication application and verify that the token is received
+•      Utilize the token 100 % of the time for authentication to the system
+Scenario 2: A recent external audit of the organization’s system privacy policies and practices
+found that the financial office employees were not adequately protecting the privacy of
+employee bank information when processing the employees’ travel costs.
+Analysis Phase: Identify Knowledge and Skills Gaps
+During the analysis phase, the learning program manager determined that financial
+office employees are designated as employees with significant cybersecurity and privacy
+responsibilities and receive an annual one-hour self-paced training course. Based on the
+analysis, it was determined that the financial office employees lacked a basic
+understanding of the policies and procedures for protecting sensitive and privacy-
+related information. Since this could have immediate and damaging consequences, this
+lack of knowledge will be addressed with a customized training solution delivered
+immediately and by including the topic in updates to the annual one-hour self-paced
+training course.
+Design Phase: Create Learning Objectives Based on Knowledge and Skills Gaps
+A webinar was scheduled with the financial office employees to provide immediate
+direction on corrective actions for the protection of sensitive employee bank
+information. The learning goals and objectives are:
+•      To be able to describe what is considered sensitive or personally identifiable
+information, including bank information
+•      To be able to describe the policies and procedures for protecting sensitive and
+personally identifiable information
+•      To be able to adequately protect information while in use and while it is stored
+on the system when given an online form that contains privacy-related
+information
+3.2.1.4. Summarizing CPLP or Element Requirements
+Before moving to the development phase, the CPLP manager must consolidate the
+requirements for development using the results of the analysis and design phases. It should be
+possible to fully articulate the competency gaps being targeted by the learning program
+participant segment and the related learning objectives.
+47

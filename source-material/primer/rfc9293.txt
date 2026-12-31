@@ -1,0 +1,8 @@
+Title: RFC 9293 — Transmission Control Protocol (TCP)
+URL: https://www.rfc-editor.org/rfc/rfc9293.txt
+Selected excerpts (spacing normalized).
+
+[2.2. Key TCP Concepts]
+TCP provides a reliable, in-order, byte-stream service to applications. The application byte-stream is conveyed over the network via TCP segments, with each TCP segment sent as an Internet Protocol (IP) datagram.
+
+TCP uses port numbers to identify application services and to multiplex distinct flows between hosts.

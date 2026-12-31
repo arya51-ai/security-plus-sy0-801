@@ -1,0 +1,515 @@
+Title: RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3
+URL: https://www.rfc-editor.org/rfc/rfc8446.txt
+Excerpts: 2, 4.4.2, 4.4.2.1, 4.4.3
+
+2.  Protocol Overview
+
+   The cryptographic parameters used by the secure channel are produced
+   by the TLS handshake protocol.  This sub-protocol of TLS is used by
+   the client and server when first communicating with each other.  The
+   handshake protocol allows peers to negotiate a protocol version,
+   select cryptographic algorithms, optionally authenticate each other,
+   and establish shared secret keying material.  Once the handshake is
+   complete, the peers use the established keys to protect the
+   application-layer traffic.
+
+   A failure of the handshake or other protocol error triggers the
+   termination of the connection, optionally preceded by an alert
+   message (Section 6).
+
+   TLS supports three basic key exchange modes:
+
+   -  (EC)DHE (Diffie-Hellman over either finite fields or elliptic
+      curves)
+
+   -  PSK-only
+
+   -  PSK with (EC)DHE
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Rescorla                     Standards Track                   [Page 10]
+
+RFC 8446                           TLS                       August 2018
+
+
+   Figure 1 below shows the basic full TLS handshake:
+
+       Client                                           Server
+
+Key  ^ ClientHello
+Exch | + key_share*
+     | + signature_algorithms*
+     | + psk_key_exchange_modes*
+     v + pre_shared_key*       -------->
+                                                  ServerHello  ^ Key
+                                                 + key_share*  | Exch
+                                            + pre_shared_key*  v
+                                        {EncryptedExtensions}  ^  Server
+                                        {CertificateRequest*}  v  Params
+                                               {Certificate*}  ^
+                                         {CertificateVerify*}  | Auth
+                                                   {Finished}  v
+                               <--------  [Application Data*]
+     ^ {Certificate*}
+Auth | {CertificateVerify*}
+     v {Finished}              -------->
+       [Application Data]      <------->  [Application Data]
+
+              +  Indicates noteworthy extensions sent in the
+                 previously noted message.
+
+              *  Indicates optional or situation-dependent
+                 messages/extensions that are not always sent.
+
+              {} Indicates messages protected using keys
+                 derived from a [sender]_handshake_traffic_secret.
+
+              [] Indicates messages protected using keys
+                 derived from [sender]_application_traffic_secret_N.
+
+               Figure 1: Message Flow for Full TLS Handshake
+
+   The handshake can be thought of as having three phases (indicated in
+   the diagram above):
+
+   -  Key Exchange: Establish shared keying material and select the
+      cryptographic parameters.  Everything after this phase is
+      encrypted.
+
+   -  Server Parameters: Establish other handshake parameters
+      (whether the client is authenticated, application-layer protocol
+      support, etc.).
+
+
+
+
+Rescorla                     Standards Track                   [Page 11]
+
+RFC 8446                           TLS                       August 2018
+
+
+   -  Authentication: Authenticate the server (and, optionally, the
+      client) and provide key confirmation and handshake integrity.
+
+   In the Key Exchange phase, the client sends the ClientHello
+   (Section 4.1.2) message, which contains a random nonce
+   (ClientHello.random); its offered protocol versions; a list of
+   symmetric cipher/HKDF hash pairs; either a set of Diffie-Hellman key
+   shares (in the "key_share" (Section 4.2.8) extension), a set of
+   pre-shared key labels (in the "pre_shared_key" (Section 4.2.11)
+   extension), or both; and potentially additional extensions.
+   Additional fields and/or messages may also be present for middlebox
+   compatibility.
+
+   The server processes the ClientHello and determines the appropriate
+   cryptographic parameters for the connection.  It then responds with
+   its own ServerHello (Section 4.1.3), which indicates the negotiated
+   connection parameters.  The combination of the ClientHello and the
+   ServerHello determines the shared keys.  If (EC)DHE key establishment
+   is in use, then the ServerHello contains a "key_share" extension with
+   the server's ephemeral Diffie-Hellman share; the server's share MUST
+   be in the same group as one of the client's shares.  If PSK key
+   establishment is in use, then the ServerHello contains a
+   "pre_shared_key" extension indicating which of the client's offered
+   PSKs was selected.  Note that implementations can use (EC)DHE and PSK
+   together, in which case both extensions will be supplied.
+
+   The server then sends two messages to establish the Server
+   Parameters:
+
+   EncryptedExtensions:  responses to ClientHello extensions that are
+      not required to determine the cryptographic parameters, other than
+      those that are specific to individual certificates.
+      [Section 4.3.1]
+
+   CertificateRequest:  if certificate-based client authentication is
+      desired, the desired parameters for that certificate.  This
+      message is omitted if client authentication is not desired.
+      [Section 4.3.2]
+
+
+
+
+
+
+
+
+
+
+
+
+
+Rescorla                     Standards Track                   [Page 12]
+
+RFC 8446                           TLS                       August 2018
+
+
+   Finally, the client and server exchange Authentication messages.  TLS
+   uses the same set of messages every time that certificate-based
+   authentication is needed.  (PSK-based authentication happens as a
+   side effect of key exchange.)  Specifically:
+
+   Certificate:  The certificate of the endpoint and any per-certificate
+      extensions.  This message is omitted by the server if not
+      authenticating with a certificate and by the client if the server
+      did not send CertificateRequest (thus indicating that the client
+      should not authenticate with a certificate).  Note that if raw
+      public keys [RFC7250] or the cached information extension
+      [RFC7924] are in use, then this message will not contain a
+      certificate but rather some other value corresponding to the
+      server's long-term key.  [Section 4.4.2]
+
+   CertificateVerify:  A signature over the entire handshake using the
+      private key corresponding to the public key in the Certificate
+      message.  This message is omitted if the endpoint is not
+      authenticating via a certificate.  [Section 4.4.3]
+
+   Finished:  A MAC (Message Authentication Code) over the entire
+      handshake.  This message provides key confirmation, binds the
+      endpoint's identity to the exchanged keys, and in PSK mode also
+      authenticates the handshake.  [Section 4.4.4]
+
+   Upon receiving the server's messages, the client responds with its
+   Authentication messages, namely Certificate and CertificateVerify (if
+   requested), and Finished.
+
+   At this point, the handshake is complete, and the client and server
+   derive the keying material required by the record layer to exchange
+   application-layer data protected through authenticated encryption.
+   Application Data MUST NOT be sent prior to sending the Finished
+   message, except as specified in Section 2.3.  Note that while the
+   server may send Application Data prior to receiving the client's
+   Authentication messages, any data sent at that point is, of course,
+   being sent to an unauthenticated peer.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Rescorla                     Standards Track                   [Page 13]
+
+RFC 8446                           TLS                       August 2018
+
+4.4.2.  Certificate
+
+   This message conveys the endpoint's certificate chain to the peer.
+
+   The server MUST send a Certificate message whenever the agreed-upon
+   key exchange method uses certificates for authentication (this
+   includes all key exchange methods defined in this document
+   except PSK).
+
+   The client MUST send a Certificate message if and only if the server
+   has requested client authentication via a CertificateRequest message
+   (Section 4.3.2).  If the server requests client authentication but no
+   suitable certificate is available, the client MUST send a Certificate
+   message containing no certificates (i.e., with the "certificate_list"
+   field having length 0).  A Finished message MUST be sent regardless
+   of whether the Certificate message is empty.
+
+   Structure of this message:
+
+      enum {
+          X509(0),
+          RawPublicKey(2),
+          (255)
+      } CertificateType;
+
+      struct {
+          select (certificate_type) {
+              case RawPublicKey:
+                /* From RFC 7250 ASN.1_subjectPublicKeyInfo */
+                opaque ASN1_subjectPublicKeyInfo<1..2^24-1>;
+
+              case X509:
+                opaque cert_data<1..2^24-1>;
+          };
+          Extension extensions<0..2^16-1>;
+      } CertificateEntry;
+
+      struct {
+          opaque certificate_request_context<0..2^8-1>;
+          CertificateEntry certificate_list<0..2^24-1>;
+      } Certificate;
+
+
+
+
+
+
+
+
+
+
+Rescorla                     Standards Track                   [Page 64]
+
+RFC 8446                           TLS                       August 2018
+
+
+   certificate_request_context:  If this message is in response to a
+      CertificateRequest, the value of certificate_request_context in
+      that message.  Otherwise (in the case of server authentication),
+      this field SHALL be zero length.
+
+   certificate_list:  A sequence (chain) of CertificateEntry structures,
+      each containing a single certificate and set of extensions.
+
+   extensions:  A set of extension values for the CertificateEntry.  The
+      "Extension" format is defined in Section 4.2.  Valid extensions
+      for server certificates at present include the OCSP Status
+      extension [RFC6066] and the SignedCertificateTimestamp extension
+      [RFC6962]; future extensions may be defined for this message as
+      well.  Extensions in the Certificate message from the server MUST
+      correspond to ones from the ClientHello message.  Extensions in
+      the Certificate message from the client MUST correspond to
+      extensions in the CertificateRequest message from the server.  If
+      an extension applies to the entire chain, it SHOULD be included in
+      the first CertificateEntry.
+
+   If the corresponding certificate type extension
+   ("server_certificate_type" or "client_certificate_type") was not
+   negotiated in EncryptedExtensions, or the X.509 certificate type was
+   negotiated, then each CertificateEntry contains a DER-encoded X.509
+   certificate.  The sender's certificate MUST come in the first
+   CertificateEntry in the list.  Each following certificate SHOULD
+   directly certify the one immediately preceding it.  Because
+   certificate validation requires that trust anchors be distributed
+   independently, a certificate that specifies a trust anchor MAY be
+   omitted from the chain, provided that supported peers are known to
+   possess any omitted certificates.
+
+   Note: Prior to TLS 1.3, "certificate_list" ordering required each
+   certificate to certify the one immediately preceding it; however,
+   some implementations allowed some flexibility.  Servers sometimes
+   send both a current and deprecated intermediate for transitional
+   purposes, and others are simply configured incorrectly, but these
+   cases can nonetheless be validated properly.  For maximum
+   compatibility, all implementations SHOULD be prepared to handle
+   potentially extraneous certificates and arbitrary orderings from any
+   TLS version, with the exception of the end-entity certificate which
+   MUST be first.
+
+   If the RawPublicKey certificate type was negotiated, then the
+   certificate_list MUST contain no more than one CertificateEntry,
+   which contains an ASN1_subjectPublicKeyInfo value as defined in
+   [RFC7250], Section 3.
+
+
+
+
+Rescorla                     Standards Track                   [Page 65]
+
+RFC 8446                           TLS                       August 2018
+
+
+   The OpenPGP certificate type [RFC6091] MUST NOT be used with TLS 1.3.
+
+   The server's certificate_list MUST always be non-empty.  A client
+   will send an empty certificate_list if it does not have an
+   appropriate certificate to send in response to the server's
+   authentication request.
+
+4.4.2.1.  OCSP Status and SCT Extensions
+
+   [RFC6066] and [RFC6961] provide extensions to negotiate the server
+   sending OCSP responses to the client.  In TLS 1.2 and below, the
+   server replies with an empty extension to indicate negotiation of
+   this extension and the OCSP information is carried in a
+   CertificateStatus message.  In TLS 1.3, the server's OCSP information
+   is carried in an extension in the CertificateEntry containing the
+   associated certificate.  Specifically, the body of the
+   "status_request" extension from the server MUST be a
+   CertificateStatus structure as defined in [RFC6066], which is
+   interpreted as defined in [RFC6960].
+
+   Note: The status_request_v2 extension [RFC6961] is deprecated.
+   TLS 1.3 servers MUST NOT act upon its presence or information in it
+   when processing ClientHello messages; in particular, they MUST NOT
+   send the status_request_v2 extension in the EncryptedExtensions,
+   CertificateRequest, or Certificate messages.  TLS 1.3 servers MUST be
+   able to process ClientHello messages that include it, as it MAY be
+   sent by clients that wish to use it in earlier protocol versions.
+
+   A server MAY request that a client present an OCSP response with its
+   certificate by sending an empty "status_request" extension in its
+   CertificateRequest message.  If the client opts to send an OCSP
+   response, the body of its "status_request" extension MUST be a
+   CertificateStatus structure as defined in [RFC6066].
+
+   Similarly, [RFC6962] provides a mechanism for a server to send a
+   Signed Certificate Timestamp (SCT) as an extension in the ServerHello
+   in TLS 1.2 and below.  In TLS 1.3, the server's SCT information is
+   carried in an extension in the CertificateEntry.
+
+
+
+
+
+
+
+
+
+
+
+
+
+Rescorla                     Standards Track                   [Page 66]
+
+RFC 8446                           TLS                       August 2018
+
+4.4.3.  Certificate Verify
+
+   This message is used to provide explicit proof that an endpoint
+   possesses the private key corresponding to its certificate.  The
+   CertificateVerify message also provides integrity for the handshake
+   up to this point.  Servers MUST send this message when authenticating
+   via a certificate.  Clients MUST send this message whenever
+   authenticating via a certificate (i.e., when the Certificate message
+   is non-empty).  When sent, this message MUST appear immediately after
+   the Certificate message and immediately prior to the Finished
+   message.
+
+   Structure of this message:
+
+      struct {
+          SignatureScheme algorithm;
+          opaque signature<0..2^16-1>;
+      } CertificateVerify;
+
+   The algorithm field specifies the signature algorithm used (see
+   Section 4.2.3 for the definition of this type).  The signature is a
+   digital signature using that algorithm.  The content that is covered
+   under the signature is the hash output as described in Section 4.4.1,
+   namely:
+
+      Transcript-Hash(Handshake Context, Certificate)
+
+   The digital signature is then computed over the concatenation of:
+
+   -  A string that consists of octet 32 (0x20) repeated 64 times
+
+   -  The context string
+
+   -  A single 0 byte which serves as the separator
+
+   -  The content to be signed
+
+
+
+
+
+
+
+Rescorla                     Standards Track                   [Page 69]
+
+RFC 8446                           TLS                       August 2018
+
+
+   This structure is intended to prevent an attack on previous versions
+   of TLS in which the ServerKeyExchange format meant that attackers
+   could obtain a signature of a message with a chosen 32-byte prefix
+   (ClientHello.random).  The initial 64-byte pad clears that prefix
+   along with the server-controlled ServerHello.random.
+
+   The context string for a server signature is
+   "TLS 1.3, server CertificateVerify".  The context string for a
+   client signature is "TLS 1.3, client CertificateVerify".  It is
+   used to provide separation between signatures made in different
+   contexts, helping against potential cross-protocol attacks.
+
+   For example, if the transcript hash was 32 bytes of 01 (this length
+   would make sense for SHA-256), the content covered by the digital
+   signature for a server CertificateVerify would be:
+
+      2020202020202020202020202020202020202020202020202020202020202020
+      2020202020202020202020202020202020202020202020202020202020202020
+      544c5320312e332c207365727665722043657274696669636174655665726966
+      79
+      00
+      0101010101010101010101010101010101010101010101010101010101010101
+
+   On the sender side, the process for computing the signature field of
+   the CertificateVerify message takes as input:
+
+   -  The content covered by the digital signature
+
+   -  The private signing key corresponding to the certificate sent in
+      the previous message
+
+   If the CertificateVerify message is sent by a server, the signature
+   algorithm MUST be one offered in the client's "signature_algorithms"
+   extension unless no valid certificate chain can be produced without
+   unsupported algorithms (see Section 4.2.3).
+
+   If sent by a client, the signature algorithm used in the signature
+   MUST be one of those present in the supported_signature_algorithms
+   field of the "signature_algorithms" extension in the
+   CertificateRequest message.
+
+   In addition, the signature algorithm MUST be compatible with the key
+   in the sender's end-entity certificate.  RSA signatures MUST use an
+   RSASSA-PSS algorithm, regardless of whether RSASSA-PKCS1-v1_5
+   algorithms appear in "signature_algorithms".  The SHA-1 algorithm
+   MUST NOT be used in any signatures of CertificateVerify messages.
+
+
+
+
+
+Rescorla                     Standards Track                   [Page 70]
+
+RFC 8446                           TLS                       August 2018
+
+
+   All SHA-1 signature algorithms in this specification are defined
+   solely for use in legacy certificates and are not valid for
+   CertificateVerify signatures.
+
+   The receiver of a CertificateVerify message MUST verify the signature
+   field.  The verification process takes as input:
+
+   -  The content covered by the digital signature
+
+   -  The public key contained in the end-entity certificate found in
+      the associated Certificate message
+
+   -  The digital signature received in the signature field of the
+      CertificateVerify message
+
+   If the verification fails, the receiver MUST terminate the handshake
+   with a "decrypt_error" alert.

@@ -1,0 +1,11 @@
+Title: UK NCSC: Guidance for organisations considering payment in ransomware incidents
+URL: https://www.ncsc.gov.uk/guidance/organisations-considering-payment-in-ransomware-incidents
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E3] The NCSC and the insurance industry bodies recommend victim organisations review the following guidance before paying a ransom to a criminal group.
+
+[E4] Victims of ransomware also increasingly face an extortion threat, where the attacking cyber criminal group threatens to publish or sell stolen data unless a ransom is paid. But following payment, a victim may discover the attacker has lied about deleting the data and look to sell it to other criminals for profit, or repeat the threat of releasing it months, or even years, after the incident.
+
+[E5] Decisions about payment should be informed by a comprehensive understanding – as much as is possible – of the impact of the incident. Cyber criminals will try to convince you that payment is the only way to recover. It can take time to check your options. You might have viable backups, or there may be unexpected ways to help recover systems and data, partially or fully. You may even be able to access decryption keys through third parties, such as law enforcement, who make them freely available.
+
+[E6] Objective external experts such as insurers, the NCSC, law enforcement or cyber incident response (CIR) companies familiar with ransomware incidents can improve the quality of your decision-making. The NCSC website includes a list of CIR companies recommended by the NCSC. Insurance providers will often provide recommended CIR companies.

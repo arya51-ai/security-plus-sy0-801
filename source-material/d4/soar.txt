@@ -1,0 +1,23 @@
+Title: Microsoft Learn: Automate threat response in Microsoft Sentinel with playbooks
+URL: https://learn.microsoft.com/en-us/azure/sentinel/automate-responses-with-playbooks
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] Automate Threat Response with Playbooks in Microsoft Sentinel | Microsoft Learn
+
+[E2] Automate threat response with playbooks in Microsoft Sentinel
+
+[E3] Security operations centers (SOCs) face a constant stream of security alerts and incidents. Managing these efficiently is critical to keeping your organization’s security strong. Microsoft Sentinel playbooks are automated workflows that help you respond to threats quickly and consistently. This article shows how to use playbooks in Microsoft Sentinel to automate threat response, cut manual effort, and let your team focus on deeper investigations.
+
+[E4] Use Microsoft Sentinel playbooks to run preconfigured sets of remediation actions and automate and orchestrate your threat response. Run playbooks automatically in response to specific alerts and incidents that trigger a configured automation rule, or run them manually for a particular entity or alert.
+
+[E5] For example, if an account and machine are compromised, a playbook can automatically isolate the machine from the network and block the account before the SOC team gets notified of the incident.
+
+[E6] Because playbooks use Azure Logic Apps, additional charges can apply. Go to the Azure Logic Apps pricing page for more details.
+
+[E7] The following table lists common use cases where Microsoft Sentinel playbooks help automate threat response:
+
+[E8] Enrichment Collect data and attach it to an incident so your team can make better decisions.
+
+[E9] Bi-directional sync Sync Microsoft Sentinel incidents with other ticketing systems. For example, create an automation rule for all new incidents, and attach a playbook that opens a ticket in ServiceNow.
+
+[E10] Orchestration Use the SOC team's chat platform to manage the incident queue. For example, send a message to your security operations channel in Microsoft Teams or Slack so your security analysts know about the incident.

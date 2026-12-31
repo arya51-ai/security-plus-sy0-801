@@ -1,0 +1,4 @@
+Title: AWS CloudHSM User Guide: What is AWS CloudHSM?
+URL: https://docs.aws.amazon.com/cloudhsm/latest/userguide/introduction.html
+
+A hardware security module (HSM) is a computing device that processes cryptographic operations and provides secure storage for cryptographic keys.

@@ -1,0 +1,19 @@
+Title: Fortinet: What is unified threat management?
+URL: https://www.fortinet.com/resources/cyberglossary/unified-threat-management
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] What Is Unified Threat Management (UTM)? | Fortinet
+
+[E2] CyberGlossary › Network Security › What Is Unified Threat Management (UTM)?
+
+[E3] Learn about the features and benefits of using a unified threat management solution
+
+[E4] Unified threat management (UTM) refers to when multiple security features or services are combined into a single device within your network. Using UTM, your network’s users are protected with several different features, including antivirus, content filtering, email and web filtering, anti-spam, and more.
+
+[E5] UTM enables an organization to consolidate their IT security strategy and services into one device, potentially simplifying network protection. As a result, your business can monitor all threats and security-related activity through a single pane of glass. In this way, you attain complete, simplified visibility into all elements of your security or wireless architecture.
+
+[E6] There are certain features that an ideal UTM solution must possess.
+
+[E7] A UTM comes with antivirus software that can monitor your network, then detect and stop viruses from damaging your system or its connected devices. This is done by leveraging the information in signature databases, which are storehouses containing the profiles of viruses, to check if any are active within your system or are trying to gain access.
+
+[E8] Some of the threats the antivirus software within a UTM can stop include infected files, Trojans, worms, spyware, and other malware.

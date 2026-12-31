@@ -1,0 +1,7 @@
+Title: Microsoft Learn: Configure entity tags in Microsoft Defender for Identity
+URL: https://learn.microsoft.com/en-us/defender-for-identity/entity-tags
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] This article describes how to apply entity tags in Microsoft Defender for Identity. You can tag accounts as sensitive, as Exchange servers, or as honeytokens.
+
+[E2] Tag honeytoken accounts to set traps for malicious actors. These accounts are usually dormant. Any sign-in from a honeytoken account triggers an alert.

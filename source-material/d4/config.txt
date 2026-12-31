@@ -1,0 +1,5 @@
+Title: Ansible documentation: Introduction to Ansible
+URL: https://docs.ansible.com/ansible/latest/getting_started/introduction.html
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] Ansible uses simple, human-readable scripts called playbooks to automate your tasks. You declare the desired state of a local or remote system in your playbook. Ansible ensures that the system remains in that state.

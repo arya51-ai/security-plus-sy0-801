@@ -1,0 +1,13 @@
+Dmitry Zhdanov, Good People, Bad Decisions: An Interplay of Economics, Psychology and Risk (NIST NICE Workshop, 2013)
+https://www.nist.gov/system/files/documents/2017/01/19/d3_trk1_zhdanov_good_people_bad_decisions.pdf
+
+[PDF page 37]
+Quantitative risk assessment
+   ALE = ARO x SLE
+ SLE = AV x EF
+ ALE = Annualized loss expectancy
+ ARO = Annual rate of occurrence
+ SLE = Single loss expectancy
+ AV = Asset value
+ EF = Exposure factor
+Is there something wrong with this approach?

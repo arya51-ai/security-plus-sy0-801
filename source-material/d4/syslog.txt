@@ -1,0 +1,23 @@
+Title: IETF RFC 5424: The Syslog Protocol
+URL: https://www.rfc-editor.org/rfc/rfc5424.txt
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] This document describes the syslog protocol, which is used to convey event notification messages. This protocol utilizes a layered architecture, which allows the use of any number of transport protocols for transmission of syslog messages. It also provides a message format that allows vendor-specific extensions to be provided in a structured way.
+
+[E2] This document describes the standard format for syslog messages and outlines the concept of transport mappings. It also describes structured data elements, which can be used to transmit easily parseable, structured information, and allows for vendor extensions.
+
+[E3] o An "originator" generates syslog content to be carried in a message.
+
+[E4] o A "collector" gathers syslog content for further analysis.
+
+[E5] o A "relay" forwards messages, accepting messages from originators or other relays and sending them to collectors or other relays.
+
+[E6] +---------------------+ +---------------------+ | content | | content | |---------------------| |---------------------| | syslog application | | syslog application | (originator, | | | | collector, relay) |---------------------| |---------------------| | syslog transport | | syslog transport | (transport sender, | | | | (transport receiver) +---------------------+ +---------------------+ ^ ^ | | --------------------------
+
+[E7] o Originators and relays may be configured to send the same message to multiple collectors and relays.
+
+[E8] o Originator, relay, and collector functionality may reside on the same system.
+
+[E9] +----------+ +---------+ |Originator|---->----|Collector| +----------+ +---------+
+
+[E10] +----------+ +-----+ +---------+ |Originator|---->----|Relay|---->----|Collector| +----------+ +-----+ +---------+

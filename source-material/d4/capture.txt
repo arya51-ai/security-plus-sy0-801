@@ -1,0 +1,15 @@
+Title: Wireshark User's Guide: What is Wireshark?
+URL: https://www.wireshark.org/docs/wsug_html_chunked/ChapterIntroduction.html
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] Wireshark is a network packet analyzer. A network packet analyzer presents captured packet data in as much detail as possible.
+
+[E2] You could think of a network packet analyzer as a measuring device for examining what’s happening inside a network cable, just like an electrician uses a voltmeter for examining what’s happening inside an electric cable (but at a higher level, of course).
+
+[E3] In the past, such tools were either very expensive, proprietary, or both. However, with the advent of Wireshark, that has changed. Wireshark is available for free, is open source, and is one of the best packet analyzers available today.
+
+[E4] Open files containing packet data captured with tcpdump/WinDump, Wireshark, and many other packet capture programs.
+
+[E5] Export some or all packets in a number of capture file formats.
+
+[E6] Figure 1.1, “Wireshark captures packets and lets you examine their contents.” shows Wireshark having captured some packets and waiting for you to examine them.

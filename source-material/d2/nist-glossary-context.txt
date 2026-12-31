@@ -1,0 +1,29 @@
+Title: NIST CSRC Glossary: zero day attack
+URL: https://csrc.nist.gov/glossary/term/zero_day_attack
+
+An attack that exploits a previously unknown hardware, firmware, or software vulnerability.
+
+Title: NIST CSRC Glossary: attack surface
+URL: https://csrc.nist.gov/glossary/term/attack_surface
+
+The set of points on the boundary of a system, a system component, or an environment where an attacker can try to enter, cause an effect on, or extract data from, that system, component, or environment.
+
+Title: NIST CSRC Glossary: indicator of compromise
+URL: https://csrc.nist.gov/glossary/term/indicator_of_compromise
+
+Technical artifacts or observables that suggest that an attack is imminent or is currently underway or that a compromise may have already occurred.
+
+Title: NIST CSRC Glossary: phishing
+URL: https://csrc.nist.gov/glossary/term/phishing
+
+A technique for attempting to acquire sensitive data, such as bank account numbers, through a fraudulent solicitation in email or on a web site, in which the perpetrator masquerades as a legitimate business or reputable person.
+
+Title: NIST CSRC Glossary: replay attack
+URL: https://csrc.nist.gov/glossary/term/replay_attack
+
+An attack in which the Attacker is able to replay previously captured messages (between a legitimate Claimant and a Verifier) to masquerade as that Claimant to the Verifier or vice versa.
+
+Title: NIST CSRC Glossary: buffer overflow
+URL: https://csrc.nist.gov/glossary/term/buffer_overflow
+
+A condition at an interface under which more input can be placed into a buffer or data holding area than the intended capacity allocated (due to insecure or unbound allocation parameters), which overwrites other information.

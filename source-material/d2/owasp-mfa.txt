@@ -1,0 +1,8 @@
+Title: Multifactor Authentication - OWASP Cheat Sheet Series
+URL: https://cheatsheetseries.owasp.org/cheatsheets/Multifactor_Authentication_Cheat_Sheet.html
+
+Passkeys can provide phishing-resistant MFA by combining possession of the credential private key with local PIN or biometric verification. When using passkeys as MFA, require user verification and validate the returned user-verification flag on the server ; a touch confirming user presence alone is not a second factor. The credential key pair is created during registration ; authentication uses the existing private key to sign a challenge. For registration, verification, and recovery guidance, see the Passkey Security Cheat Sheet.
+
+Prefer phishing-resistant authenticators (FIDO2/WebAuthn), which bind authentication to the legitimate origin and resist credential theft, MFA fatigue, and reverse-proxy phishing. See the Passkeys section for additional guidance.
+
+Prevent fallback from phishing-resistant authenticators to lower-assurance authentication methods unless required by a documented security policy.

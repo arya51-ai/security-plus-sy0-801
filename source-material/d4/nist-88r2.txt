@@ -1,0 +1,71 @@
+Title: NIST SP 800-88r2 — Guidelines for Media Sanitization
+URL: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-88r2.pdf
+Selected excerpts. PDF page numbers count from cover; spacing normalized.
+
+[PDF p. 13] Appendix C provides a sample Certificate of Sanitization form for documenting an organization’s sanitization activities.
+
+[PDF p. 17] Interested parties may attempt simple data retrieval from an ISM (e.g., reads) without the use of specialized tools, skills, or knowledge, or they can have extensive capabilities that enable them to apply state-of-the-art laboratory techniques.4 Users of this document should categorize the information (e.g., low, medium, and high security categorizations) to be disposed of, assess the nature of the media on which that information is recorded, assess the risk to confidentiality, and determine future plans for the media.
+
+[PDF p. 17] Clear Sanitization Method The clear sanitization method is not appropriate for hard copy under any conditions but may be appropriate for ISM.
+
+[PDF p. 17] 4 “State-of-the-art laboratory techniques” refer to the most advanced and innovative methods currently available for performing experiments,
+
+[PDF p. 18] The binary pattern could change for each pass, and there could be verification after some or all of the overwrite passes.
+
+[PDF p. 18] Clear sanitization techniques are typically applied through the standard read and write commands to the ISM, such as by rewriting with a new value or using a menu option to reset the ISM to the factory state if rewriting is not supported.
+
+[PDF p. 18] Clear sanitization techniques typically have no impact on the usability of the ISM.
+
+[PDF p. 18] One clear sanitization technique is to use software or hardware products to overwrite useraddressable storage space on the ISM with non-sensitive data using the standard read and write commands for the ISM.
+
+[PDF p. 18] This process can include overwriting both the file metadata (e.g., file allocation table entry) and all user-addressable locations.
+
+[PDF p. 18] Overwriting typically hinders the recovery of data even if state-of-the-art laboratory techniques are applied to attempt to retrieve the data.
+
+[PDF p. 18] Clear sanitization techniques can vary contextually for ISM other than dedicated storage devices, where the ISM (e.g., a basic cell phone, a piece of office equipment) only provides the ability to return the ISM to its factory state (e.g., deleting the file pointers) and does not directly support the ability to rewrite or apply ISM-specific techniques to the non-volatile storage contents.
+
+[PDF p. 18] If rewriting is not supported, manufacturer resets and procedures that do not include rewriting may be the only clear sanitization technique options for the ISM.
+
+[PDF p. 19] 6 Degaussing potentially renders a magnetic ISM purged when the strength of the degausser is carefully matched to the ISM coercivity.
+
+[PDF p. 19] definition for the clear sanitization method as long as the device interface available to the user does not facilitate retrieval of the original data.
+
+[PDF p. 19] Purge Sanitization Method The purge sanitization method is not appropriate for hard copy under any conditions but may be appropriate for some ISM.
+
+[PDF p. 19] Purge sanitization techniques apply physical or logical techniques that make the recovery of target data infeasible using state-of-the-art laboratory techniques but preserves the ISM in a potentially reusable state.
+
+[PDF p. 19] When possible, the purge sanitization method should be used instead of the clear sanitization method.
+
+[PDF p. 19] Careful selection of the purge sanitization technique increases the likelihood of preserving the storage device in a usable state.
+
+[PDF p. 19] As such, organizations should clearly understand their purge sanitization technique options and the effectiveness of the technique prior to storing sensitive data on such ISM.
+
+[PDF p. 19] Physical purge sanitization techniques historically included degaussing for magnetic tapes, magnetic removable disks, and magnetic hard disk drives [19].
+
+[PDF p. 19] The use of degaussing as a purge sanitization technique has become more complicated as ISM have evolved to use hybrids of magnetic and non-magnetic storage as well as variations of magnetic recording technologies with higher coercivity6 (i.e., magnetic force)[18].
+
+[PDF p. 19] At the time of this writing, degaussing is not considered an approved destroy sanitization technique (see Sec.
+
+[PDF p. 20] 3.1.3. Destroy Sanitization Method The destroy sanitization method is appropriate for all hard copy and most ISM, except for logical/virtual storage. Destroy sanitization techniques render target data recovery infeasible using state-of-the-art laboratory techniques and results in the subsequent inability to use the ISM for the storage of data. There are many different types, techniques, and procedures for media destruction. While some techniques can render the target data infeasible to retrieve through the device interface and unable to be used for subsequent storage of data, the ISM is not considered destroyed unless target data access or recovery is infeasible using state-of-the-art laboratory techniques. The application of destructive techniques may be the only option when the ISM fails or is obsolete (e.g., the ISM interface is no longer supported) and other clear or purge sanitization techniques cannot be effectively applied to the ISM. The following physical destructive techniques are commonly associated with the destroy sanitization method: •
+
+[PDF p. 20] Techniques like bending, cutting, or some emergency procedures (e.g., shooting or drilling a hole through a storage device) may only partly damage the ISM, leaving portions of it accessible using state-of-the-art laboratory techniques.
+
+[PDF p. 32] The process includes the act of sanitization as well as verification, including decisions, actions, resources, and critical interfaces with key officials.
+
+[PDF p. 32] When the purge sanitization technique of CE is used for an ISM, Sec.
+
+[PDF p. 33] Repeated sanitization should recheck the reusability of media because a previous sanitization technique may have rendered the media unusable or inoperable. Sanitization Verification The goal of sanitization verification is to determine the outcome of the sanitization technique used during the sanitization operation. For destructive sanitization methods applied to either hard copy or ISM, this verification involves inspecting the remnants of a destruction technique and identifying the equipment used with it. For non-destructive sanitization methods for ISM, verification can be more complex and typically depends on the type of ISM. Sanitization Validation The goal of sanitization validation is to ensure that the target data was effectively sanitized. Sanitization validation results in a decision to either approve the sanitization as being effective or reject it, which would require repeating the sanitization method using a different sanitization technique or escalating to a more secure sanitization method.
+
+[PDF p. 33] Clear and logical purge sanitization techniques that involve tools and systems can be verified by checking the completion status of the tools and identifying errors, anomalies, and the health of the ISM.
+
+[PDF p. 33] For physical purge sanitization techniques, the equipment performing the sanitization should be checked to confirm that it completed its operation successfully.
+
+[PDF p. 33] Unless explicitly required by organizational policy, elaborate sampling of an ISM’s contents (e.g., full or representative) after clear or purge sanitization techniques is not necessary.
+
+[PDF p. 34] The results of the sanitization verification are considered (see Sec. 4.5.1). Any identified errors, anomalies, or other issues should be analyzed, and risks to data confidentiality should be assessed. Unacceptable data confidentiality risks associated with the sanitization operation should result in the sanitization not being accepted (i.e., rejected) as sufficient to ensure the confidentiality of sensitive data (i.e., an additional sanitization method is needed). The effectiveness of the sanitization may be called into question by several other considerations, including: •
+
+[PDF p. 34] The validation process considers the sanitization outcomes and the sensitivity of the target data and decides (shown as “Validate” in Fig. 1) whether the target data has been sanitized to an acceptable level (i.e., the organization accepts any residual risks). In other words, the level of effort that is necessary to potentially gain access to the data after the sanitization operation is deemed sufficient to ensure the confidentiality of the data. 4.6. Documentation Following sanitization, a certificate of sanitization (see Appendix C) should be completed for each ISM that has been sanitized, per the organization’s policies. A certification of sanitization may be a physical (e.g., piece of paper) or electronic record of the action taken. For example, some ISM include bar codes on the label for the model and serial numbers, so the person performing the sanitization might simply enter the details into a tracking application and scan each bar code as the ISM is sanitized. Automatic documentation can be important as some systems make physical access to the ISM very difficult. When fully completed, the certificate should record at least the following details: •
+
+[PDF p. 34] For example, an ISM that employs overprovisioning is sanitized using clear sanitization technique based on simple writes to overwrite existing contents and potentially leaves a substantial amount of user data unchanged.
+
+[PDF p. 35] Information of individuals performing verification and validation: o Name of person o Position/title of person o Date o Location o Contact information (e.g., phone number) o Signature

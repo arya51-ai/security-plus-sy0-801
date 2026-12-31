@@ -1,0 +1,4 @@
+Title: Fileless threats - Microsoft Defender for Endpoint | Microsoft Learn
+URL: https://learn.microsoft.com/en-us/defender-endpoint/malware/fileless-threats
+
+What exactly are fileless threats? The term "fileless" suggests that a threat doesn't come in a file, such as a backdoor that lives only in the memory of a machine. However, there's no one definition for fileless malware. The term is used broadly, and sometimes to describe malware families that do rely on files to operate.

@@ -1,0 +1,9 @@
+Title: RFC 1034 — Domain Names — Concepts and Facilities
+URL: https://www.rfc-editor.org/rfc/rfc1034.txt
+Selected excerpts (spacing normalized).
+
+[2.4. Elements of the DNS]
+For example, the Internet uses some of its domain names to identify hosts; queries for address resources return Internet host addresses.
+
+[5.2.1. Typical functions]
+1. Host name to host address translation.

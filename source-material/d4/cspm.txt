@@ -1,0 +1,23 @@
+Title: Microsoft Learn: Cloud security posture management
+URL: https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-cloud-security-posture-management
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] What is Cloud Security Posture Management (CSPM) - Microsoft Defender for Cloud | Microsoft Learn
+
+[E2] What is Cloud Security Posture Management (CSPM)
+
+[E3] Cloud Security Posture Management (CSPM) is a core feature of Microsoft Defender for Cloud. CSPM provides continuous visibility into the security state of your cloud assets and workloads, offering actionable guidance to improve your security posture in Azure, AWS, and GCP.
+
+[E4] Defender for Cloud continually assesses your cloud infrastructure against security standards defined for your Azure subscriptions, Amazon Web Services (AWS) accounts, and Google Cloud Platform (GCP) projects. Defender for Cloud issues security recommendations to help you identify and reduce cloud misconfigurations and security risks.
+
+[E5] For Azure Database for PostgreSQL flexible server, Defender CSPM continuously evaluates server-level and database-level configurations against PostgreSQL security best practices. The assessments identify network security, auditing, and operational resilience issues. If Defender CSPM is already enabled, the assessments provide risk-prioritized recommendations without requiring other configuration.
+
+[E6] When Foundational CSPM is enabled, the Microsoft Cloud Security Benchmark (MCSB) standard provides recommendations to help secure your multicloud environment. The secure score based on some of the MCSB recommendations helps you monitor cloud compliance. A higher score indicates a lower identified risk level.
+
+[E7] Defender CSPM (paid): Provides extra capabilities beyond the Foundational CSPM plan, including advanced CSPM tools for cloud visibility and compliance monitoring. This plan offers advanced security posture features such as AI security posture, attack path analysis, and risk prioritization.
+
+[E8] Advanced DevOps security posture features (pull request annotations, code-to-cloud mapping, attack path analysis, and security explorer) require the paid Defender CSPM plan. The free plan provides basic Azure DevOps recommendations. For details, see DevOps security features.
+
+[E9] Defender CSPM provides Cloud Security Posture Management for Azure infrastructure, compute, data, and application workloads. Learn how to enable Defender CSPM on your Azure subscription.
+
+[E10] Data security posture management (DSPM), Sensitive data scanning -

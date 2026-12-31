@@ -1,0 +1,275 @@
+[
+  {
+    "n": 1,
+    "id": "frE7-kZRHnQ",
+    "title": "How to Pass your Security+ SY0-801 V8 Exam",
+    "file": "01-how-to-pass-your-security-sy0-801-v8-exam.txt",
+    "chars": 14164
+  },
+  {
+    "n": 2,
+    "id": "wBTMyD_lp_A",
+    "title": "Defense in Depth - CompTIA Security+ SY0-801 V8 - 1.1",
+    "file": "02-defense-in-depth-comptia-security-sy0-801-v8-1-1.txt",
+    "chars": 5289
+  },
+  {
+    "n": 3,
+    "id": "dtxmcv1lBKk",
+    "title": "The CIA Triad - CompTIA Security+ SY0-801 V8 - 1.1",
+    "file": "03-the-cia-triad-comptia-security-sy0-801-v8-1-1.txt",
+    "chars": 4720
+  },
+  {
+    "n": 4,
+    "id": "MwEY32PWy0c",
+    "title": "Authentication, Authorization, and Accounting - CompTIA Security+ SY0-801 V8 - 1.1",
+    "file": "04-authentication-authorization-and-accounting-comptia-security-sy0-801-v8-1-1.txt",
+    "chars": 11731
+  },
+  {
+    "n": 5,
+    "id": "CYaG_clGRgU",
+    "title": "Non-repudiation - CompTIA Security+ SY0-801 V8 - 1.1",
+    "file": "05-non-repudiation-comptia-security-sy0-801-v8-1-1.txt",
+    "chars": 10862
+  },
+  {
+    "n": 6,
+    "id": "JQo9OBdKJsw",
+    "title": "Zero Trust - CompTIA Security+ SY0-801 V8 - 1.1",
+    "file": "06-zero-trust-comptia-security-sy0-801-v8-1-1.txt",
+    "chars": 7600
+  },
+  {
+    "n": 7,
+    "id": "yrE0fEEChu4",
+    "title": "Security Controls - CompTIA Security+ SY0-801 V8 - 1.1",
+    "file": "07-security-controls-comptia-security-sy0-801-v8-1-1.txt",
+    "chars": 13157
+  },
+  {
+    "n": 8,
+    "id": "ZVpqdcbDC0Y",
+    "title": "Change Management - CompTIA Security+ SY0-801 V8 - 1.2",
+    "file": "08-change-management-comptia-security-sy0-801-v8-1-2.txt",
+    "chars": 13220
+  },
+  {
+    "n": 9,
+    "id": "xTfMWuvoRCA",
+    "title": "Technical Change Management - CompTIA Security+ SY0-801 V8 - 1.2",
+    "file": "09-technical-change-management-comptia-security-sy0-801-v8-1-2.txt",
+    "chars": 13079
+  },
+  {
+    "n": 10,
+    "id": "2byIgTsN4xw",
+    "title": "Public Key Infrastructure - CompTIA Security+ SY0-801 V8 - 1.3",
+    "file": "10-public-key-infrastructure-comptia-security-sy0-801-v8-1-3.txt",
+    "chars": 7499
+  },
+  {
+    "n": 11,
+    "id": "95NEPMw5ghc",
+    "title": "Certificates - CompTIA Security+ SY0-801 V8 - 1.3",
+    "file": "11-certificates-comptia-security-sy0-801-v8-1-3.txt",
+    "chars": 17400
+  },
+  {
+    "n": 12,
+    "id": "dx_UYePRdZY",
+    "title": "Encrypting Data - CompTIA Security+ SY0-801 V8 - 1.3",
+    "file": "12-encrypting-data-comptia-security-sy0-801-v8-1-3.txt",
+    "chars": 9277
+  },
+  {
+    "n": 13,
+    "id": "4URhGAVRfqQ",
+    "title": "Key Exchange - CompTIA Security+ SY0-801 V8 - 1.3",
+    "file": "13-key-exchange-comptia-security-sy0-801-v8-1-3.txt",
+    "chars": 4173
+  },
+  {
+    "n": 14,
+    "id": "x_yGRSG3q4A",
+    "title": "Hashing and Digital Signatures - CompTIA Security+ SY0-801 V8 - 1.3",
+    "file": "14-hashing-and-digital-signatures-comptia-security-sy0-801-v8-1-3.txt",
+    "chars": 16183
+  },
+  {
+    "n": 15,
+    "id": "OZsjwZTAjUM",
+    "title": "Obfuscation - CompTIA Security+ SY0-801 V8 - 1.3",
+    "file": "15-obfuscation-comptia-security-sy0-801-v8-1-3.txt",
+    "chars": 4895
+  },
+  {
+    "n": 16,
+    "id": "CbPscRvoOJg",
+    "title": "Threat Intelligence - CompTIA Security+ SY0-801 V8 - 2.1",
+    "file": "16-threat-intelligence-comptia-security-sy0-801-v8-2-1.txt",
+    "chars": 13161
+  },
+  {
+    "n": 17,
+    "id": "VcjEJScs-Rg",
+    "title": "Analyzing Vulnerabilities - CompTIA Security+ SY0-801 V8 - 2.1",
+    "file": "17-analyzing-vulnerabilities-comptia-security-sy0-801-v8-2-1.txt",
+    "chars": 4744
+  },
+  {
+    "n": 18,
+    "id": "KQjXBidMuKY",
+    "title": "Threat Actors - CompTIA Security+ SY0-801 V8 - 2.2",
+    "file": "18-threat-actors-comptia-security-sy0-801-v8-2-2.txt",
+    "chars": 12567
+  },
+  {
+    "n": 19,
+    "id": "p03_RAwWgcI",
+    "title": "Advanced Persistent Threats - CompTIA Security+ SY0-801 V8 - 2.3",
+    "file": "19-advanced-persistent-threats-comptia-security-sy0-801-v8-2-3.txt",
+    "chars": 3541
+  },
+  {
+    "n": 20,
+    "id": "uJ8VQs5NPCk",
+    "title": "Message Threat Vectors - CompTIA Security+ SY0-801 V8 - 2.3",
+    "file": "20-message-threat-vectors-comptia-security-sy0-801-v8-2-3.txt",
+    "chars": 4715
+  },
+  {
+    "n": 21,
+    "id": "iMvuT2aBTR0",
+    "title": "Image Threat Vectors - CompTIA Security+ SY0-801 V8 - 2.3",
+    "file": "21-image-threat-vectors-comptia-security-sy0-801-v8-2-3.txt",
+    "chars": 7853
+  },
+  {
+    "n": 22,
+    "id": "rUrvTQ7sL0Q",
+    "title": "Attachment Threat Vectors - CompTIA Security+ SY0-801 V8 - 2.3",
+    "file": "22-attachment-threat-vectors-comptia-security-sy0-801-v8-2-3.txt",
+    "chars": 11852
+  },
+  {
+    "n": 23,
+    "id": "DTY3wIrdZXc",
+    "title": "Browser Threat Vectors - CompTIA Security+ SY0-801 V8 - 2.3",
+    "file": "23-browser-threat-vectors-comptia-security-sy0-801-v8-2-3.txt",
+    "chars": 5521
+  },
+  {
+    "n": 24,
+    "id": "5LdDHYU7oh4",
+    "title": "Network Threat Vectors - CompTIA Security+ SY0-801 V8 - 2.3",
+    "file": "24-network-threat-vectors-comptia-security-sy0-801-v8-2-3.txt",
+    "chars": 5340
+  },
+  {
+    "n": 25,
+    "id": "P7EZIszP2Vs",
+    "title": "Remote Access Threat Vectors - CompTIA Security+ SY0-801 V8 - 2.3",
+    "file": "25-remote-access-threat-vectors-comptia-security-sy0-801-v8-2-3.txt",
+    "chars": 6710
+  },
+  {
+    "n": 26,
+    "id": "G6XFkjAYriY",
+    "title": "Endpoint Threat Vectors - CompTIA Security+ SY0-801 V8 - 2.3",
+    "file": "26-endpoint-threat-vectors-comptia-security-sy0-801-v8-2-3.txt",
+    "chars": 5903
+  },
+  {
+    "n": 27,
+    "id": "3D6EoXLLaCI",
+    "title": "Supply Chain Threat Vectors - CompTIA Security+ SY0-801 V8 - 2.3",
+    "file": "27-supply-chain-threat-vectors-comptia-security-sy0-801-v8-2-3.txt",
+    "chars": 6402
+  },
+  {
+    "n": 28,
+    "id": "YA4Fad6eCzs",
+    "title": "External Media Threat Vectors - CompTIA Security+ SY0-801 V8 - 2.3",
+    "file": "28-external-media-threat-vectors-comptia-security-sy0-801-v8-2-3.txt",
+    "chars": 4457
+  },
+  {
+    "n": 29,
+    "id": "tVp7ItDVY80",
+    "title": "Human Threat Vectors - CompTIA Security+ SY0-801 V8 - 2.3",
+    "file": "29-human-threat-vectors-comptia-security-sy0-801-v8-2-3.txt",
+    "chars": 6236
+  },
+  {
+    "n": 30,
+    "id": "AJzFzAB6QWc",
+    "title": "IoT Threat Vectors - CompTIA Security+ SY0-801 V8 - 2.3",
+    "file": "30-iot-threat-vectors-comptia-security-sy0-801-v8-2-3.txt",
+    "chars": 4475
+  },
+  {
+    "n": 31,
+    "id": "HwVvonoWEHY",
+    "title": "Operational Technology Threat Vectors - CompTIA Security+ SY0-801 V8 - 2.3",
+    "file": "31-operational-technology-threat-vectors-comptia-security-sy0-801-v8-2-3.txt",
+    "chars": 4125
+  },
+  {
+    "n": 32,
+    "id": "JLetBAEmaCA",
+    "title": "Physical Threat Vectors - CompTIA Security+ SY0-801 V8 - 2.3",
+    "file": "32-physical-threat-vectors-comptia-security-sy0-801-v8-2-3.txt",
+    "chars": 6103
+  },
+  {
+    "n": 33,
+    "id": "MMM9mazuNPg",
+    "title": "Signal Threat Vectors - CompTIA Security+ SY0-801 V8 - 2.3",
+    "file": "33-signal-threat-vectors-comptia-security-sy0-801-v8-2-3.txt",
+    "chars": 5563
+  },
+  {
+    "n": 34,
+    "id": "y49Sx8SFFFc",
+    "title": "System Vulnerabilities - CompTIA Security+ SY0-801 V8 - 2.4",
+    "file": "34-system-vulnerabilities-comptia-security-sy0-801-v8-2-4.txt",
+    "chars": 13176
+  },
+  {
+    "n": 35,
+    "id": "RPTUj7PVCQA",
+    "title": "Race Conditions - CompTIA Security+ SY0-801 V8 - 2.4",
+    "file": "35-race-conditions-comptia-security-sy0-801-v8-2-4.txt",
+    "chars": 4916
+  },
+  {
+    "n": 36,
+    "id": "ZYmw4LZEnNg",
+    "title": "Malicious Updates - CompTIA Security+ SY0-801 V8 - 2.4",
+    "file": "36-malicious-updates-comptia-security-sy0-801-v8-2-4.txt",
+    "chars": 4947
+  },
+  {
+    "n": 37,
+    "id": "5nzEH57xMbM",
+    "title": "Code Vulnerabilities - CompTIA Security+ SY0-801 V8 - 2.4",
+    "file": "37-code-vulnerabilities-comptia-security-sy0-801-v8-2-4.txt",
+    "chars": 6381
+  },
+  {
+    "n": 38,
+    "id": "Ar3zTLbNj3c",
+    "title": "Virtualization Vulnerabilities - CompTIA Security+ SY0-801 V8 - 2.4",
+    "file": "38-virtualization-vulnerabilities-comptia-security-sy0-801-v8-2-4.txt",
+    "chars": 5804
+  },
+  {
+    "n": 39,
+    "id": "PL8598HiNXY",
+    "title": "Zero-day Vulnerabilities - CompTIA Security+ SY0-801 V8 - 2.4",
+    "file": "39-zero-day-vulnerabilities-comptia-security-sy0-801-v8-2-4.txt",
+    "chars": 5003
+  }
+]

@@ -1,0 +1,943 @@
+Title: NIST SP 800-34 Rev. 1: Contingency Planning Guide for Federal Information Systems
+URL: https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-34r1.pdf
+
+[PDF page 22]
+CONTINGENCY PLANNING GUIDE FOR FEDERAL INFORMATION SYSTEMS
+vary from the descriptions below. This guide applies the descriptions and references in sections below to
+security and emergency management-related plans. The plans listed are in alphabetical order, and do not
+imply any order of importance.
+2.2.1
+Business Continuity Plan (BCP)
+The BCP focuses on sustaining an organization’s mission/business processes during and after a
+disruption. An example of a mission/business process may be an organization’s payroll process or
+customer service process. A BCP may be written for mission/business processes within a single business
+unit or may address the entire organization’s processes. The BCP may also be scoped to address only the
+functions deemed to be priorities. A BCP may be used for long-term recovery in conjunction with the
+COOP plan, allowing for additional functions to come online as resources or time allow. Because
+mission/business processes use information systems (ISs), the business continuity planner must
+coordinate with information system owners to ensure that the BCP expectations and IS capabilities are
+matched.
+2.2.2
+Continuity of Operations (COOP) Plan
+COOP focuses on restoring an organization’s mission essential functions (MEF) at an alternate site and
+performing those functions for up to 30 days before returning to normal operations. Additional functions,
+or those at a field office level, may be addressed by a BCP. Minor threats or disruptions that do not
+require relocation to an alternate site are typically not addressed in a COOP plan.
+Standard elements of a COOP plan include:
+
+Program plans and procedures
+
+Continuity communications
+
+Risk management
+
+Vital records management
+
+Budgeting and acquisition of resources
+
+Human capital
+
+Essential functions
+
+Test, training, and exercise
+
+Order of succession
+
+Devolution
+
+Delegation of authority
+
+Reconstitution
+
+Continuity facilities
+COOP plans are mandated for organizations by HSPD-20/NSPD-51, National Continuity Policy and FCD
+1, Federal Executive Branch National Continuity Program and Requirements. Federal directives
+distinguish COOP plans as a specific type of plan that should not be confused with Information System
+Contingency Plans, Disaster Recovery Plans or BCPs. Nongovernment organizations typically use BCPs
+rather than COOP plans to address mission/business processes.
+CHAPTER 2
+8
+
+[PDF page 31]
+CONTINGENCY PLANNING GUIDE FOR FEDERAL INFORMATION SYSTEMS
+system. Organizational and system uniqueness are important considerations for contingency planning and
+business impact. Adding information types to address this uniqueness will enhance the prioritization of
+system component impacts.
+Unique processes and impacts can be expressed in values or units of measurement that are meaningful to
+the organization. Values can be identified using a scale and should be characterized as an indication of
+impact severity to the organization if the process could not be performed. 17 For example, an impact
+category such as “Costs” can be created with impact values expressed in terms of staffing, overtime, or
+fee-related costs.
+The ISCP Coordinator should next analyze the supported mission/business processes and with the process
+owners, leadership and business managers determine the acceptable downtime if a given process or
+specific system data were disrupted or otherwise unavailable. Downtime can be identified in several
+ways. 18
+
+Maximum Tolerable Downtime (MTD). The MTD represents the total amount of time the system
+owner/authorizing official is willing to accept for a mission/business process outage or disruption and
+includes all impact considerations. Determining MTD is important because it could leave
+contingency planners with imprecise direction on (1) selection of an appropriate recovery method,
+and (2) the depth of detail which will be required when developing recovery procedures, including
+their scope and content. 19
+
+Recovery Time Objective (RTO). RTO defines the maximum amount of time that a system
+resource can remain unavailable before there is an unacceptable impact on other system resources,
+supported mission/business processes, and the MTD. Determining the information system resource
+RTO is important for selecting appropriate technologies that are best suited for meeting the MTD. 20
+When it is not feasible to immediately meet the RTO and the MTD is inflexible, a Plan of Action and
+Milestone should be initiated to document the situation and plan for its mitigation.
+
+Recovery Point Objective (RPO). The RPO represents the point in time, prior to a disruption or
+system outage, to which mission/business process data can be recovered (given the most recent
+backup copy of the data) after an outage. Unlike RTO, RPO is not considered as part of MTD.
+Rather, it is a factor of how much data loss the mission/business process can tolerate during the
+recovery process.
+Because the RTO must ensure that the MTD is not exceeded, the RTO must normally be shorter
+than the MTD. For example, a system outage may prevent a particular process from being
+completed, and because it takes time to reprocess the data, that additional processing time must
+be added to the RTO to stay within the time limit established by the MTD.
+17
+NIST Special Publication 800-60, Guide for Mapping Types of Information and Information Systems to Security Categories,
+provides additional guidance on security categories and information types that could influence criticality.
+18
+The first version of NIST SP 800-34 used the term Maximum Allowable Outage (MAO) to describe the downtime threshold.
+To further delineate business process and information system downtime, Maximum Tolerable Downtime (MTD) and Recovery
+Time Objective (RTO) terms are used.
+19
+Any information system that supports continuity of operations Mission Essential Functions (MEF), Primary Mission Essential
+Functions (PMEF), or National Essential Functions (NEF) must be able to meet the function’s MTD of 12 hours or less per
+FCD-1.
+20
+RTOs for telecommunications systems that support continuity of operation MEFs, PMEFs, or NEFs must support the
+function’s COOP requirements including those put forth by National Communications Systems (NCS) Directive 3-10.
+CHAPTER 3
+17
+
+[PDF page 33]
+CONTINGENCY PLANNING GUIDE FOR FEDERAL INFORMATION SYSTEMS
+3.2.2
+Identify Resource Requirements
+Realistic recovery efforts require a thorough evaluation of the resources required to resume
+mission/business processes as quickly as possible. Working with management and internal and external
+POCs associated with the system, the ISCP Coordinator should ensure that the complete information
+system resources are identified. 21 A simple table such as the one shown in Table 3-1 can be used to
+capture relevant information system resources.
+Table 3-1: Information System Resource/Component Table
+System
+Resource/Component
+Application Server
+3.2.3
+Platform/OS/Version (as
+applicable)
+Sun V245/ Solaris / v10.0
+Description
+Serves as the main
+application server
+Identify System Resource Recovery Priorities
+Developing recovery priorities is the last step of the BIA process. Recovery priorities can be effectively
+established taking into consideration mission/business process criticality, outage impacts, tolerable
+downtime, and system resources. The result is an information system recovery priority hierarchy. The
+ISCP Coordinator should consider system recovery measures and technologies to meet the recovery
+priorities.
+3.3
+Identify Preventive Controls
+In some cases, the outage impacts identified in the BIA may be mitigated or eliminated through
+preventive measures that deter, detect, and/or reduce impacts to the system. Where feasible and costeffective, preventive methods are preferable to actions that may be necessary to recover the system after a
+disruption. Step 2 of the RMF includes the identification of effective contingency planning preventive
+controls and maintaining these controls on an ongoing basis. A variety of preventive controls are
+identified in NIST SP 800-53, depending on system type and configuration; some common measures are
+listed below:
+21
+
+Appropriately sized uninterruptible power supplies (UPS) to provide short-term backup power to
+all system components (including environmental and safety controls);
+
+Gasoline- or diesel-powered generators to provide long-term backup power;
+
+Air-conditioning systems with adequate excess capacity to prevent failure of certain components,
+such as a compressor;
+
+Fire suppression systems;
+
+Fire and smoke detectors;
+
+Water sensors in the computer room ceiling and floor;
+To avoid duplication of effort, this information may be obtained from the system component inventory and the system software
+inventory.
+CHAPTER 3
+19
+
+[PDF page 34]
+CONTINGENCY PLANNING GUIDE FOR FEDERAL INFORMATION SYSTEMS
+
+Heat-resistant and waterproof containers for backup media and vital non electronic records;
+
+Emergency master system shutdown switch;
+
+Offsite storage of backup media, non electronic records, and system documentation;
+
+Technical security controls, such as cryptographic key management; and
+
+Frequent scheduled backups including where the backups are stored (onsite or offsite) and how
+often they are recirculated and moved to storage.
+3.4
+Create Contingency Strategies
+Organizations are required to adequately mitigate the risk arising from use of information and information
+systems in the execution of mission/business processes. The challenge for organizations is in
+implementing the right set of security controls. Guided by the RMF and in accordance with FIPS 199 and
+NIST SP 800-53, security controls are selected and implemented. Contingency strategies are created to
+mitigate the risks for the contingency planning family of controls and cover the full range of backup,
+recovery, contingency planning, testing, and ongoing maintenance.
+3.4.1
+Backup and Recovery
+Backup and recovery methods and strategies are a means to restore system operations quickly and
+effectively following a service disruption. The methods and strategies should address disruption impacts
+and allowable downtimes identified in the BIA and should be integrated into the system architecture
+during the Development/Acquisition phase of the SDLC. A wide variety of recovery approaches may be
+considered, with the appropriate choice being highly dependent upon the incident, type of system,
+BIA/FIPS 199 impact level, and the system’s operational requirements. 22 Specific recovery methods
+further described in Section 3.4.2 should be considered and may include commercial contracts with
+alternate site vendors, reciprocal agreements with internal or external organizations, and service-level
+agreements (SLAs) with equipment vendors. In addition, technologies such as redundant arrays of
+independent disks (RAID), automatic failover, UPS, server clustering, and mirrored systems should be
+considered when developing a system recovery strategy.
+Several alternative approaches should be considered when developing and comparing strategies, including
+cost, maximum downtimes, security, recovery priorities, and integration with larger, organization-level
+contingency plans. Table is an example that can assist in identifying the linkage of FIPS 199 impact
+level for the availability security objective, recovery priority, backup, and recovery strategy.
+Table 3-2: FIPS 199 Category Backup & Strategy Examples
+FIPS 199
+Availability
+Impact Level
+Information System Target Priority and
+Recovery
+Backup / Recovery Strategy 23
+Low
+Low priority - any outage with little impact,
+damage, or disruption to the organization.
+Backup: Tape backup
+Strategy: Relocate or Cold site
+Moderate
+Important or moderate priority - any
+system that, if disrupted, would cause a
+moderate problem to the organization and
+possibly other networks or systems.
+Backup: Optical backup,
+WAN/VLAN replication
+Strategy: Cold or Warm site
+22
+Chapter 5, Technical Contingency Planning Considerations, provides detailed discussion of recovery methods applicable to
+specific types of information systems.
+23
+Additional recovery strategy technical details and descriptions can be found in Sections 3.4.2 through 3.4.6.
+CHAPTER 3
+20
+
+[PDF page 35]
+CONTINGENCY PLANNING GUIDE FOR FEDERAL INFORMATION SYSTEMS
+FIPS 199
+Availability
+Impact Level
+Mission-critical or high priority - the
+damage or disruption to these systems
+would cause the most impact on the
+organization, mission, and other networks
+and systems.
+High
+3.4.2
+Information System Target Priority and
+Recovery
+Backup / Recovery Strategy 23
+Backup: Mirrored systems and
+disc replication
+Strategy: Hot site
+Backup Methods and Offsite Storage
+System data should be backed up regularly. Policies should specify the minimum frequency and scope of
+backups (e.g., daily or weekly, incremental or full) based on data criticality and the frequency that new
+information is introduced. Data backup policies should designate the location of stored data, file-naming
+conventions, media rotation frequency, and method for transporting data offsite. Data may be backed up
+on magnetic disk, tape, or optical disks, such as compact disks (CDs). The specific method chosen for
+conducting backups should be based on system and data availability and integrity requirements. These
+methods may include electronic vaulting, network storage, and tape library systems. 24
+It is good business practice to store backed-up data offsite. Commercial data storage facilities are
+specially designed to archive media and protect data from threatening elements. If using offsite storage,
+data is backed up at the organization’s facility and then labeled, packed, and transported to the storage
+facility. If the data is required for recovery or testing purposes, the organization contacts the storage
+25
+facility requesting specific data to be transported to the organization or to an alternate facility.
+Commercial storage facilities often offer media transportation and response and recovery services. When
+selecting an offsite storage facility and vendor, the following criteria should be considered:
+
+Geographic area: distance from the organization and the probability of the storage site being
+affected by the same disaster as the organization’s primary site;
+
+Accessibility: length of time necessary to retrieve the data from storage and the storage facility’s
+operating hours;
+
+Security: security capabilities of the shipping method, storage facility, and personnel; all must
+meet the data’s security requirements;
+
+Environment: structural and environmental conditions of the storage facility (i.e., temperature,
+humidity, fire prevention, and power management controls); and
+
+Cost: cost of shipping, operational fees, and disaster response/recovery services.
+3.4.3
+Alternate Sites
+As stated in Section 2.1, NIST SP 800-53 identifies the CP controls for information systems. The FIPS
+199 security categorization for the availability security objective determines which controls apply to a
+particular system. For example, an information system categorized with a low-availability security
+objective does not require alternate storage or a processing site (CP-6 and CP-7, respectively), and an
+information system with a moderate-availability security objective requires the system backup and testing
+24
+25
+Additional technical considerations are discussed in Chapter 5.
+Backup tapes should be tested regularly to ensure that data are being stored correctly and that the files may be retrieved without
+errors or lost data. Also, the ISCP Coordinator should test the backup tapes at the alternate site, if applicable, to ensure that the
+site supports the same backup configuration that the organization has implemented.
+CHAPTER 3
+21
+
+[PDF page 36]
+CONTINGENCY PLANNING GUIDE FOR FEDERAL INFORMATION SYSTEMS
+the backup (CP-9 [1]). Further details and descriptions of the contingency planning controls are provided
+in Appendix E.
+Although major disruptions with long-term effects may be rare, they should be accounted for in the
+contingency plan. Thus, for all FIPS 199 moderate- or high-impact systems, the plan should include a
+strategy to recover and perform system operations at an alternate facility for an extended period.
+Organizations may consider FIPS 199 low-impact systems for alternate site processing, but that is an
+organizational decision and not required. In general, three types of alternate sites are available:
+
+Dedicated site owned or operated by the organization;
+
+Reciprocal agreement or memorandum of agreement with an internal or external entity; and
+
+Commercially leased facility.
+Regardless of the type of alternate site chosen, the facility must be able to support system operations as
+defined in the contingency plan. The three alternate site types commonly categorized in terms of their
+operational readiness are cold sites, warm sites, or hot sites. 26 Other variations or combinations of these
+can be found, but generally all variations retain similar core features found in one of these three site types.
+Progressing from basic to advanced, the sites are described below.
+
+Cold Sites are typically facilities with adequate space and infrastructure (electric power,
+telecommunications connections, and environmental controls) to support information system
+recovery activities.
+
+Warm Sites are partially equipped office spaces that contain some or all of the system hardware,
+software, telecommunications, and power sources.
+
+Hot Sites are facilities appropriately sized to support system requirements and configured with
+the necessary system hardware, supporting infrastructure, and support personnel.
+As discussed above, these three alternate site types are the most common. There are also variations, and
+hybrid mixtures of features from any one of the three. Each organization should evaluate its core
+requirements in order to establish the most effective solution. Two examples of variations to the site
+types are:
+
+Mobile Sites are self-contained, transportable shells custom-fitted with specific
+telecommunications and system equipment necessary to meet system requirements.
+
+Mirrored Sites are fully redundant facilities with automated real-time information mirroring.
+Mirrored sites are identical to the primary site in all technical respects.
+There are obvious cost and ready-time differences among the options. In these examples, the mirrored
+site is the most expensive choice, but it ensures virtually 100 percent availability. Cold sites are the least
+expensive to maintain, although they may require substantial time to acquire and install necessary
+equipment. Partially equipped sites, such as warm sites, fall in the middle of the spectrum. In many
+cases, mobile sites may be delivered to the desired location within 24 hours, but the time necessary for
+equipment installation and setup can increase this response time. The selection of fixed-site locations
+should account for the time and mode of transportation necessary to move personnel and/or equipment
+there. In addition, the fixed site should be in a geographic area that is unlikely to be negatively affected
+by the same hazard as the organization’s primary site.
+26
+For more complete technical details and descriptions, refer to Chapter 5.
+CHAPTER 3
+22
+
+[PDF page 37]
+CONTINGENCY PLANNING GUIDE FOR FEDERAL INFORMATION SYSTEMS
+Table summarizes the criteria that can be employed to determine which type of alternate site meets the
+organization’s requirements. Sites should be analyzed further by the organization, including
+considerations given to business impacts and downtime defined in the BIA. As sites are evaluated, the
+ISCP Coordinator should ensure that the system’s security, management, operational, and technical
+controls are compatible with the prospective site. Such controls may include firewalls, physical access
+controls, and personnel security requirements of the staff supporting the site.
+Table 3-34: Sample Alternate Site Criteria
+Site
+Cost
+Cold Site
+Warm Site
+Hot Site
+Low
+Medium
+Medium/High
+Hardware
+Equipment
+None
+Partial
+Full
+Telecommunications
+Setup Time
+Location
+None
+Partial/Full
+Full
+Long
+Medium
+Short
+Fixed
+Fixed
+Fixed
+Alternate sites may be owned and operated by the organization (internal recovery), or commercial sites
+may be available under contract. If contracting for the site with a commercial vendor, adequate testing
+time, work space, security requirements, hardware requirements, telecommunications requirements,
+support services, and recovery days (how long the organization can occupy the space during the recovery
+period) must be negotiated and clearly stated in the contract. Customers should be aware that multiple
+organizations may contract with a vendor for the same alternate site; as a result, the site may be unable to
+accommodate all of the customers if a disaster affects enough of those customers simultaneously. The
+vendor’s policy on how this situation should be addressed and how priority status is determined should be
+negotiated.
+Two or more organizations with similar or identical system configurations and backup technologies may
+enter into a formal agreement to serve as alternate sites for each other or enter into a joint contract for an
+alternate site. This type of site is set up via a reciprocal agreement or memorandum of understanding
+(MOU). A reciprocal agreement should be entered into carefully because each site must be able to
+support the other, in addition to its own workload, in the event of a disaster. This type of agreement
+requires the recovery sequence for the systems from both organizations to be prioritized from a joint
+perspective, favorable to both parties. Testing should be conducted at the partnering sites to evaluate the
+extra processing thresholds, compatible system and backup configurations, sufficient telecommunications
+connections, compatible security measures, and the sensitivity of data that might be accessible by other
+privileged users, in addition to functionality of the recovery strategy. Consideration should also be given
+to system interconnections and possible interconnection security agreements (ISAs). NIST SP 800-47,
+Security Guide for Interconnecting Information Technology Systems, provides guidance for planning,
+establishing, maintaining, and terminating interconnections between information systems that are owned
+and operated by different organizations.
+An MOU or an SLA for an alternate site should be developed specific to the organization’s needs and the
+partner organization’s capabilities. The legal department of each party must review and approve the
+agreement. In general, the agreement should address at a minimum, each of the following elements:
+
+Contract/agreement duration;
+
+Cost/fee structure for disaster declaration and occupancy (daily usage), administration,
+maintenance, testing, annual cost/fee increases, transportation support cost (receipt and return of
+offsite data/supplies, as applicable), cost/expense allocation (as applicable), and billing and
+payment schedules;
+
+Disaster declaration (i.e., circumstances constituting a disaster, notification procedures);
+CHAPTER 3
+23
+
+[PDF page 42]
+CONTINGENCY PLANNING GUIDE FOR FEDERAL INFORMATION SYSTEMS
+
+Other plan testing (where coordination is identified, i.e., COOP, BCP).
+To derive the most value from the test, the ISCP Coordinator should develop a test plan designed to
+examine the selected element(s) against explicit test objectives and success criteria. The use of test
+objectives and success criteria enable the effectiveness of each system element and the overall plan to be
+assessed. The test plan should include a schedule detailing the time frames for each test and test
+participants. The test plan should also clearly delineate scope, scenario, and logistics. The scenario
+chosen may be a worst-case incident or an incident most likely to occur. It should mimic reality as
+closely as possible.
+Testing
+3.5.2
+Tests are evaluation tools that use quantifiable metrics to validate the operability of an
+information system or system component in an operational environment. For example, an
+organization could test call tree lists to determine if calling can be executed within
+prescribed time limits; another test may be removing power from a system or system
+component. A test is conducted in as close to an operational environment as possible; if
+feasible, an actual test of the components or systems used to conduct daily operations for
+the organization should be used. 27 The scope of testing can range from individual system
+components or systems to comprehensive tests of all systems and components that support
+an ISCP. Tests often focus on recovery and backup operations; however, testing varies
+depending on the FIPS 199 impact level, the goal of the test, and its relation to a specific
+ISCP.
+Training
+Training for personnel with contingency plan responsibilities should focus on familiarizing them with
+ISCP roles and teaching skills necessary to accomplish those roles. This approach helps ensure that staff
+is prepared to participate in tests and exercises as well as actual outage events. Training should be
+provided at least annually. Personnel newly appointed to ISCP roles should receive training shortly
+thereafter. Ultimately, ISCP personnel should be trained to the extent that that they are able to execute
+their respective recovery roles and responsibilities without aid of the actual ISCP document. This is an
+important goal in the event that paper or electronic versions of the plan are unavailable for the first few
+hours, as a result of the disruption. Recovery personnel should be trained on the following plan elements:
+27
+
+Purpose of the plan;
+
+Cross-team coordination and communication;
+
+Reporting procedures;
+
+Security requirements;
+
+Team-specific processes (Activation and Notification, Recovery, and Reconstitution Phases); and
+
+Individual responsibilities (Activation and Notification, Recovery, and Reconstitution Phases).
+Special consideration should be given to Industrial Control Systems (ICS) where systems typically have a need for real-time
+response and extremely high availability, predictability, and reliability. Thorough testing of these systems may not be possible
+during a single testing event. NIST SP 800-53, Appendix I, includes supplemental guidance for ICSs.
+CHAPTER 3
+28
+
+[PDF page 43]
+CONTINGENCY PLANNING GUIDE FOR FEDERAL INFORMATION SYSTEMS
+Training
+3.5.3
+For the purposes of this publication and as documented in NIST SP 800-84, training
+refers only to informing personnel of their roles and responsibilities within a
+particular information system plan and teaching them skills related to those roles
+and responsibilities, thereby preparing them for participation in exercises, tests,
+and actual emergency situations related to the ISCP. Training personnel on their
+roles and responsibilities before an exercise or test event is typically split between a
+presentation on their roles and responsibilities and activities that allow personnel to
+demonstrate their understanding of the subject matter.
+Exercises
+NIST SP 800-84 identifies the following types of exercises widely used in information system TT&E
+programs by single organizations:
+
+Tabletop Exercises. Tabletop exercises are discussion-based exercises where personnel meet in
+a classroom setting or in breakout groups to discuss their roles during an emergency and their
+responses to a particular emergency situation. A facilitator presents a scenario and asks the
+exercise participants questions related to the scenario, which initiates a discussion among the
+participants of roles, responsibilities, coordination, and decision making. A tabletop exercise is
+discussion-based only and does not involve deploying equipment or other resources.
+
+Functional Exercises. Functional exercises allow personnel to validate their operational
+readiness for emergencies by performing their duties in a simulated operational environment.
+Functional exercises are designed to exercise the roles and responsibilities of specific team
+members, procedures, and assets involved in one or more functional aspects of a plan (e.g.,
+communications, emergency notifications, system equipment setup). Functional exercises vary in
+complexity and scope, from validating specific aspects of a plan to full-scale exercises that
+address all plan elements. 28 Functional exercises allow staff to execute their roles and
+responsibilities as they would in an actual emergency situation, but in a simulated manner.
+Exercises
+3.5.4
+An exercise is a simulation of an emergency designed to validate the viability of one
+or more aspects of an ISCP. In an exercise, personnel with roles and
+responsibilities in a particular ISCP meet to validate the content of a plan through
+discussion of their roles and their responses to emergency situations, execution of
+responses in a simulated operational environment, or other means of validating
+responses that do not involve using the actual operational environment. Exercises
+are scenario-driven, such as a power failure in one of the organization’s data
+centers or a fire causing certain systems to be damaged, with additional situations
+often being presented during the course of an exercise.
+TT&E Program Summary
+A TT&E program provides an overall framework for determining, scheduling, and setting objectives for
+TT&E activities. Guidance on establishing an effective ISCP TT&E program and the various methods
+28
+Planned and unplanned maintenance activities may also present opportunities to execute and document a Functional Exercise.
+This is often applicable to operational systems (such as ICS) where it may be otherwise disruptive to test certain aspects of the
+system or contingency plan. NIST SP 800-53, Appendix I, contains supplemental guidance.
+CHAPTER 3
+29
+
+[PDF page 44]
+CONTINGENCY PLANNING GUIDE FOR FEDERAL INFORMATION SYSTEMS
+and approaches for conducting TT&E activities is provided in NIST SP 800-84. The depth and rigor of
+ISCP TT&E activities increases with the FIPS 199 availability security objective. All tests and exercises
+should include some kind of determination of the effects on the organization’s operations and provide for
+a mechanism to update and improve the plan as a result.
+Each of the three ISCP Templates (FIPS 199 low, moderate, and high) included as appendices to this
+guide contain details for conducting TT&E activities appropriate to their respective impact level.
+
+For low-impact systems, a tabletop exercise at an organization-defined frequency is sufficient.
+The tabletop should simulate a disruption, include all main ISCP points of contact, and be conducted
+by the system owner or responsible authority.
+
+For moderate-impact systems, a functional exercise at an organization-defined frequency
+should be conducted. The functional exercise should include all ISCP points of contact and be
+facilitated by the system owner or responsible authority. Exercise procedures should be developed to
+include an element of system recovery from backup media.
+
+For high-impact systems, a full-scale functional exercise at an organization-defined frequency
+should be conducted. The full-scale functional exercise should include a system failover to the
+alternate location. This could include additional activities such as full notification and response of
+key personnel to the recovery location, recovery of a server or database from backup media or setup,
+and processing from a server at an alternate location. The test should also include a full recovery and
+reconstitution of the information system to a known state.
+Table presents a sample TT&E activity using NIST SP 800-53 guidance and as required by the FIPS 199
+impact level.
+Table 3-6: ISCP TT&E Activities
+TT&E Event
+ISCP Training
+(CP-3)
+Instruction
+(CP-3)
+Contingency Plan Test
+/ Exercise (CP-4)
+Tabletop Exercise
+(CP-4)
+CHAPTER 3
+Sample Activity
+A seminar and/or briefing used to
+familiarize personnel with the overall ISCP
+purpose, phases, activities, and roles and
+responsibilities.
+Instruction of contingency personnel on
+their roles and responsibilities within the
+ISCP and includes refresher training. (For
+a high-impact system, incorporate
+simulated events.)
+Test and/or exercise the contingency plan
+to determine effectiveness and the
+organization’s readiness. This could
+include planned and unplanned
+maintenance activities
+Discussion-based simulation of an
+emergency situation in an informal, stressfree environment; designed to elicit
+constructive scenario-based discussions
+for an examination of the existing ISCP
+and individual state of preparedness.
+FIPS 199
+Availability
+Security
+Objective
+Low Impact = Yes
+Mod. Impact = Yes
+High Impact = Yes
+Low Impact = Yes
+Mod. Impact = Yes
+High Impact = Yes
+Low Impact = Yes
+Mod. Impact = Yes
+High Impact = Yes
+Low Impact = Yes
+30
+
+[PDF page 60]
+CONTINGENCY PLANNING GUIDE FOR FEDERAL INFORMATION SYSTEMS
+5.1.3
+Protection of Resources
+Part of a successful contingency planning policy is making a system resilient to environmental and
+component-level failures that would otherwise cause system disruptions. There are several methods for
+making valuable hardware and software resilient. Determination of the appropriate methods should be
+based on risk-informed decisions. Depending on results of the risk management process, these methods
+may or may not be applicable for a particular system.
+The system and its data can become corrupt as a result of a power failure. Critical hardware, such as
+servers, can be configured with dual power supplies to prevent corruption. The two power supplies
+should be used simultaneously so that if the main power supply becomes overheated or unusable, the
+second unit will become the main power source, resulting in no system disruption.
+The second power supply will protect against hardware failure, but not power failure. However, a UPS
+can protect the system if power is lost. A UPS usually provides 30 to 60 minutes of temporary backup
+power to permit a graceful shutdown. A UPS can also protect against power fluctuations by filtering
+incoming power and providing a steady power source. If high availability is required, a gas- or dieselpowered generator may be needed. The generator can be wired directly into the site’s power system and
+configured to start automatically when a power interruption is detected. A combination UPS/generator
+system can provide clean, secure power for a system as long as fuel is available for the generator. Fuel
+availability should be considered for those who opt for a UPS/generator to support their system
+environment.
+In addition to backing up data, organizations should also back up system software and drivers.
+Organizations should store software and software licenses in an alternate location. This includes original
+installation media, license terms and conditions, and license keys, if required. Image loads for client
+systems (such as desktops and portable systems) should also be backed up and stored at an alternate
+location, along with complete documentation of the software included in the image load, any
+configuration information for the type of computer for which the image is intended, and installation
+instructions.
+Organizations may use third-party vendors to recover data from failed storage devices. Organizations
+should consider the security risk of having their data handled by an outside company and ensure that
+proper security vetting of the service provider is conducted before turning over equipment. The service
+provider and employees should sign non disclosure agreements, be properly bonded, and adhere to
+organization-specific security policies.
+5.1.4
+Adherence to Security Controls
+The security controls established in NIST SP 800-53 provide a solid foundation for establishing
+information system security, integrity, and contingency policies. Adherence to these controls for
+contingency planning purposes helps protect an information system against threats that can disrupt
+operations.
+5.1.5
+Identification of Alternate Storage and Processing Facilities
+Backup media should be stored offsite in a secure, environmentally controlled location. When selecting
+the offsite location, hours of the location, ease of accessibility to backup media, physical storage
+limitations, and the contract terms should be taken into account. The ISCP Coordinator should reference
+the organization’s resilience policy and the BIA to assist in determining how often backup media should
+be tested. Each backup tape, cartridge, or disk should be uniquely labeled to ensure that the required data
+CHAPTER 5
+46
+
+[PDF page 61]
+CONTINGENCY PLANNING GUIDE FOR FEDERAL INFORMATION SYSTEMS
+can be identified quickly in an emergency. This requires that the organization develop an effective media
+marking and tracking strategy.
+Alternate processing facilities provide a location for an organization to resume system operations in the
+event of a catastrophic event that disables or destroys the systems primary facility. There are three
+primary types of alternate processing facilities, corresponding to the level of readiness to function as a
+system’s operations facility.
+
+Cold Sites. Cold sites are locations that have the basic infrastructure and environmental controls
+available (such as electrical and HVAC), but no equipment or telecommunications established or
+in place. There is sufficient room to house needed equipment to sustain a system’s critical
+functions. Examples of cold sites include unused areas of a data center and unused office space
+(if specialized data center environments are not required). Cold sites are normally the least
+expensive alternate processing site solution, as the primary costs are only the lease or
+maintenance of the required square footage for recovery purposes. However, the recovery time is
+the longest, as all system equipment (including telecommunications) will need to be acquired or
+purchased, installed, tested, and have backup software and data loaded and tested before the
+system can be operational. Depending on the size and complexity of a system, recovery could
+take several days to weeks to complete.
+
+Warm Sites. Warm sites are locations that have the basic infrastructure of cold sites, but also
+have sufficient computer and telecommunications equipment installed and available to operate
+the system at the site. However, the equipment is not loaded with the software or data required to
+operate the system. Warm sites should have backup media readers that are compatible with the
+system’s backup strategy. Warm sites may not have equipment to run all systems or all
+components of a system, but rather only enough to operate critical mission/business processes.
+An example of a warm site is a test or development site that is geographically separate from the
+production system. Equipment may be in place to operate the system, but would require reverting
+to the current production level of the software, loading the data from backup media, and
+establishing communications to users. Another example is available equipment at an alternate
+facility that is running noncritical systems and that could be transitioned to run a critical system
+during a contingency event. A warm site is more expensive than a cold site, as equipment is
+purchased and maintained at the warm site, with telecommunications in place. Some costs may
+be offset by using equipment for noncritical functions or for testing. Recovery to a warm site can
+take several hours to several days, depending on system complexity and the amount of data to be
+restored.
+
+Hot Sites. Hot sites are locations with fully operational equipment and capacity to quickly take
+over system operations after loss of the primary system facility. A hot site has sufficient
+equipment and the most current version of production software installed, and adequate storage for
+the production system data. Hot sites should have the most recent version of backed-up data
+loaded, requiring only updating with data since the last backup. In many cases, hot site data and
+databases are updated concurrently with or soon after the primary data and databases are updated.
+Hot sites also need a way to quickly move system users’ connectivity from the primary site. One
+example of a hot site is two identical systems at alternate locations that are in production, serving
+different geographical locations or load balancing production workload. Each location is built to
+handle the full workload, and data is continuously synchronized between the systems. This is the
+most expensive option, requiring full operation of a system at an alternate location and all
+telecommunications capacity, with the ability to maintain or quickly update the operational data
+and databases. Hot sites also require having operational support nearly equal to the production
+CHAPTER 5
+47
+
+[PDF page 62]
+CONTINGENCY PLANNING GUIDE FOR FEDERAL INFORMATION SYSTEMS
+The ISCP Coordinator should look at information provided in the BIA to determine what critical
+mission/business processes a system supports, the MTD, and the impact loss of the system would have on
+the business to establish what type of recovery site is needed. An information system recovery strategy
+may incorporate one or more of these types of alternate processing facilities. For example, some
+functionality of a system may be highly critical and require a hot site to minimize the downtime and
+impact on mission/business processes. However, other functionality of the same system, such as a
+reporting or batch printing process, may be able to be down for several days with little impact and would
+just need extra space in the alternate facility to place additional equipment after it is purchased.
+5.1.6
+Use of High Availability (HA) Processes
+HA is a process where redundancy and failover processes are built into a system to maximize its uptime
+and availability. The concept of HA is to achieve an uptime of 99.999 percent or higher, which equates to
+just a few minutes per year of downtime. Several vendors offer HA products and services designed to
+minimize downtime by building redundancy and resiliency into the architecture.
+HA can be an expensive option for systems, with duplicate hardware and special failover software to
+eliminate any single point of failure. Normally, there are higher cost maintenance and support
+requirements associated with HA systems. Therefore, HA is not a viable option for many systems and
+should be considered only for those systems that cannot tolerate downtime. Examples of this may be air
+traffic systems and financial systems. Also, HA systems cannot be a replacement for a solid backup
+strategy, as a corruption of data on a system may propagate through an HA system, making the system
+unusable. Without a backup of the system separate from the system itself, recovery may not be possible.
+HA can be implemented at a single site, with all system redundancy resident at that site. This will keep
+the system running at an HA level as long as there is no interruption of the facility housing the system.
+However, when implementing HA products or services in a system, the ISCP Coordinator should have
+HA processes extended to an alternate location. Mechanisms such as block mirroring to an alternate site
+should be considered to provide redundancy and backup of system data outside of the system facility.
+Whenever a write is made to a block on a primary storage device, the same write is made to an alternate
+storage device, either within the same storage system, or between separate storage systems, at different
+locations.
+5.2
+Client/Server Systems
+Client/server systems can have processing and data at both the server and client workstation levels.
+Client workstations are normally desktop computers, although portable devices may be connected to
+servers as clients. Portable devices include laptops, notebook computers, and handheld devices (e.g.,
+smart phones and specialized equipment such as inventory collection bar code readers).
+Wireless and smart phone technology advances have allowed users access to key server functionality and
+services such as email from their mobile phones. This is normally done by using proprietary third-party
+software that establishes the communications and data transfer to and from the phone via the network
+provided by mobile cell carriers.
+Servers support file sharing and storage, data processing, central application hosting (such as email or a
+central database), printing, access control, user authentication, remote access connectivity, and other
+CHAPTER 5
+48
+
+[PDF page 71]
+CONTINGENCY PLANNING GUIDE FOR FEDERAL INFORMATION SYSTEMS
+component, such as a power supply, does not cause a system failure. UPS and power monitoring and
+management systems also should be used to ensure that power fluctuation will not affect the mainframe.
+Because mainframes typically process large critical applications, a long-term backup power solution may
+be needed. A gas or diesel generator can ensure that mainframe processing is not interrupted by a power
+outage.
+Disk redundancy can be provided for the direct access storage devices (DASDs) by implementing a RAID
+solution.
+Because each mainframe architecture is unique and centralized, a contingency strategy is to have a
+replacement system available at an alternate warm or hot site. Since backup mainframe platforms are
+very costly to purchase and maintain, many agencies share commercial systems. 44 Agencies also typically
+maintain vendor-support contracts to repair damaged units. However, vendor support alone may not
+restore system functions within the allowable outage time. In all cases, vendor SLAs should be kept up to
+date and reviewed to ensure that the vendor provides adequate support to meet system availability
+requirements.
+Mainframes should be backed up regularly, and backup media should be stored offsite. Backup and
+retention schedules should be based on the criticality of the data being processed and the frequency that
+the data is modified. (See Section 5.2.2 for backup solutions.) As with servers, remote journaling or
+electronic vaulting to the alternate site could be an effective technical contingency solution. In addition,
+disk replication, virtualization, or NAS or SAN technologies that replicate various platforms to one
+replicating server could be used in some cases.
+5.5
+System Contingency Planning Considerations Summary
+For information system contingency planning, the ISCP Coordinator should consider technical measures
+from two perspectives when planning a system recovery strategy:
+
+Contingency considerations discuss technical requirements or factors to complement the
+contingency solution.
+
+Contingency solutions are technically based and are used to implement the contingency strategy.
+Table 5-1 provides a summary of contingency considerations and solutions.
+44
+The GSA’s Federal Technology Service Federal Computer Acquisition Center has a governmentwide acquisition contract on
+behalf of the federal government. The program has been in place since 1993 and provides disaster recovery services to more
+than forty federal organizations.
+CHAPTER 5
+57
+
+[PDF page 133]
+CONTINGENCY PLANNING GUIDE FOR FEDERAL INFORMATION SYSTEMS
+(2) The organization conducts capacity planning so that necessary capacity for information
+processing, telecommunications, and environmental support exists during contingency operations.
+(3) The organization plans for the resumption of essential missions and business functions within
+[Assignment: organization-defined time period] of contingency plan activation.
+(4) The organization plans for the full resumption of missions and business functions within
+[Assignment: organization-defined time period] of contingency plan activation.
+(5) The organization plans for the continuance of essential missions and business functions with
+little or no loss of operational continuity and sustains that continuity until full information system
+restoration at primary processing and/or storage sites.
+(6) The organization provides for the transfer of all essential missions and business functions to
+alternate processing and/or storage sites with little or no loss of operational continuity and sustains
+that continuity through restoration to primary processing and/or storage sites.
+LOW CP-2
+MOD CP-2 (1)
+HIGH CP-2 (1) (2) (3)
+CP-3 CONTINGENCY TRAINING
+Control: The organization trains personnel in their contingency roles and responsibilities with respect to
+the information system and provides refresher training [Assignment: organization-defined frequency].
+Supplemental Guidance: None.
+Control Enhancements:
+(1) The organization incorporates simulated events into contingency training to facilitate effective
+response by personnel in crisis situations.
+(2) The organization employs automated mechanisms to provide a more thorough and realistic
+training environment.
+LOW CP-3
+MOD CP-3
+HIGH CP-3 (1)
+CP-4 CONTINGENCY PLAN TESTING AND EXERCISES
+Control: The organization:
+a. Tests and/or exercises the contingency plan for the information system [Assignment:
+organization-defined frequency] using [Assignment: organization-defined tests and/or exercises]
+to determine the plan’s effectiveness and the organization’s readiness to execute the plan; and
+b. Reviews the contingency plan test/exercise results and initiates corrective actions.
+Supplemental Guidance: There are several methods for testing and/or exercising contingency plans to
+identify potential weaknesses (e.g., checklist, walk-through/tabletop, simulation; parallel, full interrupt).
+Contingency plan testing and/or exercises include a determination of the effects on organizational
+APPENDIX E
+E-3
+
+[PDF page 143]
+CONTINGENCY PLANNING GUIDE FOR FEDERAL INFORMATION SYSTEMS
+Appendix G—Glossary
+This appendix provides definitions for terminology used within Special Publication 800-34. The terms in
+the glossary are consistent with the terms used in the suite of FISMA-related security standards and
+guidelines developed by NIST.
+Backup:
+A copy of files and programs made to facilitate recovery if
+necessary.
+Business Continuity Plan (BCP):
+The documentation of a predetermined set of instructions or
+procedures that describe how an organization’s mission/business
+processes will be sustained during and after a significant
+disruption.
+Business Impact Analysis (BIA):
+An analysis of an information system’s requirements, functions,
+and interdependencies used to characterize system contingency
+requirements and priorities in the event of a significant
+disruption.
+Cold Site:
+A backup facility that has the necessary electrical and physical
+components of a computer facility, but does not have the
+computer equipment in place. The site is ready to receive the
+necessary replacement computer equipment in the event that the
+user has to move from their main computing location to an
+alternate site.
+Computer:
+A device that accepts digital data and manipulates the
+information based on a program or sequence of instructions for
+how data is to be processed.
+Contingency Planning:
+See Information System Contingency Plan.
+Continuity of Operations (COOP) Plan: A predetermined set of instructions or procedures that describe
+how an organization’s mission essential functions will be
+sustained within 12 hours and for up to 30 days as a result of a
+disaster event before returning to normal operations.
+Disaster Recovery Plan (DRP):
+A written plan for recovering one or more information systems at
+an alternate facility in response to a major hardware or software
+failure or destruction of facilities.
+Disruption:
+An unplanned event that causes an information system to be
+inoperable for a length of time (e.g., minor or extended power
+outage, extended unavailable network, or equipment or facility
+damage or destruction).
+Hot Site:
+A fully operational offsite data processing facility equipped with
+hardware and software, to be used in the event of an information
+system disruption.
+APPENDIX G
+G-1
+
+[PDF page 144]
+CONTINGENCY PLANNING GUIDE FOR FEDERAL INFORMATION SYSTEMS
+Impact:
+(NIST SP 800-60)
+The magnitude of harm that can be expected to result from the
+consequences of unauthorized disclosure of information,
+unauthorized modification of information, unauthorized
+destruction of information, or loss of information or information
+system availability.
+Impact Level:
+High, Moderate, or Low security categories of an information
+system established in FIPS 199 which classify the intensity of a
+potential impact that may occur if the information system is
+jeopardized.
+Incident Response Plan:
+The documentation of a predetermined set of instructions or
+procedures to detect, respond to, and limit consequences of a
+malicious cyber attacks against an organization’s information
+system(s).
+Information System:
+(44 U.S.C., Sec 3502)
+A discrete set of resources organized for the collection,
+processing, maintenance, use, sharing, dissemination, or
+disposition of information.
+Information System Contingency
+Plan (ISCP):
+Management policy and procedures designed to maintain or
+restore business operations, including computer operations,
+possibly at an alternate location, in the event of emergencies,
+system failures, or disasters.
+Maximum Tolerable Downtime:
+The amount of time mission/business process can be disrupted
+without causing significant harm to the organization’s mission.
+Reciprocal Agreement:
+An agreement that allows two organizations to back up each
+other.
+Recovery Point Objective:
+The point in time to which data must be recovered after an
+outage.
+Recovery Time Objective:
+The overall length of time an information system’s components
+can be in the recovery phase before negatively impacting the
+organization’s mission or mission/business processes.
+Resilience:
+The ability to quickly adapt and recover from any known or
+unknown changes to the environment through holistic
+implementation of risk management, contingency, and continuity
+planning.
+Risk Management:
+(NIST SP 800-53)
+The process of managing risks to agency operations (including
+mission, functions, image, or reputation), agency assets, or
+individuals resulting from the operation of an information
+system. It includes risk assessment; cost-benefit analysis; the
+selection, implementation, and assessment of security controls;
+and the formal authorization to operate the system. The process
+considers effectiveness, efficiency, and constraints due to laws,
+directives, policies, or regulations.
+APPENDIX G
+G-2

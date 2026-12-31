@@ -1,0 +1,27 @@
+Title: GitLab Docs: Deployment approvals
+URL: https://docs.gitlab.com/ci/environments/deployment_approvals/
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] You can require additional approvals for deployments to protected environments. Deployments are blocked until all required approvals are given.
+
+[E2] Use deployment approvals to accommodate testing, security, or compliance processes. For example, you might want to require approvals for deployments to production environments.
+
+[E3] You can require approvals for deployments to protected environments in a project.
+
+[E4] The environments in your project require approval before deployment.
+
+[E5] Add multiple approval rules to control who can approve and execute deployment jobs.
+
+[E6] To add multiple approval rules, you must have the Developer role for the project. To add a group as an approver, you must invite the group to the project. Only invited groups appear in the approvers list.
+
+[E7] To configure multiple approval rules, use the CI/CD settings. You can also use the API.
+
+[E8] All jobs deploying to the environment are blocked and wait for approvals before running. Make sure the number of required approvals is less than the number of users allowed to deploy.
+
+[E9] A user can give only one approval per deployment, even if the user is a member of multiple approver groups. Issue 457541 proposes to change this behavior so that the same user can give multiple approvals per deployment from different approver groups.
+
+[E10] Approval rules when an approver becomes unavailable
+
+[E11] If you remove or unshare the sole approver on a rule, GitLab does not change the rule. The rule still names the same user or group, and the environment still requires their approval. Removing a project member or unsharing a group revokes only that one route of access to the project. It does not edit the rule. If the named approver still has access to the project through another route, for example because the project is public or they have a role in an ancestor group, they can still give that approval. To remove a former approver’s ability to approve, reconfigure the rule with a different approver.
+
+[E12] A GitLab administrator can approve or reject all deployments.

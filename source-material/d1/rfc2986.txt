@@ -1,0 +1,81 @@
+Title: RFC 2986: PKCS #10: Certification Request Syntax Specification Version 1.7
+URL: https://www.rfc-editor.org/rfc/rfc2986.txt
+Excerpts: 3
+
+3. Overview
+
+   A certification request consists of three parts: "certification
+   request information," a signature algorithm identifier, and a digital
+   signature on the certification request information.  The
+   certification request information consists of the entity's
+   distinguished name, the entity's public key, and a set of attributes
+   providing other information about the entity.
+
+   The process by which a certification request is constructed involves
+   the following steps:
+
+        1. A CertificationRequestInfo value containing a subject
+           distinguished name, a subject public key, and optionally a
+           set of attributes is constructed by an entity requesting
+           certification.
+
+        2. The CertificationRequestInfo value is signed with the subject
+           entity's private key.  (See Section 4.2.)
+
+        3. The CertificationRequestInfo value, a signature algorithm
+           identifier, and the entity's signature are collected together
+           into a CertificationRequest value, defined below.
+
+   A certification authority fulfills the request by authenticating the
+   requesting entity and verifying the entity's signature, and, if the
+   request is valid, constructing an X.509 certificate from the
+   distinguished name and public key, the issuer name, and the
+   certification authority's choice of serial number, validity period,
+   and signature algorithm.  If the certification request contains any
+   PKCS #9 attributes, the certification authority may also use the
+   values in these attributes as well as other information known to the
+   certification authority to construct X.509 certificate extensions.
+
+   In what form the certification authority returns the new certificate
+   is outside the scope of this document.  One possibility is a PKCS #7
+   cryptographic message with content type signedData, following the
+   degenerate case where there are no signers.  The return message may
+   include a certification path from the new certificate to the
+   certification authority.  It may also include other certificates such
+   as cross-certificates that the certification authority considers
+   helpful, and it may include certificate-revocation lists (CRLs).
+   Another possibility is that the certification authority inserts the
+   new certificate into a central database.
+
+
+
+Nystrom & Kaliski            Informational                      [Page 4]
+
+RFC 2986       Certification Request Syntax Specification  November 2000
+
+
+   Note 1 - An entity would typically send a certification request after
+   generating a public-key/private-key pair, but may also do so after a
+   change in the entity's distinguished name.
+
+   Note 2 - The signature on the certification request prevents an
+   entity from requesting a certificate with another party's public key.
+   Such an attack would give the entity the minor ability to pretend to
+   be the originator of any message signed by the other party.  This
+   attack is significant only if the entity does not know the message
+   being signed and the signed part of the message does not identify the
+   signer.  The entity would still not be able to decrypt messages
+   intended for the other party, of course.
+
+   Note 3 - How the entity sends the certification request to a
+   certification authority is outside the scope of this document.  Both
+   paper and electronic forms are possible.
+
+   Note 4 - This document is not compatible with the certification
+   request syntax for Privacy-Enhanced Mail, as described in RFC 1424
+   [5].  The syntax here differs in three respects: It allows a set of
+   attributes; it does not include issuer name, serial number, or
+   validity period; and it does not require an "innocuous" message to be
+   signed.  This document is designed to minimize request size, an
+   important feature for certification authorities accepting requests on
+   paper.

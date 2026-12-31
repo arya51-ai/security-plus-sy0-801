@@ -1,0 +1,379 @@
+Title: NIST SP 800-46 Rev. 2: Guide to Enterprise Telework, Remote Access, and Bring Your Own Device (BYOD) Security
+URL: https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-46r2.pdf
+
+[PDF page 14]
+NIST SP 800-46 REV. 2
+GUIDE TO ENTERPRISE TELEWORK,
+REMOTE ACCESS, AND BYOD SECURITY
+In addition to mandating use of appropriate antimalware technologies, such as antivirus software on
+laptops, organizations should consider the use of network access control (NAC) solutions that verify
+the security posture of a client device before allowing it to use an internal network. Organizations
+should also consider using a separate network for all external client devices, including BYOD and
+third-party-controlled devices, instead of permitting them to directly connect to the internal network.
+Section 4 contains additional recommendations and suggestions for improving client device security.
+ External Access to Internal Resources. Remote access, including access from BYOD and thirdparty-controlled client devices attached to an organization’s wireless BYOD networks, provides
+external hosts with access to internal resources, such as servers. If these internal resources were not
+previously accessible from external networks, making them available via remote access will expose
+them to new threats, particularly from untrusted client devices and networks, and significantly
+increase the likelihood that they will be compromised. Each form of remote access that can be used to
+access an internal resource increases the risk of that resource being compromised.
+Organizations should carefully consider the balance between the benefits of providing remote access
+to additional resources and the potential impact of a compromise of those resources. Organizations
+should ensure that any internal resources they choose to make available through remote access are
+hardened appropriately against external threats 7 and that access to the resources is limited to the
+minimum necessary through firewalling and other access control mechanisms.
+See Section 2.3 for information on security concerns specific to BYOD and third-party-controlled client
+devices.
+Section 2.2 describes remote access technologies and discusses security considerations for each, focusing
+on the elements described above.
+2.2
+Remote Access Methods
+Organizations have many options for providing remote access to their computing resources. As previously
+mentioned, remote access methods can also be used to enable access to internal resources for BYOD and
+third-party-controlled client devices attached to an organization’s wireless BYOD networks. For the
+purposes of this publication, the remote access methods most commonly used for teleworkers have been
+divided into four categories based on their high-level architectures: tunneling, portals, remote desktop
+access, and direct application access. The remote access methods in all four categories have some features
+in common:
+ They are all dependent on the physical security of the client devices.
+ They can use multiple types of server and user authentication mechanisms. This flexibility allows
+some remote access methods to work with an organization’s existing authentication mechanisms,
+such as passwords or certificates. Some remote access methods have standardized authentication
+mechanisms, while others use implementation-specific mechanisms.
+ They can use cryptography to protect the data flowing between the telework client device and the
+organization from being viewed by others. This cryptographic protection is inherent in VPNs and
+cryptographic tunneling in general, and it is an option in most remote desktop access and direct
+application access systems.
+7
+Sources of hardening information include the National Checklist Repository (http://checklists.nist.gov/) and NIST SP 800123, Guide to General Server Security (http://dx.doi.org/10.6028/NIST.SP.800-123).
+4
+
+[PDF page 15]
+NIST SP 800-46 REV. 2
+GUIDE TO ENTERPRISE TELEWORK,
+REMOTE ACCESS, AND BYOD SECURITY
+ They can allow teleworkers to store data on their client devices. For example, most tunnel, portal, and
+remote desktop access systems offer features for copying files from computers inside the organization
+to the teleworker's client device. This allows the teleworker to work with the data locally, such as in a
+locally installed word processor. Some applications that can be reached through direct application
+access also allow transmitting files to the teleworker. Data may also be stored on client devices
+inadvertently, such as through operating system page files or web browser caches. It is important that
+all data sent to the teleworker through remote access be covered by the organization's data
+distribution and data retention policies.
+Sections 3 and 4 provide more details on remote access authentication, communications encryption, and
+client data security.
+Additional information on the four categories of remote access methods is provided below. When
+planning a remote access solution, organizations should carefully consider the security implications of the
+remote access methods in each category, in addition to how well each method may meet operational
+requirements.
+The figures in the following sections show some of the operational and security properties of the four
+categories of remote access methods.
+ The flared pipe is the cryptographically-protected communications channel that originates with the
+teleworker’s device.
+ The arrow and the application software labels indicate the flow of communications between the
+application client and server software.
+ The dotted vertical line shows the perimeter of the organization’s network. Everything to the left of
+the dotted line represents the Internet and/or the organization’s external wireless BYOD networks,
+while to the right of the dotted line is the internal network.
+2.2.1
+Tunneling
+Many remote access methods offer a secure communications tunnel through which information can be
+transmitted between networks, including public networks such as the Internet. Tunnels are typically
+established through virtual private network (VPN) technologies. Once a VPN tunnel has been established
+between a teleworker’s client device and the organization’s VPN gateway, the teleworker can access
+many of the organization’s computing resources through the tunnel. To use a VPN, users must either have
+the appropriate VPN software on their client devices or be on a network that has a VPN gateway system
+on it. In Figure 2-1, a VPN client is installed on each of the client devices, and there is a single VPN
+gateway that runs the VPN server software. The pipe represents a secure remote access connection
+(tunnel) between a client device and the VPN gateway. Through this tunnel, application client software
+(e.g., email client, word processor, web browser, database client) installed on the client device
+communicates with application server software residing on servers within the organization. 8 The VPN
+gateway can take care of user authentication, access control (at the host, service, and application levels),
+and other security functions for teleworkers.
+8
+This architecture, with the VPN gateway and the application servers being on separate hosts, is the most commonly used
+tunneling solution for remote access. However, the VPN gateway and the application servers could be on a single host.
+5
+
+[PDF page 16]
+NIST SP 800-46 REV. 2
+GUIDE TO ENTERPRISE TELEWORK,
+REMOTE ACCESS, AND BYOD SECURITY
+Figure 2-1. Tunneling Architecture
+Tunnels use cryptography to protect the confidentiality and integrity of the transmitted information
+between the client device and the VPN gateway. Tunnels can also authenticate users, provide access
+control (such as restricting which protocols may be transmitted or which internal hosts may be reached
+through remote access), and perform other security functions. Although remote access methods based on
+tunneling protect the communications between the client device and the VPN gateway, they do not
+provide any protection for the communications between the VPN gateway and internal resources. Also, in
+tunneling solutions, the application client software and data at rest resides on the client device, so they are
+not protected by the tunneling solution and should be protected by other means.
+The types of VPNs most commonly used for teleworkers are Internet Protocol Security (IPsec) and
+Secure Sockets Layer (SSL) 9 tunnels. 10 Tunneling may also be achieved by using Secure Shell (SSH),
+although this is less commonly used and is often considered more difficult to configure and maintain than
+IPsec or SSL tunnel VPNs. All three forms of tunneling mentioned in this section can protect many
+protocols at once. More information on the tunneling protocols is available from NIST SP 800-77, Guide
+to IPsec VPNs, 11 NIST SP 800-113, Guide to SSL VPNs, 12 and NIST Internal Report (IR) 7966, Security
+of Interactive and Automated Access Management Using Secure Shell (SSH). 13
+Many communication encryption protocols can be expanded into tunneling protocols in the same way that
+TLS is used for SSL VPNs. For example, some systems use the SSH protocol to create tunnels. In
+general, standardized tunneling protocols can be configured to have the same cryptographic strength and
+to use the same (or functionally similar) mechanism for authenticating the two parties to each other.
+Different tunneling systems can tunnel various protocols; for example, IPsec has standardized extensions
+that allow it to tunnel Layer 2 protocols such as the Point-to-Point Protocol (PPP) and Multiprotocol
+Label Switching (MPLS). In general, almost any communication encryption protocol can be made to
+tunnel almost any layer.
+9
+10
+11
+12
+13
+Although this technology is widely known as an SSL VPN, it typically uses Transport Layer Security (TLS) instead of SSL
+to encrypt communications because TLS offers stronger security than SSL. See NIST SP 800-52 Revision 1, Guidelines for
+the Selection, Configuration, and Use of Transport Layer Security (TLS) Implementations
+(http://dx.doi.org/10.6028/NIST.SP.800-52r1) for additional insights into TLS and SSL.
+Another, more commonly used form of SSL VPNs uses a portal architecture. Section 2.2.2 discusses SSL portal VPNs. An
+SSL tunnel VPN generally uses a plug-in installed within a web browser that supports tunneling within a TLS connection.
+http://dx.doi.org/10.6028/NIST.SP.800-77
+http://dx.doi.org/10.6028/NIST.SP.800-113
+http://dx.doi.org/10.6028/NIST.IR.7966
+6
+
+[PDF page 23]
+NIST SP 800-46 REV. 2
+3.
+GUIDE TO ENTERPRISE TELEWORK,
+REMOTE ACCESS, AND BYOD SECURITY
+Remote Access Solution Security
+This section presents recommendations for securing remote access solutions. It focuses on remote access
+server security and server placement. It also discusses authentication, authorization, and access control.
+Recommendations for securing remote access client software are presented in this section, while
+recommendations for telework client device security are presented in Section 4.
+3.1
+Remote Access Server Security
+The security of remote access servers, such as VPN gateways and portal servers, is particularly important
+because they provide a way for external hosts to gain access to internal resources, as well as a secured,
+isolated telework environment for organization-issued, third-party-controlled, and BYOD client devices.
+In addition to permitting unauthorized access to enterprise resources and telework client devices, a
+compromised server could be used to eavesdrop on communications and manipulate them, as well as a
+“jumping off” point for attacking other hosts within the organization. Recommendations for general
+server security are available from NIST SP 800-123, Guide to General Server Security. Remote access
+servers should be kept fully patched, operated using an organization-defined security configuration
+baseline, and managed only from trusted hosts by authorized administrators.
+VPN gateways and portals can run many services and applications, such as firewalls, antimalware
+software, and intrusion detection software. Organizations should carefully consider the security of any
+solutions that involve running a remote access server on the same host as other services and applications.
+Such solutions may offer benefits, such as equipment cost savings, but a compromise of any one of the
+services or applications could permit an attacker to compromise the entire remote access server. Placing
+the remote access server on a separate, dedicated host reduces the likelihood of a remote access server
+compromise and limits its potential impact. Using a separate host may also be advisable if the remote
+access server is likely to place other services and applications at significantly increased risk. An
+organization should also consider using multiple remote access solutions if its remote access users have
+vastly different security needs, such as one group accessing typical low-risk resources and another group
+accessing mission-critical confidential data.
+The security of stored data is another important consideration for remote access server security. For portal
+servers that may temporarily store sensitive user data, wiping such data from the server as soon as it is no
+longer needed can reduce the potential impact of a compromise of the server. The need to wipe sensitive
+data from remote access servers should be determined based on a risk assessment.
+3.2
+Remote Access Server Placement
+Major factors organizations should consider when determining where to place a remote access server
+include the following:
+ Device Performance. Remote access services can be computationally intensive, primarily because of
+encryption and decryption. Providing remote access services from a device that also provides other
+services may put too high of a load on the server during peak usage, causing service disruptions. The
+performance impact caused by encryption and key exchange can be reduced by performing them on
+hardware-based cryptographic accelerator chips. These chips can be located on computer
+motherboards or add-on cards.
+ Traffic Examination. Because the contents of encrypted remote access communications cannot be
+examined by network firewalls, intrusion detection systems, and other network security devices, it is
+generally recommended that the remote access architecture be designed so that an unencrypted form
+13
+
+[PDF page 24]
+NIST SP 800-46 REV. 2
+GUIDE TO ENTERPRISE TELEWORK,
+REMOTE ACCESS, AND BYOD SECURITY
+of the communications can be examined by the appropriate network and/or host-based security
+controls.
+ Traffic Not Protected by the Remote Access Solution. Organizations should carefully consider the
+threats against network traffic not protected by the remote access solution, such as traffic passed
+between a remote access server and internal resources.
+ NAT. The use of NAT can cause operational problems for some remote access solutions. For
+example, any remote access system that requires the teleworker to connect directly to a host inside the
+network, such as a remote desktop system or a VPN with its public endpoint inside the network,
+cannot work with a NAT without special configuration that may or may not work. NATs also prevent
+the use of applications that require addresses not to change (e.g., embed addresses in the application
+content). Protocols and mechanisms that break through NATs to solve particular access problems
+often introduce their own security problems, such as possibly allowing access to different hosts inside
+the NAT at different times. Some newer NAT technologies, particularly those involving IPv6, are not
+yet well understood and their security properties not yet fully analyzed.
+Organizations should carefully consider the placement of their remote access servers. Some remote access
+servers, such as VPN gateways, generally act as intermediaries between telework devices and the
+organization’s internal computing resources. Other hosts providing remote access services, such as direct
+application access and remote desktop access solutions, are true endpoints for remote access
+communications. Both categories of remote access servers are discussed below.
+Remote access servers are usually placed at an organization's network perimeter. Such placement is
+common because the organizational security policies most often apply to the entire network of an
+organization. Even if a particular security policy applies to one sub-network of the organization, most
+remote access servers can restrict access to sub-networks and therefore can be placed at the organization's
+perimeter. In some network layouts, it is better to put a remote access server inside the perimeter, at the
+boundary of a sub-network. The rest of this section describes when such a network layout might be
+appropriate.
+3.2.1
+Intermediate Remote Access Servers
+Intermediate remote access servers connect external hosts to internal resources, so they should usually be
+placed at the network perimeter. The server acts as a single point of entry to the network from the
+perimeter and enforces the telework security policy. If remote access is needed to a particular subnetwork within the organization, there are generally two options: 1) place the remote access server at the
+edge of the sub-network, where the sub-network joins the full network; or 2) place it at the perimeter of
+the full network and use additional mechanisms to restrict the teleworkers to only be able to access the
+specified sub-network. The value of placing the remote access server at the network perimeter versus the
+sub-network perimeter differs for the four types of remote access methods:
+ Tunneling servers usually give administrators sufficient control over the internal resources to which a
+teleworker has access, such that there is little advantage to setting up a tunneling server at the edge of
+a sub-network, as opposed to the network perimeter.
+ Portal servers run the application client software on the servers themselves. Placing them at the
+network perimeter has a similar effect as placing them at the edge of a sub-network because the
+remote access user is only running applications on the portal server, not on servers inside the network.
+ Remote desktop access does not involve remote access servers, so there is no issue with the
+placement of the remote access server.
+14
+
+[PDF page 28]
+NIST SP 800-46 REV. 2
+3.3.3
+GUIDE TO ENTERPRISE TELEWORK,
+REMOTE ACCESS, AND BYOD SECURITY
+Access Control for Network Communications
+A major component of controlling access to network communications and protecting their content is the
+use of cryptography. At a minimum, any sensitive information passing over the Internet, wireless
+networks, and other untrusted networks should have its confidentiality and integrity preserved through
+use of cryptography. Federal agencies are required to use cryptographic algorithms that are NISTapproved and contained in FIPS-validated modules. The FIPS 140 specification, Security Requirements
+for Cryptographic Modules, defines how cryptographic modules are validated. 24 It is important to note
+that for a remote access system to be considered compliant to FIPS 140, both sides of the interaction must
+have passed FIPS 140 validation. Many remote access systems, such as SSL VPNs, support the use of
+remote access client software from other vendors, so there may be two or more distinct validation
+certificates for a particular remote access system.
+Some remote access methods, such as IPsec and SSL VPNs, often inherently include NIST-approved
+mechanisms for encrypting communications and verifying their integrity. Other remote access methods
+may use other NIST-approved cryptographic mechanisms to provide protection. Remote access methods
+that do not offer NIST-approved mechanisms for protecting the confidentiality and integrity of
+communications should have additional NIST-approved protection applied, such as tunneling the remote
+access method’s communications within a VPN or running the communications over TLS. Remote access
+methods that offer both NIST-approved and non-NIST-approved cryptographic mechanisms should
+disable the use of all non-approved cryptographic mechanisms if possible. This is usually achieved
+through configuration of the remote access server.
+Access control for network communications may also involve determining which traffic should be
+protected. Some remote access solutions offer options for this; for example, many VPN clients have a
+feature called split tunneling which, if enabled, will tunnel all communications involving the
+organization’s internal resources through the VPN, thus protecting them, but will exclude all other
+communications from going through the tunnel. Split tunneling increases efficiency for communications
+and reduces load on the remote access solution, but it also prevents the organization from examining
+much of the teleworkers’ network traffic and from protecting the confidentiality and integrity of that
+traffic. Further, using split tunneling could result in a telework device that has two active Internet
+interfaces—for example, a PC connected to Ethernet and a wireless network simultaneously—
+inadvertently becoming a bridge between a trusted and an untrusted network. This presents a significant
+security risk and is a violation of most organizations’ security policies. For teleworkers using VPNs on
+untrusted networks, particularly higher-risk networks such as wireless hotspots, organizations should
+consider disabling split tunneling capabilities so that attackers cannot eavesdrop on any of the
+teleworkers’ network communications.
+For their teleworkers’ home networks or their contractors’, business partners’, and vendors’ networks,
+some organizations provide VPN gateways, firewall appliances, or other security devices that are
+configured to enforce the organization’s security policies. This gives organizations greater control over
+telework security but may also involve significant costs in purchasing, deploying, managing, and
+maintaining the security devices. Also, because most networks used for telework are also used for other
+purposes, the security policies could interfere with other use of the network if not designed properly.
+Another drawback is that the security devices, if stolen by or otherwise acquired by an attacker, could
+grant an attacker easy access to the organization’s systems if the organization’s remote access solution
+authenticates the security device only and not the remote access user. Therefore, when such security
+devices are used, both the device and the user should be authenticated by the organization.
+24
+The current version of FIPS 140 is FIPS 140-2 (http://csrc.nist.gov/publications/fips/fips140-2/fips1402.pdf).
+18
+
+[PDF page 29]
+NIST SP 800-46 REV. 2
+3.3.4
+GUIDE TO ENTERPRISE TELEWORK,
+REMOTE ACCESS, AND BYOD SECURITY
+Access Control for Applications
+Different types of remote access architectures offer different levels of granularity for application access
+control. Tunnels often have a mechanism for an administrator to specify which ports on which hosts the
+teleworker has access to; this can limit access so that only specific applications can be used. Portals, by
+their nature, limit the teleworker to applications run on the portal server. Similarly, direct application
+access limits the teleworker to a specific application on a single server. Remote desktop access can only
+provide access control to applications by combining its policies with the access control restrictions that
+are in place on the internal workstations.
+Putting limits on which applications teleworkers can access does not necessarily prevent teleworkers from
+affecting other resources, because the applications being run may have access to other network resources.
+For example, a web server that the teleworker accesses may cause lookups on database servers, data
+retrieval from file servers, and other actions involving additional servers. Thus, the policy of limiting a
+teleworker to particular applications should be considered in light of what other applications and hosts
+those applications can interact with.
+3.4
+Remote Access Client Software Security
+Another important element of remote access solution security is the security configuration of remote
+access client software. Many remote access clients have security features and settings that can be
+remotely managed by a system administrator. Such management is particularly important for client
+software that has complex security settings. For example, many users have difficulty with manually
+setting IPsec configurations or authentication options for remote desktop access. If the client has remote
+management capabilities, an administrator can view its configuration, reconfigure it, and possibly lock the
+configuration. Locking ensures that security settings are not inadvertently or intentionally altered, which
+could reduce remote access security. However, there is no standardization for remote management
+capabilities or interfaces, and many remote access systems do not have remote management features for
+their client software.
+Organizations should carefully plan how remote access client software security will be maintained and
+managed before selecting and deploying a remote access solution. More broadly, organizations should
+also plan how the telework client devices that they provide to teleworkers will be managed and supported,
+such as a help desk agent remotely accessing a device to perform troubleshooting of operational problems
+reported by a teleworker. If not properly secured, remote management capabilities can be misused by
+attackers to compromise telework client devices and use them to gain access to an organization’s internal
+resources. Therefore, organizations should ensure that remote management is properly secured,
+particularly encrypting network communications and performing mutual authentication of endpoints.
+Organizations should also consider the “thickness” of remote access client software. A remote access
+client is considered thick if it is configured so that the organization has nearly complete control over the
+remote access environment. For example, many VPN clients can be configured to be very thick, such as
+tunneling all network communications from the client device to the organization’s network, using the
+organization’s Domain Name System (DNS) services instead of the local network’s DNS services, and
+hard-coding the IP address of the VPN gateway instead of relying on local name resolution of the DNS
+server’s name.
+However, many VPN clients can also be configured to be thin, which means that the client uses a
+common application already present on the telework device, such as a web browser. With a thin VPN
+client, the organization has considerably less control over the remote access environment as compared to
+a thick client. A thin VPN client might rely on local network services and permit communications not
+19
+
+[PDF page 50]
+NIST SP 800-46 REV. 2
+GUIDE TO ENTERPRISE TELEWORK,
+REMOTE ACCESS, AND BYOD SECURITY
+Appendix C—Glossary
+Selected terms used in the publication are defined below.
+Bring Your Own Device (BYOD): A non-organization-controlled telework client device.
+Client Device: A system used by a remote worker to access an organization’s network and the systems on
+that network.
+Direct Application Access: A high-level remote access architecture that allows teleworkers to access an
+individual application directly, without using remote access software.
+Mobile Device: A small mobile computer such as a smartphone or tablet.
+Personal Computer: A desktop or laptop computer.
+Portal: A high-level remote access architecture that is based on a server that offers teleworkers access to
+one or more applications through a single centralized interface.
+Remote Access: The ability for an organization’s users to access its non-public computing resources from
+external locations other than the organization’s facilities.
+Remote Desktop Access: A high-level remote access architecture that gives a teleworker the ability to
+remotely control a particular desktop computer at the organization, most often the user’s own computer at
+the organization’s office, from a telework client device.
+Session Locking: A feature that permits a user to lock a session upon demand or locks the session after it
+has been idle for a preset period of time.
+Split Tunneling: A VPN client feature that tunnels all communications involving the organization’s
+internal resources through the VPN, thus protecting them, and excludes all other communications from
+going through the tunnel.
+Telecommuting: See Telework.
+Telework: The ability for an organization’s employees, contractors, business partners, vendors, and other
+users to perform work from locations other than the organization’s facilities.
+Telework Client Device: A PC or mobile device used by a teleworker for performing telework.
+Tunneling: A high-level remote access architecture that provides a secure tunnel between a telework
+client device and a tunneling server through which application traffic may pass.
+Virtual Private Network (VPN): A virtual network, built on top of existing physical networks, that
+provides a secure communications tunnel for data and other information transmitted between networks.
+40

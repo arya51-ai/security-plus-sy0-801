@@ -1,0 +1,17 @@
+Title: RFC 8952: Captive Portal Architecture
+URL: https://www.rfc-editor.org/rfc/rfc8952.txt
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E3] Captive Portal A network that limits the communication of attached devices to restricted hosts until the user has satisfied Captive Portal Conditions, after which access is permitted to a wider set of hosts (typically the Internet).
+
+[E4] Captive Portal Conditions Site-specific requirements that a user or device must satisfy in order to gain access to the wider network.
+
+[E5] User Portal The web server providing a user interface for assisting the user in satisfying the conditions to escape captivity.
+
+[E7] This document only considers devices with web browsers, with web applications being the means of satisfying Captive Portal Conditions. An example of such User Equipment is a smart phone.
+
+[E10] The Enforcement Device component restricts the network access of User Equipment according to the site-specific policy. Typically, User Equipment is permitted access to a small number of services (according to the policies of the network provider) and is denied general network access until it satisfies the Captive Portal Conditions.
+
+[E11] * Allows traffic to pass for User Equipment that is permitted to use the network and has satisfied the Captive Portal Conditions.
+
+[E12] * Blocks (discards) traffic according to the site-specific policy for User Equipment that has not yet satisfied the Captive Portal Conditions.

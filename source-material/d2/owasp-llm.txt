@@ -1,0 +1,4 @@
+Title: LLM01:2025 Prompt Injection - OWASP Gen AI Security Project
+URL: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
+
+While prompt injection and jailbreaking are related concepts in LLM security, they are often used interchangeably. Prompt injection involves manipulating model responses through specific inputs to alter its behavior, which can include bypassing safety measures. Jailbreaking is a form of prompt injection where the attacker provides inputs that cause the model to disregard its safety protocols entirely. Developers can build safeguards into system prompts and input handling to help mitigate prompt injection attacks, but effective prevention of jailbreaking requires ongoing updates to the model’s training and safety mechanisms.

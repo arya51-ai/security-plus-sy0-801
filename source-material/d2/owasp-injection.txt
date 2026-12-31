@@ -1,0 +1,14 @@
+Title: SQL Injection Prevention - OWASP Cheat Sheet Series
+URL: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
+
+Primary Defenses Parameterized Queries
+
+Hardening Least Privilege Minimizing Application and OS Privileges
+
+use parameterized queries for dynamic data values;
+
+parameterized queries when including dynamic data in SQL requests;
+
+Do not manually escape untrusted values to construct SQL queries. Use parameterized queries instead.
+
+Resolution: define the SQL structure separately from its data values, then bind those values through the database API:

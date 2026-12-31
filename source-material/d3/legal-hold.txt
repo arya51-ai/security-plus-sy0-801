@@ -1,0 +1,10 @@
+Title: Rule 37. Failure to Make Disclosures or to Cooperate in Discovery; Sanctions | Federal Rules of Civil Procedure | US Law | LII / Legal Information Institute
+URL: https://www.law.cornell.edu/rules/frcp/rule_37
+
+Rule 37. Failure to Make Disclosures or to Cooperate in Discovery; Sanctions
+
+(e) Failure to Preserve Electronically Stored Information. If electronically stored information that should have been preserved in the anticipation or conduct of litigation is lost because a party failed to take reasonable steps to preserve it, and it cannot be restored or replaced through additional discovery, the court:
+
+Notes
+
+Changes Made after Publication and Comment. The published rule barred sanctions only if the party who lost electronically stored information took reasonable steps to preserve the information after it knew or should have known the information was discoverable in the action. A footnote invited comment on an alternative standard that barred sanctions unless the party recklessly or intentionally failed to preserve the information. The present proposal establishes an intermediate standard, protecting against sanctions if the information was lost in the "good faith" operation of an electronic information system. The present proposal carries forward a related element that was a central part of the published proposal—the information must have been lost in the system's "routine operation." The change to a good-faith test made it possible to eliminate the reference to information "discoverable in the action," removing a potential source of confusion as to the duty to preserve information on sources that are identified as not reasonably accessible under Rule 26(b)(2)(B).

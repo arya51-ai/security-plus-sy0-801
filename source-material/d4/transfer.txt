@@ -1,0 +1,5 @@
+Title: NIST Glossary: Chain of Custody
+URL: https://csrc.nist.gov/glossary/term/chain_of_custody
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] A process that tracks the movement of evidence through its collection, safeguarding, and analysis lifecycle by documenting each person who handled the evidence, the date/time it was collected or transferred, and the purpose for the transfer. Sources: NIST SP 800-72 under Chain of Custody A process that tracks the movement of evidence through its collection, safeguarding, and analysis lifecycle by documenting each person who handled the evidence, the date/time it was collected or transferred, and the purpose for any transfers. Sources: NIST SP 800-101 Rev. 1 under Chain of Custody

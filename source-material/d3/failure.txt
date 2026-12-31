@@ -1,0 +1,9 @@
+Title: Fail-open & Fail-close explanation - Cisco Community
+URL: https://community.cisco.com/t5/security-knowledge-base/fail-open-amp-fail-close-explanation/tac-p/5357581/highlight/true
+
+"Fail-open" and "fail-close" are terms often used in network security and system design to describe how a system behaves in the event of a failure.
+
+1. Fail-Open: In a fail-open scenario, if a system or device fails, it automatically opens or allows access. This is usually used in systems where availability is prioritized over security. For instance, in a firewall setting, if the firewall fails, all network traffic would be allowed through.
+2. Fail-Close Aka Fail-secure: Conversely, in a fail-close scenario, if a system or device fails, it automatically closes or denies access. This is used in systems where security is prioritized over availability. Going back to the firewall example, if the firewall fails, all network traffic would be blocked.
+
+In essence, the choice between fail-open and fail-close will depend on whether the system values availability or security more in the event of a failure.

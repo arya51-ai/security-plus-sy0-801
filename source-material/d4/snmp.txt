@@ -1,0 +1,23 @@
+Title: IETF RFC 3411: SNMP Management Framework
+URL: https://www.rfc-editor.org/rfc/rfc3411.txt
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] An Architecture for Describing Simple Network Management Protocol (SNMP) Management Frameworks
+
+[E2] This document describes an architecture for describing Simple Network Management Protocol (SNMP) Management Frameworks. The architecture is designed to be modular to allow the evolution of the SNMP protocol standards over time. The major portions of the architecture are an SNMP engine containing a Message Processing Subsystem, a Security Subsystem and an Access Control Subsystem, and possibly multiple SNMP applications which provide specific functional processing of management data. This document obsoletes RFC 2571.
+
+[E3] Section 5 defines a collection of managed objects used to instrument SNMP entities within this architecture.
+
+[E4] One such coexistence document is [RFC2576], "Coexistence between Version 1, Version 2, and Version 3 of the Internet-Standard Network Management Framework".
+
+[E5] During processing, it may be required to control access to managed objects for operations.
+
+[E6] An Access Control Model defines mechanisms to determine whether access to a managed object should be allowed. An Access Control Model may define a MIB module used during processing and to allow the remote configuration of access control policies.
+
+[E7] Management information is viewed as a collection of managed objects, residing in a virtual information store, termed the Management Information Base (MIB). Collections of related objects are defined in MIB modules.
+
+[E8] MIB documents describe collections of managed objects which instrument some aspect of a managed node.
+
+[E9] An SNMP MIB document may define a collection of managed objects which instrument the SNMP protocol itself. In addition, MIB modules may be defined within the documents which describe portions of the SNMP architecture, such as the documents for Message processing Models, Security Models, etc. for the purpose of instrumenting those Models, and for the purpose of allowing their remote configuration.
+
+[E10] SNMP version 1 (SNMPv1), is the original Internet-Standard Network Management Framework, as described in RFCs 1155, 1157, and 1212.

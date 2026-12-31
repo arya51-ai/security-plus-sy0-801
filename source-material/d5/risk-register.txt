@@ -1,0 +1,146 @@
+NIST IR 8286Ar1: Identifying and Estimating Cybersecurity Risk for Enterprise Risk Management
+https://nvlpubs.nist.gov/nistpubs/ir/2025/NIST.IR.8286Ar1.pdf
+
+[PDF page 34]
+NIST IR 8286Ar1                                                                                                  Identifying and Estimating
+December 2025                                                                                                   Cybersecurity Risk for ERM
+•     Determination of KRIs and KPIs that will support the management and monitoring of the
+extent to which risk response remains within acceptable levels
+Through the processes described above, senior leaders express risk limits and expectations as
+risk appetite statements. That risk appetite is then interpreted through risk tolerance and
+applied at the system level. The subsections below describe how feedback is provided using the
+risk register to identify and document risk, analysis, and results.
+Risk Identiﬁcation
+This section describes notional methods for identifying and documenting sources and their
+potential consequences (recorded in the Risk Description column of the CSRR, as shown by the
+dashed border in Fig. 7.)15 The CSRR provides a concise synopsis of identiﬁed risks,
+supplemented by additional detail as recorded in the RDR. A notional example of an RDR is
+provided in Appendix B. 16
+Parts A, B, C, and D
+(described below)
+Fig. 7. CSRR highlighting risk description column
+Risk identiﬁcation represents a critical activity for determining the uncertainty that can impact
+mission objectives. IR 8286A primarily focuses on negative risks (i.e., threats and vulnerabilities
+that lead to harmful consequences), but positive risks represent a signiﬁcant opportunity and
+should be documented and reviewed as well. Consideration and details regarding positive risks
+are described in Section 3 of IR 8286. Through the activities in the following sections, risk
+15
+The CSRR template is available in the Open Risk Register Format (ORRF) format, an automated JavaScript Object Notation (JSON) for
+organizations maintaining automated applications that provide detailed tracking and reporting. The CSRR template is also available in comma-
+separated value (CSV) format at the same link.
+16
+The focus of the IR 8286 series is populating and communicating the risk register; however, many of the activities (such as those described in
+Sec. 2.2) will generate supporting risk data that should be recorded in an RDR and be readily available should the additional detail be required
+about a risk register entry.
+23
+
+[PDF page 36]
+NIST IR 8286Ar1                                                               Identifying and Estimating
+December 2025                                                                Cybersecurity Risk for ERM
+Enterprises that are just beginning to integrate the cybersecurity risk register results into
+broader ERM activities will beneﬁt from focusing on an initial and limited number of top risks.
+Those creating a risk management program for the ﬁrst time should not wait until the risk
+register is completed before addressing extraordinary issues. However, over time, the risk
+register should become the ordinary means of communicating risk information.
+2.2.1. Inventory and Valuation of Assets
+The ﬁrst prerequisite for risk identiﬁcation is the determination of enterprise assets that could
+be aﬀected by risk (part A in Fig. 8). Assets are not limited to technology; they include any
+resource that helps to achieve mission objectives (e.g., people, facilities, critical data,
+intellectual property, and services). For assets that record or store or process data, the relevant
+data types (e.g., contractual, business sensitive, student records, intellectual property, privacy-
+related) have a signiﬁcant bearing on the valuation of an asset and subsequent risk analysis.
+Enterprises may beneﬁt from applying a comprehensive method to inventory and monitor
+enterprise assets, such as the use of a conﬁguration management database (CMDB) or an
+information technology asset management (ITAM) system. These management tools help to
+record and track the extent to which various assets contribute to the enterprise’s mission. They
+can also help track enterprise resources throughout their own life cycle. For example, as the use
+of mobile devices (including personal devices) expands, there are commercial products that can
+help maintain inventory to support ongoing risk identiﬁcation, analysis, and monitoring.
+2.2.1.1. Business Impact Analysis
+Risk managers can beneﬁt by using a business impact analysis (BIA) (sometimes called a
+business impact assessment) process to consistently identify, evaluate, record, and monitor the
+criticality and sensitivity of enterprise assets. The BIA categorization can, in turn, inform the
+establishment of risk tolerance levels. At a system level, assets identiﬁed in the BIA activities can
+inform the CSRM process. IR 8286D provides more detail on the BIA and its integration with
+CSRM and ERM.
+A BIA can help document many aspects of the value of an asset that may extend well beyond
+replacement costs. For example, while one can calculate the direct cost of research and
+development underlying a new product oﬀering, the long-term losses of the potential theft of
+that intellectual property could have more far-reaching impacts, including future revenue, share
+prices, enterprise reputation, and competitive advantage. That is among the reasons why it is
+beneﬁcial to gain the guidance of senior leadership regarding the determination of assets that
+are critical or sensitive. The relative importance of each enterprise asset will be a necessary
+25
+
+[PDF page 54]
+NIST IR 8286Ar1                                                                          Identifying and Estimating
+December 2025                                                                           Cybersecurity Risk for ERM
+temporal factors may be valuable for stakeholders’ understanding and reporting of risks. For
+example, senior leaders may wish to see the impact of a risk expressed as the loss for each
+occurrence (the single loss expectancy, or SLE), or they might prefer to see the total loss for that
+risk over an annual period (the annualized loss expectancy, or ALE). Consistent documentation
+of impact frequency is also important for supporting the integration and aggregation of risk
+registers.
+As with other risk components, impact considerations may be either qualitative or quantitative,
+as illustrated by the examples in Table 8.
+Table 8. Example negative and positive impact scenarios
+Description of negative   A software ﬂaw results in a signiﬁcant issue with the integrity of enterprise ﬁnancial
+consequences              systems, necessitating a major outage and extended rework to validate existing
+(qualitative)             records and verify proper operation.
+Description of negative   A ransomware attack has performed unauthorized encryption of 112,000 patient
+consequences              records. Remediation and repair of the aﬀected health information system are likely
+(quantitative)            to disrupt operations for 48 hours, resulting in a $1.14 million primary loss.
+Description of positive   New machine learning technology would signiﬁcantly increase the throughput of the
+impact (qualitative)      enterprise research team and could lead to expansion into new marketing areas.
+Description of positive   The addition of high-availability services for the enterprise web server will improve
+impact (quantitative)     availability from 93.4 % to 99.1 % over the next year and will also improve market
+share by 3 % due to improved customer satisfaction and resulting reviews.
+2.2.5. Recording Identiﬁed Risks
+Using the four elements described in earlier subsections (i.e., key assets, threats, vulnerabilities,
+and impacts), practitioners can complete the risk description column in the risk register. As
+previously stated, the CSRR provides a brief synopsis of each identiﬁed risk and the RDR
+provides for recording and managing many of the speciﬁc details developed above.
+43
+
+[PDF page 77]
+NIST IR 8286Ar1                                                                              Identifying and Estimating
+December 2025                                                                               Cybersecurity Risk for ERM
+Appendix B. Notional Example of a Risk Detail Record (RDR)
+NIST IR 8286 recommends use of a risk detail record, or RDR. As shown in the following notional
+example, an RDR may help provide information regarding each risk, relevant stakeholders, date
+and schedule considerations, and planned activities. JSON-based digital expressions of the CSRR
+and RDR notional template, with examples, are available from the NIST Computer Security
+Resource Center.
+Table 10. Notional risk detail record
+Notional Risk Detail Record
+Risk ID Number(s)
+System Aﬀected:
+Organization or business unit:
+Risk Scenario Description
+Asset(s) Aﬀected
+Threat Source(s) / Actor(s)
+(with intent? with motivation?)
+Threat Vector(s)
+Threat Event(s)
+Vulnerability / Predisposing
+Conditions
+Primary Adverse Impact (be sure to
+reconcile impact vs consequences)
+Secondary Adverse Impact(s)
+Other scenario details
+Risk Category
+Current Risk Analysis
+Likelihood before controls (%):              Impact before controls ($):         Exposure Rating before controls
+($):
+Planned Residual Risk Response               Select all that apply: □ Accept □ Avoid □ Transfer □ Mitigate
+Planned Risk Response Description
+Resource Requirements for Planned
+Risk Response
+Planned Response Cost ($)
+Likelihood after controls will be (%):       Impact ($):                         Expected Exposure Rating ($):
+Residual Risk Response as                    Actual Response Cost ($):
+Implemented
+After controls are in place, measured        Impact ($):                         Final Exposure Rating ($):
+Likelihood is (%):
+Risk owner / point of contact
+66

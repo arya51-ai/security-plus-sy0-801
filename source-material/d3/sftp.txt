@@ -1,0 +1,28 @@
+Title: What is AWS Transfer Family? - AWS Transfer Family
+URL: https://docs.aws.amazon.com/transfer/latest/userguide/what-is-aws-transfer-family.html
+
+What is AWS Transfer Family?
+
+AWS Transfer Family is a secure transfer service that enables you to transfer files into and out of AWS storage services. Transfer Family is part of the AWS Cloud platform. AWS Transfer Family offers fully managed support for the transfer of files over SFTP, AS2, FTPS, FTP, and web browser-based transfers directly into and out of AWS storage services. You can seamlessly migrate, automate, and monitor your file transfer workflows by maintaining existing client-side configurations for authentication, access, and firewalls—so nothing changes for your customers, partners, and internal teams, or their applications. See Getting started with AWS to learn more and to start building cloud applications with Amazon Web Services.
+
+Secure File Transfer Protocol (SFTP): version 3 The official IETF document is here: SSH File Transfer Protocol draft-ietf-secsh-filexfer-02.txt.
+
+File Transfer Protocol Secure (FTPS)
+
+For FTP and FTPS data connections, the port range that Transfer Family uses to establish the data channel is 8192–8200.
+
+How AWS Transfer Family works
+
+AWS Transfer Family supports up to 3 Availability Zones and is backed by an auto scaling, redundant fleet for your connection and transfer requests. For an example on how to build for higher redundancy and minimize network latency by using Latency-based routing, see the blog post Minimize network latency with your AWS transfer for SFTP servers.
+
+Build a file transfer solution that leverages AWS Transfer Family for managed SFTP/FTPS endpoints and Amazon Cognito and DynamoDB for user management. You can view the details for this workshop here.
+
+Blog posts relevant for Transfer Family
+
+Architecting secure and compliant managed file transfers with AWS Transfer Family SFTP connectors and PGP encryption
+
+Minimize network latency with your AWS transfer for SFTP servers
+
+Lift and Shift migration of SFTP servers to AWS
+
+Simplify your AWS SFTP Structure with chroot and logical directories

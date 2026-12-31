@@ -1,0 +1,49 @@
+Title: RFC 4949 — Internet Security Glossary, Version 2
+URL: https://www.rfc-editor.org/rfc/rfc4949.txt
+Selected glossary entries (some shortened; spacing normalized).
+
+$ hardware
+(I) The material physical components of an information system. (See: firmware, software.)
+
+$ software
+(I) Computer programs (which are stored in and executed by computer hardware) and associated data (which also is stored in the hardware) that may be dynamically written or modified during execution. (Compare: firmware.)
+
+$ application program
+(I) A computer program that performs a specific function directly for a user (as opposed to a program that is part of a computer operating system and exists to perform functions in support of application programs).
+
+$ data
+(I) Information in a specific representation, usually as a sequence of symbols that have meaning.
+
+$ login
+1a. (I) An act by which a system entity establishes a session in which the entity can use system resources. (See: principal, session.)
+1b. (I) An act by which a system user has its identity authenticated by the system. (See: principal, session.)
+
+$ computer network
+(I) A collection of host computers together with the subnetwork or internetwork through which they can exchange data.
+
+$ protocol
+1a. (I) A set of rules (i.e., formats and procedures) to implement and control some type of association (e.g., communication) between systems. Example: Internet Protocol.
+
+$ IP address
+(I) A computer's internetwork address that is assigned for use by IP and other protocols.
+Tutorial: An IP version 4 address (RFC 791) has four 8-bit parts and is written as a series of four decimal numbers separated by periods.
+
+$ router
+1a. (I) /IP/ A networked computer that forwards IP packets that are not addressed to the computer itself. (Compare: host.)
+1b. (I) /IPS/ A gateway that operates in the IPS Internet Layer to connect two or more subnetworks.
+
+$ client
+(I) A system entity that requests and uses a service provided by another system entity, called a "server". (See: server.)
+
+$ server
+(I) A system entity that provides a service in response to requests from other system entities called clients.
+
+$ authentication
+(I) The process of verifying a claim that a system entity or system resource has a certain attribute value.
+
+$ authorization
+1a. (I) An approval that is granted to a system entity to access a system resource. (Compare: permission, privilege.)
+
+$ access control
+1. (I) Protection of system resources against unauthorized access.
+2. (I) A process by which use of system resources is regulated according to a security policy and is permitted only by authorized entities (users, programs, processes, or other systems) according to that policy.

@@ -1,0 +1,20 @@
+Title: What Is multicloud? Definition and benefits | Google Cloud
+URL: https://cloud.google.com/learn/what-is-multicloud
+
+What is multicloud?
+
+Multicloud is when an organization uses cloud computing services from at least two cloud providers to run their applications. Instead of using a singlecloud stack, multicloud environments typically include a combination of two or more public clouds, two or more private clouds, or some combination of both. By having the freedom to create a strategy that utilizes multiple vendors, you can pick and choose the capabilities that best suit your specific business needs and minimize vendor lock-in.
+
+Increasingly, organizations are adopting multicloud strategies and multicloud solutions to allow them to run applications where they need them without adding complexity.
+
+Multicloud solutions, built on top of open source technologies like Kubernetes, provide the flexibility and portability to migrate, build, and optimize applications across multiple clouds and computing environments.
+
+Multicloud management
+
+The more cloud providers you use, the more complex the task of managing your environments becomes. Most public cloud vendors not only have different features, but also have varying tools, SLAs, and APIs for managing cloud services. While it’s possible to manage each environment separately, most IT teams lack the time and resources. Multicloud management capabilities should be built directly into the products and solutions of your cloud provider, allowing you to gain visibility across all your cloud environments, track costs and usage, implement consistent security controls and policies, and migrate workloads to increase availability.
+
+Multicloud architecture and networking
+
+Setting up a multicloud environment requires a clear plan for how your systems fit together. Your multicloud architecture defines how you organize workloads across different cloud providers.
+
+To achieve this, you need strong multicloud connectivity. This involves building secure, fast paths between your cloud providers and your on-premises systems. Reliable connectivity ensures your data moves quickly, your applications run without interruptions, and your users have a good experience.

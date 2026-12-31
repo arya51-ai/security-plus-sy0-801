@@ -1,0 +1,6 @@
+Title: RFC 2131 — Dynamic Host Configuration Protocol
+URL: https://www.rfc-editor.org/rfc/rfc2131.txt
+Selected excerpt (spacing normalized).
+
+[1. Introduction]
+DHCP supports three mechanisms for IP address allocation. In "automatic allocation", DHCP assigns a permanent IP address to a client. In "dynamic allocation", DHCP assigns an IP address to a client for a limited period of time (or until the client explicitly relinquishes the address). In "manual allocation", a client's IP address is assigned by the network administrator, and DHCP is used simply to convey the assigned address to the client. A particular network will use one or more of these mechanisms, depending on the policies of the network administrator.

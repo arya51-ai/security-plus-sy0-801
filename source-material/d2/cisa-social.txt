@@ -1,0 +1,6 @@
+Title: Know how to spot phishing | CISA
+URL: https://www.cisa.gov/secure-our-world/recognize-and-report-phishing
+
+Urgent or emotionally appealing language, especially messages that claim dire consequences for not responding immediately
+
+If you suspect phishing, resist the temptation to click on links or attachments that seem too good to be true and may be trying to access your personal information. Instead, report the phish to protect yourself and others. Typically, you’ll find options to report near the person’s email address or username. You can also report via the “report spam” button in the toolbar or settings.

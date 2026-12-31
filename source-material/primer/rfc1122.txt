@@ -1,0 +1,10 @@
+Title: RFC 1122 — Requirements for Internet Hosts — Communication Layers
+URL: https://www.rfc-editor.org/rfc/rfc1122.txt
+Selected excerpts (spacing normalized).
+
+[1.3.3 Terminology]
+Physical network interface
+This is a physical interface to a connected network and has a (possibly unique) link-layer address. Multiple physical network interfaces on a single host may share the same link-layer address, but the address must be unique for different hosts on the same physical network.
+
+[3.3.1 Routing Outbound Datagrams]
+The IP layer chooses the correct next hop for each datagram it sends. If the destination is on a connected network, the datagram is sent directly to the destination host; otherwise, it has to be routed to a gateway on a connected network.

@@ -1,0 +1,17 @@
+Title: AZ School District Disaster Recovery Plan - Generic
+URL: https://www.azed.gov/sites/default/files/2023/04/AZ%20School%20District%20Disaster%20Recovery%20Plan%20-%20Generic.pdf
+
+# Testing The Disaster Recovery Plan
+
+* School District IT is committed to ensuring that this DRP is functional. The DRP is evaluated and revised in order to ensure the viability of the recovery plan. Testing the recovery plan can be done using a number of methodologies:
+
+1) **Walkthroughs**- Team members verbally go through the specific steps as documented in the plan to confirm
+effectiveness, identify gaps, bottlenecks or other weaknesses. This test provides the opportunity to review a plan with a larger subset of people, allowing the DRP project manager to draw upon a correspondingly increased pool of knowledge and experiences. Staff should be familiar with procedures, equipment, and offsite facilities (if required).
+
+2) **Desktop Simulation -** A disaster is simulated so normal operations will not be interrupted. Hardware, software, personnel, communications, procedures, supplies and forms, documentation, transportation, utilities, and alternate site processing may be evaluated through this process.
+
+3) **Parallel Testing**- A parallel test can be performed in conjunction with the checklist test or simulation test. Under this scenario, historical transactions, such as the prior business day's transactions are processed against preceding day's backup files at the contingency processing site or hot site. All reports produced at the alternate site for the current business date should agree with those reports produced at the alternate processing site.
+
+4) **Full-Interruption Testing**- A full-interruption test activates the total DRP. The test is likely to be costly and could disrupt normal operations, and therefore should be approached with caution. The importance of due diligence with respect to previous DRP phases cannot be overstated.
+
+Results from the different methodologies are documented and used to make changes to the Disaster Recovery Plan when appropriate.

@@ -1,0 +1,11 @@
+Title: FIDO Alliance: Passkeys
+URL: https://fidoalliance.org/passkeys/
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E2] Passkeys pave the path to passwordless authentication, moving away from passwords responsible for 80% of breaches today. A passkey is an authentication credential based on FIDO standards, that can be stored on your phone or computer, or in a hardware security key allowing a user to sign in to apps and websites with the same process that they use to unlock their device (biometrics, PIN, or pattern). Passkeys are FIDO cryptographic credentials that are tied to a user’s account on a website or application. With passkeys, users no longer need to enter usernames and passwords or additional factors. Instead, a user approves a sign-in with the same process they use to unlock their device (for example, biometrics, PIN, or pattern).
+
+[E4] Note: FIDO2 is an open authentication standard that was developed by the FIDO Alliance. Passkeys are built on FIDO2 specifications. If you are looking for more information about FIDO2, refer to the Users Authentication Specifications Overview for more information.
+
+[E8] FIDO standards use standard public key cryptography techniques to provide phishing-resistant authentication
+
+[E9] Unlike passwords, passkeys are always strong and phishing-resistant

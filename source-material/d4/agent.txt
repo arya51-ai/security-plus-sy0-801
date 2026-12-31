@@ -1,0 +1,27 @@
+Title: Microsoft Learn: What is an agent in Microsoft Copilot Studio?
+URL: https://learn.microsoft.com/en-us/microsoft-copilot-studio/fundamentals-what-is-copilot-studio
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] Microsoft Copilot Studio is a graphical, low-code studio for building and managing AI-powered agents and workflows. Build agents and workflows, connect them to your organization's data and systems, and publish them to the channels where your users already work.
+
+[E2] Copilot Studio brings agent and workflow creation and management into a single studio, so you can design a complete business solution and let those pieces work together, without switching tools. Because it's low-code, you can build capable solutions without an extensive technical background, while still giving professional makers the depth they need. Connect to other data sources through prebuilt or custom connectors to create and coordinate sophisticated logic across your solution.
+
+[E3] Copilot Studio supports several building blocks. Use them on their own, or combine them to automate an end-to-end business process. They can also collaborate. For example, a workflow can call an agent to complete a step.
+
+[E4] An agent is an AI assistant that handles conversations and completes tasks. It follows the instructions you give it, draws on the knowledge sources you connect, and uses tools to take action, reasoning through a request and deciding the best next step based on its instructions and context. Agents can work with employees and customers in multiple languages across Microsoft Teams, Microsoft Copilot, websites, mobile apps, and other channels.
+
+[E5] You can create an agent by describing it in plain language, then test it before you publish. Some agents can be given their own account so they can work proactively on tasks and take part in shared business processes, such as onboarding a new employee or coordinating a recurring meeting.
+
+[E6] A workflow is an automation you build with a drag-and-drop designer. Describe the automation you want, and Copilot Studio helps generate, configure, and validate it end to end. Each step can reason and act, combining agents, tools, and logic in a single flow, so you get the predictability of automation with the flexibility of AI. Workflows include built-in testing and human-in-the-loop controls for enterprise-ready automation.
+
+[E7] Agent flows are the established flow format in Copilot Studio, with an authoring experience similar to Power Automate but native to Copilot Studio. Run them as standalone automations, or attach one to an agent as a tool that returns results to the agent. Agent flows can run prompts, call agents, and include human review steps.
+
+[E8] Whatever you build runs on a harness: the engine that carries out the work behind the scenes. Your choice of harness affects how your agent or workflow reasons, how complex a task it can take on, what it can do out of the box, and how it's billed. Copilot Studio offers the following harnesses:
+
+[E9] The Customer Conversation harness for agents that answer questions and resolve issues for customers over voice and chat.
+
+[E10] The standard harness for rule-based agents and structured, repeatable conversations.
+
+[E11] You don't have to start from a blank canvas. Describe the business goal you want to achieve, and Copilot Studio determines the right combination of agents and workflows to solve it. Refine the result through follow-up questions and edits in the same conversation, and create more than one asset in a single session, without choosing upfront or moving between designers.
+
+[E12] Agents and workflows determine how to respond based on the harness they run on.

@@ -1,0 +1,252 @@
+{
+  "authentication-authorization-accounting": [
+    ["What does authentication establish when you sign in?", "It checks that you control the authenticators linked to the identity you claim."],
+    ["How do authorization and accounting differ?", "Authorization decides what you may do. Accounting records what you did and when."],
+    ["A clerk signs in and reads orders but cannot issue approved refunds. Which part of AAA needs review?", "Authorization. Compare the clerk's assigned permissions with the refund permission required for the job."]
+  ],
+  "certificates": [
+    ["What does a website certificate connect to a public key?", "One or more website names. The issuing certificate authority signs that binding."],
+    ["How does a certificate revocation list differ from an OCSP response?", "A revocation list names revoked certificates. An Online Certificate Status Protocol response reports the status of a particular certificate."],
+    ["A certificate covers *.example.org only. Does it cover mail.example.org and staff.mail.example.org?", "Only mail.example.org. The wildcard matches one label, so the deeper name needs separate coverage."]
+  ],
+  "change-management": [
+    ["Why analyze the impact of a change before approving it?", "To identify affected services, dependencies, users and downtime so the approver can weigh the risks."],
+    ["How does backing out differ from failing forward?", "Backing out restores the previous state. Failing forward applies a corrective change to reach a working new state."],
+    ["An approved restart would interrupt payroll processing. What should the change owner do before proceeding?", "Coordinate a safe maintenance window with payroll, update the change record and obtain any required approval for the revised schedule."]
+  ],
+  "cia-triad": [
+    ["Which three goals make up the CIA triad?", "Confidentiality limits disclosure, integrity protects against improper changes, and availability keeps information accessible when needed."],
+    ["How does an unauthorized reader differ from an unauthorized editor in CIA terms?", "Reading private data violates confidentiality. Changing the data without permission violates integrity, even if nobody else sees it."],
+    ["Payroll records are accurate and private, but staff cannot open them before payday. Which goal failed?", "Availability. Authorized staff needed timely access and did not have it."]
+  ],
+  "defense-in-depth": [
+    ["Why use several layers of security?", "If one control fails, another can still prevent harm, detect the problem or help restore service."],
+    ["How does defense in depth differ from duplicating one control?", "Different layers address different failure modes. Identical copies can improve uptime but may share the same weakness."],
+    ["A mail filter misses a harmful attachment. Which second layer could keep it from running on a laptop?", "Endpoint application control can restrict execution to approved software, independently of the mail filter."]
+  ],
+  "encryption": [
+    ["What does encryption protect when a file is stored?", "It protects confidentiality by making the contents unreadable without the appropriate decryption key."],
+    ["How do symmetric and asymmetric encryption differ?", "Symmetric encryption uses a shared secret key. Asymmetric encryption uses a public key for encryption and its paired private key for decryption."],
+    ["A laptop has full disk encryption. What also protects a report while it uploads to a website?", "Use HTTPS with Transport Layer Security (TLS). Disk encryption protects stored data, while TLS protects the connection."]
+  ],
+  "hashing": [
+    ["What is a file hash?", "A short digital fingerprint calculated from the file's contents. A different hash with the same algorithm indicates different contents."],
+    ["How is a hash different from encrypted data?", "A hash is a one-way digest for comparison. Encrypted data is designed to be recovered with the right key."],
+    ["A download matches a checksum on an unverified mirror. What would give stronger evidence of its origin?", "Verify the publisher's signature on the checksum list using a trusted publisher key, then compare the file's hash with the authenticated value."]
+  ],
+  "non-repudiation-and-digital-signatures": [
+    ["What does non-repudiation mean for a signed approval?", "It provides evidence linking the approval to its signer if the signer later denies making it."],
+    ["What evidence does a digital signature add beyond a plain hash?", "A hash supports a content comparison. A valid signature also links the content to a signing key whose owner can be verified."],
+    ["A signed job offer includes a private salary. What protection is still needed before sending it?", "Encrypt it for the intended recipient. The signature supports authenticity and integrity but leaves the salary readable."]
+  ],
+  "obfuscation-and-crypto-tools": [
+    ["What is the purpose of obfuscation?", "It makes information harder to understand at a glance without necessarily making it confidential."],
+    ["How does steganography differ from encryption?", "Steganography conceals the existence of a message. Encryption protects its contents even when the message is visible."],
+    ["A certificate authority needs protected hardware to store signing keys and perform signing operations. Which tool fits?", "A hardware security module (HSM). It can perform signing inside the device while keeping private keys protected."]
+  ],
+  "public-key-infrastructure": [
+    ["Why does an organization use public key infrastructure (PKI)?", "PKI manages certificates and keys so people and systems can verify which public key belongs to which identity."],
+    ["Which key in a pair can be shared, and which must stay protected?", "The public key can be distributed. The private key must remain under authorized control."],
+    ["A departing employee encrypted company archives. What advance arrangement could allow authorized recovery?", "Key escrow. An approved custodian holds recovery material under a policy that controls and records its release."]
+  ],
+  "security-controls": [
+    ["What is a security control?", "A safeguard that reduces risk, such as a locked door, a required approval or software that blocks unsafe activity."],
+    ["How does a control's category differ from its type?", "Category describes how the safeguard is implemented. Type describes its purpose. A door lock is physical and preventive."],
+    ["A required electronic entry system is unavailable. An approved guard checks every entry instead. What role does the guard fill?", "A compensating control. The guard provides alternative protection while the required control is unavailable."]
+  ],
+  "zero-trust-and-least-privilege": [
+    ["Why doesn't being on the office network automatically grant access under Zero Trust?", "Location alone cannot establish trust. Each access decision considers the identity, device, requested resource and relevant conditions."],
+    ["How does least privilege differ from Zero Trust?", "Least privilege limits permissions to what the task requires. Zero Trust requires an explicit access decision without assuming trust from location."],
+    ["A technician needs to read logs for one afternoon. What access best fits least privilege?", "Grant read-only access to the relevant logs for that afternoon, with automatic expiration and no unrelated administrator rights."]
+  ],
+  "ai-threats-and-vulnerabilities": [
+    ["What is an AI hallucination?", "A plausible but false or unsupported output, such as a citation to a policy that does not exist."],
+    ["How does bias differ from poor explainability in an AI decision?", "Bias produces systematic differences in outcomes. Poor explainability makes it difficult to understand why the system reached a decision."],
+    ["A benefits assistant asks for medical records in an unapproved chat. What should the employee do?", "Keep the records out of the chat. Use the approved benefits channel and report the unexpected request through the privacy process."]
+  ],
+  "application-attacks": [
+    ["Why must an application check permissions even after a successful sign-in?", "Sign-in establishes identity. The application must still decide whether that person may perform this action on this record."],
+    ["How do horizontal and vertical authorization failures differ?", "Horizontal failures cross boundaries between peers. Vertical failures allow actions reserved for a more privileged role."],
+    ["Two valid approvals at the same instant both spent the last available funds. Which application problem fits?", "A race condition. Both decisions relied on the same outdated balance. The balance check and update should happen as one operation."]
+  ],
+  "credential-attacks": [
+    ["What does an account lockout alert actually confirm?", "The account met a policy condition that restricted access. The alert alone does not establish that anyone signed in successfully."],
+    ["How does sign-in throttling differ from an account lockout?", "Throttling slows or limits attempts. A lockout restricts access to the account until the policy's release condition is met."],
+    ["A user reports an unexpected sign-in. The password check passed, but the second factor was denied. What should responders conclude?", "Treat the password as potentially compromised and follow account protection procedures. The records do not establish successful application access."]
+  ],
+  "indicators-of-compromise": [
+    ["What is an indicator of compromise?", "An observable clue, such as an unexpected file or unusual account activity, that suggests a possible security incident."],
+    ["Why is a matching file hash more specific than a matching IP address?", "A file hash points to particular content. Many unrelated users or services can share an IP address, and addresses can change owners."],
+    ["Two sign-ins appear continents apart within minutes. What should you check before declaring impossible travel?", "Check timestamps, network location accuracy and approved VPN routing. Corroborate the alert with device records and the user's account of events."]
+  ],
+  "malware": [
+    ["What makes ransomware a likely explanation for suddenly unreadable files?", "A demand for payment to restore access, alongside unexpected file encryption, strongly suggests ransomware."],
+    ["How does spyware differ from adware?", "Spyware secretly collects information. Adware displays unwanted advertising. A program can do both."],
+    ["A clinic finds a ransom demand and inaccessible shared records. What is the immediate defensive priority?", "Activate the incident plan, maintain patient care through downtime procedures and coordinate isolation of affected systems to limit further harm."]
+  ],
+  "network-attacks": [
+    ["Which security goal suffers when a denial-of-service incident keeps customers offline?", "Availability. Legitimate customers cannot use the service when they need it."],
+    ["What distinguishes a distributed denial of service from a general service outage?", "A distributed denial of service involves disruptive traffic from multiple sources. An outage alone could reflect equipment failure or ordinary demand."],
+    ["One office resolves a company name to an unexpected address. What evidence helps distinguish a DNS issue from a website outage?", "Compare approved DNS records and resolver logs across offices. Incorrect name resolution can affect one office while the website remains healthy."]
+  ],
+  "physical-attacks": [
+    ["What does tailgating mean at a secure entrance?", "Someone enters behind an authorized person without completing the required individual access check."],
+    ["How does shoulder surfing differ from skimming?", "Shoulder surfing involves someone observing private information. Skimming involves an unauthorized device capturing payment card data."],
+    ["A cashier notices an unfamiliar attachment on a card reader. What should happen next?", "Stop using the reader, keep it undisturbed and notify the designated security contact. Direct customers to an approved alternative."]
+  ],
+  "social-engineering": [
+    ["Why is an urgent request to ignore normal approvals a warning sign?", "It pressures someone to act before verifying identity or authority, a common feature of social engineering."],
+    ["What distinguishes smishing from vishing?", "Smishing uses text messages. Vishing uses voice calls or voice messages. Both can impersonate a trusted contact."],
+    ["A familiar executive voice requests an immediate bank account change. How should payroll verify it?", "Call back using an independently maintained directory and follow the normal approval process. Voice recognition alone is unreliable."]
+  ],
+  "threat-actors-and-motivations": [
+    ["What is a threat actor?", "A person or group whose actions could cause harm to an organization, its people or its information."],
+    ["How does an actor's motivation differ from capability?", "Motivation explains why someone acts. Capability describes the resources, skills and access available to that person or group."],
+    ["An employee accidentally shares a confidential report with the wrong department. Which classification fits the evidence?", "An unintentional insider event. The employee had legitimate access, and the facts support a mistake rather than deliberate harm."]
+  ],
+  "threat-vectors-and-sources": [
+    ["What is a threat vector?", "The route through which a threat can reach an organization, such as a message, an attachment or a supplier's service."],
+    ["How does a threat source differ from a threat vector?", "The source is who or what the threat comes from. The vector is the route it takes to reach the asset."],
+    ["An employee reports a suspicious QR code inside an email. Which vector describes the code itself?", "Image-based. The email is the message-based delivery channel, while the QR code is the image the question asks about."]
+  ],
+  "threats-and-vulnerabilities": [
+    ["How does a vulnerability contribute to risk?", "It is a weakness that could allow a threat to cause harm. Risk depends on how likely and damaging that harm would be."],
+    ["What does a CVE identifier tell you that a CVSS score does not, and vice versa?", "CVE identifies a specific published vulnerability. CVSS describes its technical severity. Neither alone determines business priority."],
+    ["A threat feed flags a product your company retired. What should determine whether the alert needs action?", "Confirm retirement against current inventory and service records. If no affected deployments remain, document why the alert does not apply."]
+  ],
+  "vulnerabilities-and-attack-surfaces": [
+    ["What does a system's attack surface include?", "The points where outside interactions can affect the system or its data. A public service can be part of it without being faulty."],
+    ["How does an unpatched product differ from an unsupported product?", "An unpatched product lacks an available update. An unsupported product no longer receives normal vendor support and may need replacement."],
+    ["A team stores customer records in an unapproved cloud app. What issue should the organization address?", "Shadow IT. Move the records into an approved service under the data owner's direction and assess any exposure under the incident policy."]
+  ],
+  "architecture-models": [
+    ["What does network segmentation accomplish?", "It separates systems into groups so policy can limit communication between them and contain the impact of a problem."],
+    ["How do logical and physical segmentation differ?", "Logical segmentation uses configuration and policy on potentially shared equipment. Physical segmentation uses separate hardware or network paths."],
+    ["A supplier offers the cheapest hosting but cannot meet a legal data location requirement. Which consideration takes priority?", "The binding jurisdiction and data location requirements. Reject noncompliant designs before comparing costs among eligible options."]
+  ],
+  "cloud": [
+    ["What does shared responsibility mean in cloud security?", "The provider and customer protect different parts of the service. The exact division depends on the service model and agreement."],
+    ["What distinguishes hybrid cloud from multicloud?", "Hybrid cloud connects distinct cloud environments, often private and public. Multicloud uses multiple cloud providers. One design can be both."],
+    ["A team moves its code to serverless functions. Who still controls what company data those functions may read?", "The customer configures application permissions and protects its data. The provider manages the underlying servers."]
+  ],
+  "data-protection": [
+    ["When is data at rest, in transit or in use?", "At rest means stored, in transit means moving between locations, and in use means being processed."],
+    ["How does masking differ from tokenization?", "Masking conceals selected values in a view. Tokenization substitutes a reference value so the original need not be stored in that system."],
+    ["A department needs a decision on who may read a dataset and someone to apply it. Which roles fit?", "The data owner decides who may have access. The data custodian implements and maintains the approved controls."]
+  ],
+  "identity-management": [
+    ["What is a service account for?", "It gives a workload its own identity and permissions so it can run without relying on an employee's personal account."],
+    ["How does a group Managed Service Account differ from a manually managed service account?", "The domain manages password rotation for a gMSA, and designated Windows hosts can use it. A manual account requires separately coordinated rotation."],
+    ["A former payroll clerk now works in sales but still has payroll access. What happened, and what fixes it?", "Privilege creep. Review the new role, remove obsolete payroll permissions and make access review part of every transfer."]
+  ],
+  "infrastructure-protection": [
+    ["Why place a public website and its private database in separate security zones?", "They need different access rules. Customers need the website, while only approved application components need database access."],
+    ["How does a fail-open control differ from a fail-closed control?", "Fail-open permits access when the control fails, favoring availability. Fail-closed denies access, favoring protection against unauthorized entry."],
+    ["Two identical gateways fail after the same faulty update. What design change addresses this shared risk?", "Introduce platform diversity where practical. Redundancy provides another gateway, but identical platforms can share the same failure."]
+  ],
+  "operational-technology": [
+    ["What makes a system operational technology (OT)?", "It monitors or controls a physical process, such as regulating pressure in a water treatment plant."],
+    ["How does a sensor differ from an actuator?", "A sensor measures a condition. An actuator changes a physical condition, for example by closing a valve."],
+    ["An update requires restarting a controller during active production. What should guide the decision?", "Coordinate with plant operators, assess safety and downtime, validate compatibility and use an approved maintenance window with a recovery plan."]
+  ],
+  "resilience-and-recovery": [
+    ["Why test a backup by restoring it?", "A successful backup job does not prove that the right data is readable or that the service can recover on time."],
+    ["How does a recovery time objective differ from a recovery point objective?", "RTO limits how long recovery should take. RPO limits how much recent data loss is acceptable, measured in time."],
+    ["A service must return within two hours and lose at most 15 minutes of changes. Are nightly backups alone enough?", "No. Nightly backups miss the 15-minute RPO. Use more frequent recovery points and test whether restoration meets the two-hour RTO."]
+  ],
+  "secure-communication-and-access": [
+    ["What does a remote access VPN protect?", "It establishes a protected tunnel between a remote device and a VPN endpoint over an untrusted network."],
+    ["How does end-to-end encrypted messaging differ from encryption only between each client and the service?", "End-to-end encryption limits readable content to the communicating endpoints. With separate client connections, the service may also read the content."],
+    ["The production network is down. Which design lets authorized staff manage equipment through a separate path?", "Out-of-band management. It uses a protected administrative path independent of the failed production network."]
+  ],
+  "zero-trust-architecture": [
+    ["Why check device health as well as user identity?", "A verified user may be on a device that does not meet security requirements for the requested application."],
+    ["How do the policy engine and policy enforcement point differ?", "The engine decides whether access is allowed. The enforcement point carries out that decision under instructions from the policy administrator."],
+    ["An enrolled laptop falls out of compliance while accessing financial records. What should the architecture do?", "Reevaluate access using current device health. Restrict or terminate access as policy requires, even though the laptop remains in inventory."]
+  ],
+  "alerting-and-monitoring": [
+    ["What does a security information and event management system (SIEM) do?", "It gathers security events from multiple sources, connects related activity and helps analysts investigate alerts."],
+    ["What is the difference between a false positive and a false negative?", "A false positive raises an alert when the target event is absent. A false negative misses a target event that actually occurred."],
+    ["Alerts drop to zero immediately after a logging upgrade. What should the team check first?", "Check the last event time and expected source count for each collector. Interrupted collection can look like a sudden improvement."]
+  ],
+  "asset-management": [
+    ["Why record who is responsible for each laptop?", "An assigned owner or custodian gives the organization someone accountable for maintenance, location, return and handling decisions."],
+    ["How does decommissioning differ from media sanitization?", "Decommissioning retires a system from service. Sanitization makes its stored data impractical to recover at the required protection level."],
+    ["A leased laptop containing payroll data is due back. What must happen before handoff?", "Preserve required records, apply approved media sanitization, verify and document the outcome, then record the return in inventory."]
+  ],
+  "automation-and-orchestration": [
+    ["What does desired state management do?", "It compares current settings with an approved configuration and flags or corrects differences according to policy."],
+    ["How does automation differ from orchestration?", "Automation performs a task without repeated manual work. Orchestration coordinates tasks, tools and approval decisions across a workflow."],
+    ["An automated response could interrupt a hospital service. Which guardrail should precede that action?", "Require approval from an authorized decision maker before disruption. The workflow can still collect evidence and open a ticket automatically."]
+  ],
+  "digital-forensics": [
+    ["What does chain of custody document?", "Who handled evidence, when it changed hands, why it moved and how it was protected throughout the investigation."],
+    ["What does a memory dump preserve that a disk image may miss?", "A memory dump captures volatile working state. A bit-level disk image preserves the contents of storage media, not necessarily what was in memory."],
+    ["A reviewer questions whether an evidence copy changed after collection. Which record best addresses that concern?", "Compare its current hash with the protected hash recorded at collection. The custody log separately documents who handled the evidence."]
+  ],
+  "identity-and-access-management": [
+    ["What should deprovisioning accomplish when an employee leaves?", "Remove access the employee no longer needs across accounts, applications and groups while retaining records required by policy."],
+    ["How does single sign-on differ from federation?", "Single sign-on lets one sign-in cover multiple applications. Federation lets a service trust identity information from another identity provider."],
+    ["An engineer needs elevated permissions only during an approved repair. Which access model limits standing privileges?", "Just-in-time access. Grant the required permissions for the repair window and remove them automatically when it ends."]
+  ],
+  "incident-response": [
+    ["What is an incident response playbook for?", "It guides responders through decisions, responsibilities and actions for a particular kind of incident."],
+    ["How do containment, eradication and recovery differ?", "Containment limits further harm. Eradication removes the cause or remaining threat. Recovery restores and verifies normal operations."],
+    ["A restored service keeps suffering the same incident. What should the post-incident review produce?", "Identify the underlying cause, assign corrective actions to owners and verify that the changes prevent recurrence."]
+  ],
+  "logging-and-investigations": [
+    ["Why put logs from different systems on a common timeline?", "It lets investigators compare related events in the right order despite different time zones, clock settings or collection delays."],
+    ["How do flow records differ from packet captures?", "Flow records summarize communications and traffic volume. Packet captures preserve observed packet details, though encryption can keep message contents unreadable."],
+    ["An export was queued, the worker logged a denial, and network traffic followed. Is the export confirmed?", "No. Match the request identifiers and check the final application outcome. Traffic volume alone cannot establish which document was transferred."]
+  ],
+  "mitigating-controls": [
+    ["What does hardening a device mean?", "Reduce unnecessary exposure by applying secure settings, disabling unneeded services and limiting permissions to those required."],
+    ["How does an intrusion detection system differ from an intrusion prevention system?", "An IDS reports suspicious activity. An IPS can also intervene to block activity as it occurs."],
+    ["A company wants to stop employees from emailing restricted records outside the organization. Which control fits?", "Data loss prevention (DLP). Apply a policy that recognizes restricted content and blocks or quarantines unauthorized outbound messages."]
+  ],
+  "vulnerability-management": [
+    ["Why is a patch deployment ticket alone insufficient to close a finding?", "The ticket documents an action. Verification must show that the affected assets actually received the correction and meet the required state."],
+    ["How does technical severity differ from remediation priority?", "Severity describes the weakness. Priority also considers actual exposure, business impact, evidence of active harm and existing safeguards."],
+    ["A critical service cannot accept an update until a scheduled outage. How should the owner manage the delay?", "Document the remaining risk, arrange approved temporary controls, set a remediation deadline and verify the fix after deployment."]
+  ],
+  "audits-and-assessments": [
+    ["What does a gap analysis tell an organization?", "It identifies differences between current practices and a target set of requirements so the organization can plan corrective work."],
+    ["What is the difference between an audit charter and an audit's scope?", "The charter establishes the audit function's authority and responsibilities. Scope defines the systems, activities and period covered by a particular audit."],
+    ["A manager says every access review occurred on time. What evidence would support the claim?", "Compare a representative sample of dated review records and approvals with the required schedule. An interview alone cannot demonstrate consistent performance."]
+  ],
+  "compliance": [
+    ["What does compliance monitoring check?", "It checks whether actual practices and records meet applicable legal, regulatory, contractual and internal requirements over time."],
+    ["How does a data controller differ from a data processor?", "The controller determines why and how personal data is processed. The processor handles data on the controller's behalf under instructions."],
+    ["Records reach their normal deletion date while covered by a legal hold. What takes precedence?", "Preserve the covered records and suspend routine deletion until authorized release of the hold. Document the exception and coordinate with legal counsel."]
+  ],
+  "governance-risk-and-compliance": [
+    ["What does security governance decide?", "It sets direction, assigns decision-making authority and establishes who is accountable for security outcomes."],
+    ["How does a standard differ from a guideline?", "A standard sets a mandatory, verifiable requirement. A guideline recommends an approach unless the organization makes it mandatory."],
+    ["A clinic switches to paper appointments while IT restores its booking system. Which plans cover these activities?", "Business continuity covers keeping appointments running on paper. Disaster recovery covers restoring the booking system and its data."]
+  ],
+  "penetration-testing": [
+    ["What can a manager learn from a completed security assessment report?", "It provides evidence about the controls covered during the stated period. It cannot guarantee that every service is secure."],
+    ["How does a report's scope differ from the assessor's independence?", "Scope defines what the conclusions cover. Independence concerns whether the reviewer can judge the evidence without conflicting interests."],
+    ["A vendor's report excludes the payroll service your company uses. Can you cite it as assurance for payroll?", "No. Record the coverage gap and request relevant assurance evidence from the vendor before relying on any payroll security claim."]
+  ],
+  "policies": [
+    ["What does an acceptable use policy tell employees?", "It explains permitted and prohibited uses of organizational devices, networks and services."],
+    ["How does a data retention policy differ from a disposal policy?", "Retention defines how long records must be kept. Disposal defines how to remove them securely once deletion is authorized."],
+    ["Employees want to read company email on personal phones. Which policy should define enrollment and security requirements?", "The bring your own device (BYOD) policy. It specifies which personal devices are eligible and what protections they must have."]
+  ],
+  "risk-management": [
+    ["Why assign an owner to each risk in a risk register?", "The owner is accountable for tracking the risk, coordinating treatment and escalating decisions when the remaining risk exceeds authorized limits."],
+    ["How does risk appetite differ from residual risk?", "Risk appetite is how much risk the organization is willing to take. Residual risk is what remains after safeguards are applied."],
+    ["An incident costs $20,000 each time and occurs once every four years on average. What is the annualized loss expectancy?", "$5,000 per year. Multiply the single loss of $20,000 by the annualized occurrence rate of 0.25."]
+  ],
+  "security-awareness": [
+    ["What is the goal of security awareness training?", "Help people recognize risky situations, choose a safe response and know where to report concerns."],
+    ["How does targeted training differ from corrective training?", "Targeted training addresses risks specific to a role or group. Corrective training addresses a demonstrated mistake or performance gap."],
+    ["Everyone completed invoice fraud training. What would show whether payment staff changed their behavior?", "Measure how often staff independently verify payment changes and how quickly they report suspicious requests. Compare results with the period before training."]
+  ],
+  "third-party-risk": [
+    ["Why perform due diligence before selecting a service provider?", "Check whether the provider can meet security, operational and legal requirements before entrusting it with data or critical work."],
+    ["How does a service-level objective differ from a service-level agreement?", "An SLO is a measurable service target. An SLA records agreed service commitments and may specify remedies for missed targets."],
+    ["A vendor promises 99.9% monthly availability. How can the customer tell whether the commitment was met?", "Compare measured uptime with the agreement's target using its defined reporting period, exclusions and calculation rules. Document any shortfall."]
+  ]
+}

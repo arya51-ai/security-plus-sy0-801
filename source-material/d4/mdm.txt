@@ -1,0 +1,19 @@
+Title: Microsoft Learn: What is Microsoft Intune?
+URL: https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/what-is-intune
+Selected text excerpts (spacing normalized; E numbers are local references).
+
+[E1] Microsoft Intune is a cloud-based endpoint management service that secures and manages your organization's devices and apps. Use Intune to enroll, configure, secure, and update devices, deploy and protect apps, and control which users and devices can access organization resources.
+
+[E2] Intune covers the full lifecycle of a managed device and the apps that run on it: enrolling devices, configuring settings, securing endpoints, deploying and protecting apps, and keeping everything up to date. You manage all of it from the Microsoft Intune admin center, a web-based console. Every admin center action is backed by a Microsoft Graph API call, so you can automate the same operations through a public programming interface.
+
+[E3] Mobile device management (MDM): Devices are enrolled, either by a user through the Company Portal or automatically through Windows Autopilot, Apple Automated Device Enrollment, or Android Enterprise. Intune then manages the whole device, including settings, security, and apps. If a device is lost or stolen, you can wipe it.
+
+[E4] Mobile application management (MAM): Intune manages only the work apps and the data inside them, not the rest of the device. MAM is typical for personal devices in bring-your-own-device (BYOD) scenarios, but it also runs alongside MDM on corporate-owned devices. The user keeps control of personal apps and content, while you protect the data inside Outlook, Microsoft Teams, and other managed apps. When the user leaves, you can selectively wipe organization data without touching personal content.
+
+[E5] You can combine the two. For example, an enrolled corporate phone (MDM) can also have app protection policies (MAM) on apps that handle especially sensitive data.
+
+[E6] For details, see Device enrollment in Microsoft Intune and App protection policies overview.
+
+[E7] Conditional Access: Intune sends device compliance state to Entra, and Conditional Access combines it with the user, app, location, and Defender risk signals to allow or block access to corporate resources.
+
+[E8] Beyond the core service, Intune offers advanced capabilities that add depth across endpoint security, app management, certificates, remote support, analytics, device updates, secure remote access, and specialty-device management. You can access these capabilities through Microsoft 365 plans, Microsoft Intune Suite, or as standalone subscriptions.

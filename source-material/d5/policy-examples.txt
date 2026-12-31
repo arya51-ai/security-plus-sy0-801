@@ -1,0 +1,16 @@
+Colorado Office of Information Technology: Glossary of Terms
+https://oit.colorado.gov/glossary-of-terms
+
+Policy: States the mandatory outcomes for a domain; sits below rule and above standard.
+Standard: A mandatory technical specification that implements one or more policy requirements.
+Procedure: Mandatory step-by-step instructions to implement the policy requirement
+Guideline: Non-mandatory recommended practice for meeting an obligation set by a policy or standard. Sits outside the policy hierarchy.
+
+Clark County: Security 19.0 Bring Your Own Device Policy and Security 20.0 Clean Desk Policy
+https://www.clarkcountynv.gov/adobe/assets/urn:aaid:aem:b20bdf67-c0dd-4fe0-b2e6-0bc4cdfd7345/original/as/hpmo-2.pdf
+
+Clark County may allow employees to conduct work using their personally-owned devices (such as smartphones, laptops, and PDAs).
+
+Devices must be presented to IT for proper job provisioning and configuration of standard apps, such as browsers, office productivity software, and security tools, before they can access the network.
+
+Under the clean desk policy, employees may not keep sensitive or confidential materials in open spaces that can be accessed by unauthorized individuals. When such items are not in use, and whenever an employee leaves his or her workstation, the employee must remove the items from open workspace areas and securely lock them away.

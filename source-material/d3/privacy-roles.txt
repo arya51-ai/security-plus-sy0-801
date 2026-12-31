@@ -1,0 +1,16 @@
+Title: What are ‘controllers’ and ‘processors’? | ICO
+URL: https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/controllers-and-processors/controllers-and-processors/what-are-controllers-and-processors/
+
+What does the UK GDPR say about controllers and processors?
+
+‘ controller’ means the natural or legal person, public authority, agency or other body which, alone or jointly with others, determines the purposes and means of the processing of personal data.
+
+‘ processor’ means a natural or legal person, public authority, agency or other body which processes personal data on behalf of the controller.
+
+What is a processor?
+
+Employees of the controller are not processors. As long as they are acting within the scope of their duties as an employee, they are acting as an agent of the controller itself. They are part of the controller, not a separate party contracted to process data on the controller’s behalf.
+
+What is a sub-processor?
+
+A processor might wish to sub-contract all or some of the processing to another processor. For shorthand this is sometimes referred to as using a ‘sub-processor’, although this term is not taken from the UK GDPR itself.

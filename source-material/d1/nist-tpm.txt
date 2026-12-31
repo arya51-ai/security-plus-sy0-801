@@ -1,0 +1,4 @@
+Title: NIST CSRC Glossary: Trusted Platform Module
+URL: https://csrc.nist.gov/glossary/term/trusted_platform_module
+
+A tamper-resistant integrated circuit built into some computer motherboards that can perform cryptographic operations (including key generation) and protect small amounts of sensitive information, such as passwords and cryptographic keys.

@@ -1,0 +1,16 @@
+Title: Row-Level Security - SQL Server | Microsoft Learn
+URL: https://learn.microsoft.com/en-us/sql/relational-databases/security/row-level-security
+
+Row-level security
+
+Row-level security (RLS) enables you to use group membership or execution context to control access to rows in a database table.
+
+Row-level security simplifies the design and coding of security in your application. RLS helps you implement restrictions on data row access. For example, you can ensure that workers access only those data rows that are pertinent to their department. Another example is to restrict customers' data access to only the data relevant to their company.
+
+Description
+
+Filter predicates silently filter the rows available to read operations (SELECT, UPDATE, and DELETE).
+
+Access to row-level data in a table is restricted by a security predicate defined as an inline table-valued function. The function is then invoked and enforced by a security policy. For filter predicates, the application is unaware of rows that are filtered from the result set. If all rows are filtered, then a null set is returned. For block predicates, any operations that violate the predicate will fail with an error.
+
+Filter predicates are applied while reading data from the base table. They affect all get operations: SELECT, DELETE, and UPDATE. The users can't select or delete rows that are filtered. The user can't update rows that are filtered. But, it's possible to update rows in such a way that they'll be filtered afterward. Block predicates affect all write operations.

@@ -1,0 +1,16 @@
+Title: 16 CFR § 312.5 - Parental consent. | Electronic Code of Federal Regulations (e-CFR) | US Law | LII / Legal Information Institute
+URL: https://www.law.cornell.edu/cfr/text/16/312.5
+
+16 CFR § 312.5 - Parental consent.
+
+(1) An operator is required to obtain verifiable parental consent before any collection, use, or disclosure of personal information from children, including consent to any material change in the collection, use, or disclosure practices to which the parent has previously consented.
+
+(2) An operator must give the parent the option to consent to the collection and use of the child's personal information without consenting to disclosure of his or her personal information to third parties, unless such disclosure is integral to the website or online service. An operator required to give the parent this option must obtain separate verifiable parental consent to such disclosure.
+
+(b) Methods for verifiable parental consent.
+
+(1) An operator must make reasonable efforts to obtain verifiable parental consent, taking into consideration available technology. Any method to obtain verifiable parental consent must be reasonably calculated, in light of available technology, to ensure that the person providing consent is the child's parent.
+
+(2) Existing methods to obtain verifiable parental consent that satisfy the requirements of this paragraph include:
+
+(c) Exceptions to prior parental consent. Verifiable parental consent is required prior to any collection, use, or disclosure of personal information from a child except as set forth in this paragraph:

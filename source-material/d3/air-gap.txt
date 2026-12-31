@@ -1,0 +1,6 @@
+Title: air gap - Glossary | CSRC
+URL: https://csrc.nist.gov/glossary/term/air_gap
+
+air gap
+
+An interface between two systems at which (a) they are not connected physically and (b) any logical connection is not automated (i.e., data is transferred through the interface only manually, under human control). Sources: CNSSI 4009-2022 from IETF RFC 4949 Ver 2

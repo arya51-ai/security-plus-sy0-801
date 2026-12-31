@@ -1,0 +1,12 @@
+Title: PCI Security Standards Council – Protect Payment Data with Industry-driven Security Standards, Training, and Programs
+URL: https://www.pcisecuritystandards.org/standards/pci-dss/
+
+Products & Solutions Listings Locate approved devices and payment solutions for use at the point of sale, and point-to-point encryption solutions to protect cardholder data. Product & Solutions Listings Overview Product & Solutions Listings Overview 3DS Software Development Kits
+
+PCI Data Security Standard (PCI DSS)
+
+PCI DSS was developed to encourage and enhance payment card account data security and facilitate the broad adoption of consistent data security measures globally. PCI DSS provides a baseline of technical and operational requirements designed to protect payment account data.
+
+Intended Audience
+
+Entities that store, process, or transmit cardholder data (CHD) and/or sensitive authentication data (SAD) or could impact the security of the cardholder data environment (CDE). This includes all entities involved in payment card processing – including merchants, processors, acquirers, issuers, and service providers.

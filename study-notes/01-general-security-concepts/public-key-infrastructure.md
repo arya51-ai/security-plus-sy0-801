@@ -5,6 +5,8 @@
 **Source video:** [Public Key Infrastructure](https://www.youtube.com/watch?v=2byIgTsN4xw)
 **Video summary:** [video-summaries/10-pki.md](../../video-summaries/10-pki.md)
 
+Your browser has never met your bank's server, yet it decides to trust it in a fraction of a second. **Public key infrastructure (PKI)** is the system that makes that possible: key pairs, certificates and the authorities that vouch for them.
+
 ## What PKI is
 PKI is the full system of processes, procedures, hardware, software, and people used to create, distribute, store, manage, revoke, and protect digital certificates. A certificate authority (CA) signs a binding between a public key and an identity. Clients validate a path to a configured trust anchor, often a root CA. An issuing CA may be an intermediate rather than the root.
 

@@ -11,16 +11,22 @@ A benefits administrator passes MFA on an assigned laptop. Policy requires an en
 
 **Answer:** B
 **Explanation:** Assignment identifies the device and MFA verifies the user. Neither establishes the device's current security posture.
+**Not A:** An assigned laptop is already in inventory. Inventory names the device; it does not show current protection status.
+**Not C:** A job description does not measure device health. Policy asked for a protection report less than 24 hours old.
+**Not D:** MFA already succeeded. User authentication does not prove the laptop's current security posture.
 
 ## 2
 A remote consultant has a fully patched personal laptop. The design requires corporate enrollment as well as healthy software. What should happen when the device has no matching enrollment record?
 - A. Treat the patch report as proof of enrollment
 - B. Permit access if the consultant connects from headquarters
 - C. Grant full access after repeating MFA
-- D. Withhold protected access until the device requirement is satisfied
+- D. Withhold protected access until the device is enrolled
 
 **Answer:** D
 **Explanation:** A healthy personal device can still lack the required managed identity. Neither a network location nor a user challenge supplies that evidence.
+**Not A:** A patch report shows software state. Enrollment is a separate managed-device record that this laptop does not have.
+**Not B:** Headquarters location does not enroll a personal laptop. Zero Trust does not treat an office network as enough.
+**Not C:** Repeating MFA rechecks the user. The missing evidence is corporate enrollment of the device.
 
 ## 3
 An access system evaluates a user's role, the sensitivity of a requested file and current device posture, then records a decision to deny access. Which logical component makes that decision?
@@ -31,6 +37,9 @@ An access system evaluates a user's role, the sensitivity of a requested file an
 
 **Answer:** C
 **Explanation:** The policy engine weighs evidence against policy and decides whether to grant, deny or revoke access. An inventory service supplies only one input.
+**Not A:** The policy enforcement point carries out the decision and controls the connection. It does not weigh the evidence.
+**Not B:** The policy administrator directs the enforcement point after a decision. It does not make the grant or deny call.
+**Not D:** Device inventory supplies one input. The component that decides from role, file sensitivity and posture is the engine.
 
 ## 4
 During a live session, a policy decision changes from permit to revoke. Which logical component directs the gateway to close the authorized path?
@@ -41,6 +50,9 @@ During a live session, a policy decision changes from permit to revoke. Which lo
 
 **Answer:** A
 **Explanation:** The policy administrator translates the decision into instructions for the enforcement point. The gateway then closes the connection.
+**Not B:** The policy engine makes the permit or revoke decision. It does not itself tell the gateway to close the path.
+**Not C:** An application data store holds records. It does not direct the gateway after a policy change.
+**Not D:** An endpoint health reporter sends posture data. It does not instruct the gateway to end the session.
 
 ## 5
 A gateway receives a revocation instruction and immediately stops forwarding a contractor's application traffic. Which role does the gateway perform when it stops the traffic?
@@ -51,6 +63,9 @@ A gateway receives a revocation instruction and immediately stops forwarding a c
 
 **Answer:** D
 **Explanation:** The policy enforcement point directly permits, monitors or terminates the connection. It carries out the decision rather than selecting the policy outcome.
+**Not A:** A credential issuer creates or validates login tokens. The gateway here is stopping traffic, not issuing credentials.
+**Not B:** The policy engine already decided to revoke. The gateway's job is to stop forwarding, which is enforcement.
+**Not C:** The policy administrator sends the revocation instruction. The gateway that stops the traffic is the enforcement point.
 
 ## 6
 A claims reviewer successfully signs in and opens assigned cases but cannot approve reimbursements. Only supervisors may approve them. What should the help desk conclude?
@@ -61,3 +76,6 @@ A claims reviewer successfully signs in and opens assigned cases but cannot appr
 
 **Answer:** B
 **Explanation:** The reviewer has the required viewing rights but lacks approval authority. Authentication does not convey every permission in an application.
+**Not A:** The reviewer signed in and opened assigned cases. Authentication succeeded; approval is a separate permission.
+**Not C:** A broader network route would not grant approval rights. The application already reached the reviewer and denied the action.
+**Not D:** The reviewer is still working in assigned cases. The block is missing approval authority, not a sudden enrollment expiry.

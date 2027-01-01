@@ -6,12 +6,14 @@
 
 **Video summaries:** [Non-repudiation](../../video-summaries/01-1-non-repudiation.md) · [Hashing and Digital Signatures](../../video-summaries/14-hashing-and-digital-signatures.md)
 
+You download an installer and want to know if it is exactly the file the publisher released. Reading every byte yourself is impossible. A **hash** turns the whole file into one short fingerprint you can compare.
+
 ## What a hash tells you
 
 A cryptographic hash produces a **message digest** or **fingerprint**. Think of a fingerprint on file: it gives you something to compare without giving you a photograph of the person. A digest is not an encrypted copy that you decrypt later.
 
 - With a fixed-output algorithm such as SHA-256, a sentence and a disk image produce digests of the same length. The same input bytes and algorithm always give the same result.
-- In the lesson, `My name is Professor Messer.` and `My name is Professor Messer!` give very different SHA-256 digests. Small edits typically change the digest.
+- `My name is Professor Messer.` and `My name is Professor Messer!` give very different SHA-256 digests. Small edits typically change the digest.
 - A **collision** means two different inputs have the same digest. A digest is not guaranteed to be unique. Different digests under the same algorithm establish that the inputs differ.
 
 ## Recognizing algorithms

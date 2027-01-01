@@ -13,7 +13,7 @@ A security control is a safeguard that reduces risk. Classify it twice: **catego
 - **Operational:** implemented by people. Security guard.
 - **Physical / environmental:** fences, locks, badge readers, guard shack.
 
-## Types, with the video's examples
+## Types, with examples
 
 | Type | Meaning | Technical | Managerial | Operational | Physical |
 | --- | --- | --- | --- | --- | --- |

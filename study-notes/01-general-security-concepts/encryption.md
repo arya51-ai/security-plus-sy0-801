@@ -9,6 +9,8 @@
 - [video-summaries/12-encrypting-data.md](../../video-summaries/12-encrypting-data.md)
 - [video-summaries/13-key-exchange.md](../../video-summaries/13-key-exchange.md)
 
+A laptop full of patient records is left in a taxi. If the drive is **encrypted** and the key is safe, the finder has a laptop and no records. Exam questions ask where to encrypt, which kind of key to use, and who holds it.
+
 ## Algorithms, keys and protocols
 
 **Encryption** converts readable plaintext to ciphertext for confidentiality. Decryption uses the corresponding operation and key to recover the original. The two ends need a compatible scheme and parameters. Applications usually handle those choices behind an “encrypt” option.
@@ -40,7 +42,7 @@ A partition describes disk layout. A volume is the logical unit the operating sy
 
 ## Keys and key length
 
-The video compares encryption to a documented lock design. The design can be public. Protect the symmetric secret and any private keys; public keys need an authentic binding, not secrecy. Plan controlled recovery for encrypted data, including the necessary decryption keys. A backup of ciphertext alone may be unusable.
+Encryption works like a documented lock design. The design can be public. Protect the symmetric secret and any private keys; public keys need an authentic binding, not secrecy. Plan controlled recovery for encrypted data, including the necessary decryption keys. A backup of ciphertext alone may be unusable.
 
 Key length is expressed in **bits** and must be interpreted within the chosen algorithm. AES-128, AES-192 and AES-256 use those respective key sizes, all with a 128-bit block size. An asymmetric algorithm may have very different key sizes. Do not apply a single minimum to all asymmetric schemes or rank unrelated algorithms by bit count.
 

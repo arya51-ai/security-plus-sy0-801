@@ -1,7 +1,7 @@
 {
   "name": "security-plus-study",
   "productName": "Security+ Study",
-  "version": "1.0.1",
+  "version": "1.1.0",
   "description": "Offline Security+ SY0-801 study app with lessons, drills, flashcards, and field cases.",
   "author": {
     "name": "Arya Mehta",
@@ -29,24 +29,54 @@
       "package.json"
     ],
     "extraResources": [
-      { "from": "../canvas.html", "to": "canvas.html" },
-      { "from": "../PROGRESS.md", "to": "PROGRESS.md" },
-      { "from": "../SOURCES.md", "to": "SOURCES.md" },
-      { "from": "../study-notes", "to": "study-notes" },
-      { "from": "../practice-questions", "to": "practice-questions" }
+      {
+        "from": "../canvas.html",
+        "to": "canvas.html"
+      },
+      {
+        "from": "../PROGRESS.md",
+        "to": "PROGRESS.md"
+      },
+      {
+        "from": "../SOURCES.md",
+        "to": "SOURCES.md"
+      },
+      {
+        "from": "../study-notes",
+        "to": "study-notes"
+      },
+      {
+        "from": "../practice-questions",
+        "to": "practice-questions"
+      }
     ],
     "mac": {
       "category": "public.app-category.education",
       "icon": "icons/icon.icns",
       "target": [
-        { "target": "dmg", "arch": ["arm64", "x64"] },
-        { "target": "zip", "arch": ["arm64", "x64"] }
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
       ],
       "identity": null
     },
     "win": {
       "icon": "icons/icon.png",
-      "target": ["nsis", "portable"]
+      "target": [
+        "nsis",
+        "portable"
+      ]
     },
     "nsis": {
       "oneClick": false,

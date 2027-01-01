@@ -19,7 +19,7 @@ A USB connector does not specify a device's function. A peripheral might registe
 
 **Data loss prevention (DLP)** on a workstation can enforce rules about copying data to or from removable drives. Distinguish permission to read an approved drive from permission to export sensitive records.
 
-The instructor describes a 2008 Department of Defense worm incident and the subsequent restriction of flash media. The lesson connects a temporary ban with later endpoint controls and revised policy.
+In 2008 a worm spread through the U.S. Department of Defense, and flash media was restricted. A temporary ban came first, followed by endpoint controls and revised policy.
 
 ## Exam traps
 

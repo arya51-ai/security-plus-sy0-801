@@ -6,6 +6,9 @@
 tools/node_modules/
 desktop/node_modules/
 desktop/dist/
+app/node_modules/
+app/dist/
+app/src/generated/
 RECIPE.md
 MANIFEST.md
 source-material/comptia/

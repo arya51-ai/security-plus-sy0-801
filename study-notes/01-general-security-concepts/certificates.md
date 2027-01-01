@@ -5,6 +5,8 @@
 **Source video:** [Certificates - CompTIA Security+ SY0-801 V8 - 1.3](https://www.youtube.com/watch?v=95NEPMw5ghc)
 **Video summary:** [video-summaries/11-certificates.md](../../video-summaries/11-certificates.md)
 
+Anyone can create a key pair and claim to be your bank. A **certificate** ties a public key to a name, and a trusted authority signs that link. Most exam questions here ask which check failed: the name, the date, the chain or the revocation status.
+
 ## What a certificate establishes
 
 An **X.509 certificate** binds a public key to a subject or service identifier under an issuer's signature. A certificate authority (CA) issues certificates after the appropriate checks. The issuer can be a private organization or a publicly trusted third party.
@@ -49,7 +51,7 @@ The only DNS SAN is `*.birdfeeder.live`. The chain is trusted, the dates are val
 - `birdfeeder.live` has no label in front of the base domain. Add the exact base name as a SAN if needed.
 - `api.dev.birdfeeder.live` has two labels in front. It needs its own matching identity, even if the CN happens to list it.
 
-A multi-name certificate can also list several exact SANs with no wildcard. The video uses Cloudflare to illustrate certificates covering multiple hosts.
+A multi-name certificate can also list several exact SANs with no wildcard. Cloudflare certificates are a common example that covers many hosts.
 
 **Second case:** `payroll.example.com` works on managed laptops but not on a personal tablet. Both see the correct SAN and complete intermediate chain. The tablet lacks the private root. This is a trust-path issue, not a hostname issue.
 

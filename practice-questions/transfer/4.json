@@ -1,0 +1,272 @@
+{
+  "alerting-and-monitoring": {
+    "also": [
+      [
+        "A clinic badge reader, pharmacy app and door controller each keep separate logs. Why route them into a SIEM?",
+        "A SIEM gathers those security events, connects related activity across sources and helps analysts investigate. Separate logs leave the relationships hidden."
+      ],
+      [
+        "A bakery alarm rings when staff burn toast, yet a real oven fire stays silent. How do those two monitoring errors differ?",
+        "The toast alarm is a false positive because nothing harmful occurred. The silent fire is a false negative because a real event was missed."
+      ],
+      [
+        "After a collector change, the warehouse dashboard shows zero scanner alerts. What should the team check first?",
+        "Confirm each collector still shows a recent event and the expected scanners. A silent feed can look like risk suddenly disappeared."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which monitoring error occurred?",
+      "cases": [
+        [
+          "An approved nightly backup triggered the theft alert.",
+          ["False positive", "FP", "false alarm"]
+        ],
+        [
+          "A confirmed stolen laptop never produced an alert.",
+          ["False negative", "FN", "missed detection"]
+        ]
+      ],
+      "why": "A false positive alerts on harmless approved work. A false negative stays silent when a real incident occurred. Decide whether the event was real."
+    }
+  },
+  "asset-management": {
+    "also": [
+      [
+        "A school loaner tablet goes missing from the cart. Why should inventory name a custodian for that tablet?",
+        "A named custodian is accountable for location, care, return and handling. Without that record, staff cannot tell who last held it."
+      ],
+      [
+        "The city takes an old permit server out of production, then wipes its drives. How do those two actions differ?",
+        "Taking the server out of service is decommissioning. Making stored permit data impractical to recover is sanitization."
+      ],
+      [
+        "A rented warehouse scanner that stored shipping labels is due back to the lessor. What must happen before handoff?",
+        "Preserve required records, sanitize the media under policy, verify and document the result, then record the return in inventory."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which asset action is described?",
+      "cases": [
+        [
+          "The permit server is taken out of production use.",
+          ["Decommissioning", "decommission", "retire", "retirement", "retirement from service", "retire from service"]
+        ],
+        [
+          "The drives are wiped so stored labels cannot be recovered.",
+          ["Media sanitization", "sanitization", "sanitize", "media sanitisation", "sanitisation", "sanitise"]
+        ]
+      ],
+      "why": "Decommissioning retires a system from service. Sanitization makes stored data impractical to recover. Taking a system offline does not prove the data is gone."
+    }
+  },
+  "automation-and-orchestration": {
+    "also": [
+      [
+        "A library kiosk browser setting drifts from the approved value overnight. What does desired state management do?",
+        "It compares the current setting with the approved configuration and flags or corrects the difference according to policy."
+      ],
+      [
+        "A script creates one staff account. A later workflow looks up the hire, opens a ticket and asks a manager to approve. How do those differ?",
+        "The script automates a single task. The workflow orchestrates tasks, tools and approval decisions across the hire process."
+      ],
+      [
+        "An automated freeze could stop a hospital medication cabinet. Which guardrail should precede that action?",
+        "Require approval from an authorized decision maker before disruption. The workflow can still collect evidence and open a ticket automatically."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which operations approach is described?",
+      "cases": [
+        [
+          "A script empties a print queue without a person repeating the clicks.",
+          ["Automation", "automated task", "scripting"]
+        ],
+        [
+          "An alert lookup, ticket update and approval request run as one coordinated flow.",
+          ["Orchestration", "orchestrated workflow", "coordinated workflow"]
+        ]
+      ],
+      "why": "Automation performs a task without repeated manual work. Orchestration coordinates tasks, tools and decisions across a workflow."
+    }
+  },
+  "digital-forensics": {
+    "also": [
+      [
+        "A sealed phone moves from the night analyst to the evidence vault clerk. What should chain of custody record?",
+        "Who handled the phone, when it changed hands, why it moved and how it was protected throughout the transfer."
+      ],
+      [
+        "A live kiosk still shows a suspicious process, and its drive copy is already stored. What can a memory dump keep that the drive copy may miss?",
+        "A memory dump captures volatile working state. A disk image preserves storage contents, not necessarily what was in memory."
+      ],
+      [
+        "A courier delivers a copied tablet image, and counsel asks whether the bytes still match collection. Which record best answers that?",
+        "Compare the copy's current hash with the protected hash recorded at collection. Custody logs separately show who handled the image."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which forensic artifact is needed?",
+      "cases": [
+        [
+          "Investigators need running process state that vanishes if the laptop shuts down.",
+          ["Memory dump", "RAM dump", "memory capture"]
+        ],
+        [
+          "Investigators need a complete copy of the drive, including unused space.",
+          ["Disk image", "bit stream image", "bit level copy"]
+        ]
+      ],
+      "why": "A memory dump preserves volatile working state. A disk image preserves storage contents, including unused space. Choose by what would be lost."
+    }
+  },
+  "identity-and-access-management": {
+    "also": [
+      [
+        "A contractor's assignment ends on Friday. What should happen to that person's remaining access?",
+        "Remove access no longer needed across accounts, applications and groups, while retaining records that policy still requires."
+      ],
+      [
+        "Staff open mail and payroll after one workplace sign-in. A vendor app trusts the employer's identity service. How do those arrangements differ?",
+        "Single sign-on lets one sign-in cover several applications. Federation lets a service trust identity information from another provider. A workplace can use both."
+      ],
+      [
+        "A technician needs database write rights only while replacing a failed disk tonight. Which model limits standing privileges?",
+        "Just-in-time access. Grant the required rights for the repair window and remove them automatically when the window ends."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which access arrangement is described?",
+      "cases": [
+        [
+          "One workplace sign-in opens mail, payroll and the help desk.",
+          ["Single sign-on", "SSO"]
+        ],
+        [
+          "A vendor payroll app accepts identity claims from the employer's identity provider.",
+          ["Federation", "federated identity", "federated sign in", "identity federation"]
+        ]
+      ],
+      "why": "Count sign-ins to recognize SSO. Look at who trusts whose identity claims to recognize federation. An app can use both."
+    }
+  },
+  "incident-response": {
+    "also": [
+      [
+        "The night desk suspects a mailbox compromise and needs the approved steps. What is an incident playbook for?",
+        "It guides responders through the decisions, responsibilities and actions for that particular kind of incident."
+      ],
+      [
+        "Staff isolate a lab PC, rebuild it from a trusted image, then restore lab work. What is each of those phases doing?",
+        "Isolation is containment. Rebuilding to remove the threat is eradication. Restoring service and checking that staff can work again is recovery."
+      ],
+      [
+        "The same printer queue outage returns a week after service was restored. What should the later review produce?",
+        "Identify the underlying cause, assign corrective actions to owners and verify that the changes prevent the outage from recurring."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which response phase is underway?",
+      "cases": [
+        [
+          "Affected laptops can no longer reach the shared files, so the changes stop spreading.",
+          ["Containment", "contain", "quarantine"]
+        ],
+        [
+          "Staff bring the file service back and confirm people can work again.",
+          ["Recovery", "restoration", "return to service"]
+        ]
+      ],
+      "why": "Containment limits further harm while the incident is active. Recovery restores and verifies normal operations after the cause is addressed."
+    }
+  },
+  "logging-and-investigations": {
+    "also": [
+      [
+        "A door log uses local time while a camera export uses UTC. Why place both records on one timeline?",
+        "Investigators can compare related events in the right order despite different time zones, clocks or collection delays."
+      ],
+      [
+        "A reviewer has conversation totals for an upload and a saved copy of observed traffic details from the same hour. How do those records differ?",
+        "Flow records summarize communications and traffic volume. Packet captures preserve observed packet details, though encryption can hide contents."
+      ],
+      [
+        "A badge print job was queued, the worker logged a denial, and the printer later showed network traffic. Was printing confirmed?",
+        "No. Match the request identifiers and check the final application outcome. Traffic volume alone cannot prove the badge printed."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which network record is described?",
+      "cases": [
+        [
+          "The record lists addresses, ports and byte counts for a conversation.",
+          ["Flow record", "NetFlow", "IPFIX", "flow"]
+        ],
+        [
+          "The record keeps observed headers and possible payload bytes.",
+          ["Packet capture", "PCAP", "packet capture file"]
+        ]
+      ],
+      "why": "A flow record summarizes a conversation and its volume. A packet capture preserves observed packet details. Volume alone does not show contents."
+    }
+  },
+  "mitigating-controls": {
+    "also": [
+      [
+        "A new lobby kiosk still has unused remote access and a guest account enabled. What does hardening that kiosk mean?",
+        "Reduce unnecessary exposure by applying secure settings, disabling unneeded services and limiting permissions to those required."
+      ],
+      [
+        "One sensor only emails staff when odd traffic appears. Another sits in the path and can drop that traffic. How do they differ?",
+        "An intrusion detection system reports suspicious activity. An intrusion prevention system can also block activity as it occurs."
+      ],
+      [
+        "Staff keep attaching customer tax forms to personal webmail. Which control can stop those outbound copies?",
+        "Data loss prevention. Apply a policy that recognizes restricted content and blocks or quarantines unauthorized outbound messages."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which intrusion control is described?",
+      "cases": [
+        [
+          "The sensor only reports suspicious traffic to the analysts.",
+          ["Intrusion detection system", "IDS", "NIDS"]
+        ],
+        [
+          "The inline device drops matching traffic before it reaches the server.",
+          ["Intrusion prevention system", "IPS", "NIPS"]
+        ]
+      ],
+      "why": "An intrusion detection system reports suspicious activity. An intrusion prevention system can also block that activity in the path."
+    }
+  },
+  "vulnerability-management": {
+    "also": [
+      [
+        "A change ticket says the library catalog update was deployed to every server. Why is that ticket alone not enough to close the finding?",
+        "The ticket documents an action. Verification must show the affected servers actually run the correction and meet the required state."
+      ],
+      [
+        "A high technical score is on an offline training PC, while a lower score affects the public clinic portal. How does the score differ from repair ranking?",
+        "Severity describes the weakness. Remediation priority also considers exposure, business impact, evidence of active harm and existing safeguards."
+      ],
+      [
+        "A billing server cannot take a vendor fix until Sunday downtime. How should the owner manage that delay?",
+        "Document the remaining risk, arrange approved temporary controls, set a remediation deadline and verify the fix after deployment."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which finding status is accurate?",
+      "cases": [
+        [
+          "The update package arrived, but two servers still await a restart.",
+          ["Pending verification", "unverified", "not closed", "open", "pending", "not verified", "pending reboot", "pending restart"]
+        ],
+        [
+          "Every affected server reports the corrected running version.",
+          ["Verified", "confirmed fixed", "verified closed", "resolved", "fixed", "closed", "remediated"]
+        ]
+      ],
+      "why": "Delivery of a package is not closure. Verification requires every affected server to report the corrected running state before the finding can close."
+    }
+  }
+}

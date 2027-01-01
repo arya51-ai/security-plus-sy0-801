@@ -1,0 +1,362 @@
+{
+  "authentication-authorization-accounting": {
+    "also": [
+      [
+        "A library asks for a card number and a one-time code before opening a patron record. What does the code check?",
+        "The number identifies the account. The code checks that the visitor controls the authenticator linked to that account."
+      ],
+      [
+        "A hotel lock accepts a key card for room 12. The door log saves the card ID and time. Which part is authorization, and which is accounting?",
+        "The lock decides whether that card may open room 12. That is authorization. Recording which card was used and when is accounting."
+      ],
+      [
+        "A pharmacy tech signs in and can view a prescription but cannot mark it filled. Which access decision needs review?",
+        "Authorization. Compare the tech's assigned permissions with the fill permission the job requires."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which access function is at issue in each case?",
+      "cases": [
+        [
+          "A clinic accepts a badge PIN and treats the claimed staff identity as proven.",
+          ["Authentication", "AuthN"]
+        ],
+        [
+          "The staff member is signed in, but the medicine cabinet refuses the requested drawer.",
+          ["Authorization", "Authorisation", "AuthZ"]
+        ]
+      ],
+      "why": "Authentication checks identity. Authorization checks permission for a specific action. A valid PIN doesn't entitle every staff member to every drawer."
+    }
+  },
+  "certificates": {
+    "also": [
+      [
+        "An internal wiki certificate is issued for wiki.clinic.local. What does that certificate connect to the wiki public key?",
+        "The wiki name. The issuing certificate authority signs that binding between the name and the public key."
+      ],
+      [
+        "A help desk needs status for one laptop certificate, while another team wants every revoked serial from the issuer. How do those lookups differ?",
+        "A revocation list names revoked certificates. An OCSP response reports the status of one particular certificate."
+      ],
+      [
+        "A certificate lists only *.shop.example. Does it cover cart.shop.example and pay.cart.shop.example?",
+        "Only cart.shop.example. The wildcard matches one label, so the deeper payment name needs separate coverage."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which revocation method is described in each case?",
+      "cases": [
+        [
+          "A browser needs signed status for one serial without fetching every revoked name.",
+          ["OCSP", "Online Certificate Status Protocol"]
+        ],
+        [
+          "A browser downloads a signed list of revoked serial numbers from the issuer.",
+          ["CRL", "Certificate revocation list"]
+        ]
+      ],
+      "why": "An OCSP response reports status for a particular certificate. A revocation list names revoked certificates in a set. Both support revocation checking."
+    }
+  },
+  "change-management": {
+    "also": [
+      [
+        "A library will replace its catalog server on Saturday. Why list kiosks, holds and staff logins that depend on it before approval?",
+        "That review identifies affected services, users and downtime so the approver can weigh the risks before authorizing the work."
+      ],
+      [
+        "A gradebook update saves marks correctly, but a report title is wrong. How does reinstalling the old app differ from patching the new one?",
+        "Reinstalling the old app rolls the change back. Keeping the new version and correcting the title is failing forward. Either choice must preserve recent marks."
+      ],
+      [
+        "An approved reboot of the label server would stop pharmacy filling during open hours. What should the change owner do before proceeding?",
+        "Coordinate a safe window with pharmacy, update the change record and obtain any required approval for the revised schedule."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which recovery choice fits each case?",
+      "cases": [
+        [
+          "Billing totals are wrong, so the team restores the previous working release.",
+          ["Backout", "Backing out", "Rollback", "Roll back", "Backout plan"]
+        ],
+        [
+          "Totals are correct, the owner accepts a heading glitch, and a later patch is authorized.",
+          ["Fail forward", "Failing forward", "Roll forward", "Fix forward"]
+        ]
+      ],
+      "why": "A backout restores the previous working state. Failing forward keeps the new state and applies a corrective change. The remaining defect decides the path."
+    }
+  },
+  "cia-triad": {
+    "also": [
+      [
+        "Hospital charts must be seen only by assigned staff, stay unaltered and open when a nurse needs them. Which goals are those?",
+        "Confidentiality limits disclosure, integrity protects against improper changes, and availability keeps the charts usable when needed."
+      ],
+      [
+        "A neighbor reads a sealed household budget, while a roommate later edits a line without asking. How do those harms differ?",
+        "Reading the private budget violates confidentiality. Changing a line without permission violates integrity, even if nobody else sees it."
+      ],
+      [
+        "Clinic appointment slots are correct and private, but reception cannot open the calendar at opening time. Which goal failed?",
+        "Availability. Authorized reception staff needed timely access to the calendar and did not have it."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which security goal fails in each case?",
+      "cases": [
+        [
+          "Only the treasurer can open the club ledger, but a line was altered without permission.",
+          ["Integrity", "I"]
+        ],
+        [
+          "The ledger figures are unchanged, but a visitor photographed the open page.",
+          ["Confidentiality", "C"]
+        ]
+      ],
+      "why": "Changing data breaks integrity. Disclosing it breaks confidentiality. You can lose one without the other."
+    }
+  },
+  "defense-in-depth": {
+    "also": [
+      [
+        "A community center has a locked office, a camera and encrypted donor files. Why keep all three instead of relying on the lock?",
+        "If the lock fails, another layer can still prevent harm, detect the problem or help restore protection for the files."
+      ],
+      [
+        "A shop installs two identical door alarms, while another shop uses a lock, a camera and a staff check. How do those designs differ?",
+        "Different layers address different failure modes. Identical alarms can improve uptime but may share the same weakness."
+      ],
+      [
+        "A library download check misses a harmful installer. Which other layer could keep it from running on the public computer?",
+        "Endpoint application control can restrict execution to approved software, independently of the download check."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which design is described in each case?",
+      "cases": [
+        [
+          "The office uses a badge, a camera and encrypted laptops, each covering a different failure.",
+          ["Defense in depth", "Layered security"]
+        ],
+        [
+          "The office installs another identical badge reader that enforces the same rule set.",
+          ["Redundancy", "Duplication"]
+        ]
+      ],
+      "why": "Defense in depth uses different layers for different failures. Another identical control can add uptime while sharing the same weakness."
+    }
+  },
+  "encryption": {
+    "also": [
+      [
+        "A lost USB drive holds encrypted tax files, and the finder has no key. What did encryption protect on that stored drive?",
+        "Confidentiality. The contents stay unreadable without the appropriate decryption key."
+      ],
+      [
+        "Two clinic sites share one secret to lock nightly backups, while a patient encrypts a form to the clinic public key. How do those methods differ?",
+        "The shared secret is symmetric encryption. Encrypting to a public key, with the paired private key for decryption, is asymmetric encryption."
+      ],
+      [
+        "A tablet already encrypts its stored files. What also protects a consent form while it is sent to the clinic portal?",
+        "Use HTTPS with Transport Layer Security (TLS). Stored file encryption protects the tablet, while TLS protects the connection."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which encryption approach is described in each case?",
+      "cases": [
+        [
+          "Two offices lock a shared folder with the same secret key they both already hold.",
+          ["Symmetric", "Symmetric encryption"]
+        ],
+        [
+          "A sender locks a form using the recipient's published public key.",
+          ["Asymmetric", "Asymmetric encryption"]
+        ]
+      ],
+      "why": "Symmetric encryption uses a shared secret key. Asymmetric encryption uses a public key to encrypt and the paired private key to decrypt."
+    }
+  },
+  "hashing": {
+    "also": [
+      [
+        "A school keeps a short fingerprint calculated from each exam PDF. What does a later mismatch under the same method show?",
+        "The fingerprint is a file hash. A different hash with the same algorithm indicates that the file contents differ."
+      ],
+      [
+        "A museum can compare a scan digest but cannot rebuild the scan from that digest. How does that differ from a locked archive file?",
+        "A hash is a one-way digest for comparison. Encrypted archive data is designed to be recovered with the right key."
+      ],
+      [
+        "A volunteer download matches a checksum posted on an unofficial fan site. What would give stronger evidence that the publisher released those bytes?",
+        "Verify the publisher signature on the checksum list with a trusted publisher key, then compare the file hash with that authenticated value."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which operation is described in each case?",
+      "cases": [
+        [
+          "Staff compare a short fingerprint of a file with a trusted reference value.",
+          ["Hash", "Hashing", "Digest"]
+        ],
+        [
+          "Staff restore a locked file to readable form using the matching key.",
+          ["Decryption", "Decrypt"]
+        ]
+      ],
+      "why": "A hash lets staff check for changes. Decryption restores the contents using a key. You cannot restore a file from its hash."
+    }
+  },
+  "non-repudiation-and-digital-signatures": {
+    "also": [
+      [
+        "A landlord later claims they never approved a repair quote that carries their digital signature. What does that signature provide?",
+        "Non-repudiation. The signature provides evidence linking the signer to that exact quote if the signer later denies approving it."
+      ],
+      [
+        "A club treasurer can already compare a receipt digest. What extra evidence does a verified digital signature add?",
+        "A hash supports a content comparison. A valid signature also links the content to a signing key whose owner can be verified."
+      ],
+      [
+        "A signed scholarship letter includes a private award amount. What protection is still needed before emailing it?",
+        "Encrypt it for the intended recipient. The signature supports authenticity and integrity but leaves the amount readable."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which control addresses the remaining need in each case?",
+      "cases": [
+        [
+          "A recipient must later show evidence that a named manager approved the exact quote.",
+          ["Digital signature", "Signature"]
+        ],
+        [
+          "A signed quote includes a private bid amount that must stay hidden while it is sent.",
+          ["Encryption", "Encrypt"]
+        ]
+      ],
+      "why": "A signature supplies evidence of origin and integrity. Encryption hides contents from unintended readers. A signed file can still be readable."
+    }
+  },
+  "obfuscation-and-crypto-tools": {
+    "also": [
+      [
+        "A museum labels crates with scrambled codes that staff can still decode with a chart. What is the purpose of that scrambling?",
+        "Obfuscation. It makes the labels harder to understand at a glance without necessarily making them confidential."
+      ],
+      [
+        "A photo looks ordinary but hides a note, while another file is visibly locked. How do those methods differ?",
+        "Steganography conceals the existence of a message. Encryption protects its contents even when the locked file is visible."
+      ],
+      [
+        "A city records office needs a dedicated device that stores document signing keys and signs inside the device. Which tool fits?",
+        "A hardware security module (HSM). It can perform signing inside the device while keeping private keys protected."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which technique is described in each case?",
+      "cases": [
+        [
+          "A note is hidden inside a photo so a casual viewer does not notice that any message exists.",
+          ["Steganography"]
+        ],
+        [
+          "A visible file is scrambled so only the holder of the key can read the contents.",
+          ["Encryption"]
+        ]
+      ],
+      "why": "Steganography conceals that a message exists. Encryption protects contents even when the locked message is visible."
+    }
+  },
+  "public-key-infrastructure": {
+    "also": [
+      [
+        "A clinic must confirm that a lab public key belongs to that lab before sending results. What system supports that binding?",
+        "Public key infrastructure (PKI). It manages certificates and keys so identities can be verified against public keys."
+      ],
+      [
+        "A volunteer group publishes one key on its website and keeps the matching key in a locked manager account. Which key is which?",
+        "The public key can be distributed. The private key must remain under authorized control."
+      ],
+      [
+        "A departing treasurer encrypted the club archives with a personal key. What advance arrangement could let officers recover those files?",
+        "Key escrow. An approved custodian holds recovery material under a policy that controls and records its release."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which key handling rule is described in each case?",
+      "cases": [
+        [
+          "The website publishes a key that anyone may use to lock a message for the owner.",
+          ["Public key"]
+        ],
+        [
+          "The owner keeps the matching key secret so only authorized staff can unlock those messages.",
+          ["Private key"]
+        ]
+      ],
+      "why": "People can use the published key to encrypt a message for the owner. Only someone with the matching private key can decrypt it."
+    }
+  },
+  "security-controls": {
+    "also": [
+      [
+        "A daycare uses a locked gate, a visitor approval rule and software that blocks unknown USB drives. What are these safeguards called?",
+        "Security controls. Each is a safeguard that reduces risk by limiting access or blocking unsafe activity."
+      ],
+      [
+        "A library camera is installed as hardware and used to notice after hours entry. How do those two classifications differ?",
+        "Category describes how the safeguard is implemented. Type describes its purpose. The camera is physical and detective."
+      ],
+      [
+        "The required badge reader at a clinic is down for repair. An approved receptionist checks IDs against the roster. What role does that check fill?",
+        "A compensating control. The receptionist provides alternative protection while the required reader is unavailable."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which control type fits each case?",
+      "cases": [
+        [
+          "The required badge reader is down, so staff check IDs against the approved roster.",
+          ["Compensating", "Compensating control"]
+        ],
+        [
+          "The working badge reader refuses entry without a valid badge.",
+          ["Preventive", "Preventive control"]
+        ]
+      ],
+      "why": "A compensating control fills a gap while the required control is unavailable. A preventive control blocks the action while it is in service."
+    }
+  },
+  "zero-trust-and-least-privilege": {
+    "also": [
+      [
+        "A nurse is already on the hospital WiFi and asks to open billing. Why is that network location not enough under Zero Trust?",
+        "Location alone cannot establish trust. The access decision still considers identity, device, the billing resource and current conditions."
+      ],
+      [
+        "A volunteer gets only the signup sheet for one event, and every later request is still checked. How do those two rules differ?",
+        "Least privilege limits permissions to what the task requires. Zero Trust requires an explicit access decision without assuming trust from location."
+      ],
+      [
+        "A librarian needs to view overdue notices for one morning. What access best fits least privilege?",
+        "Grant read-only access to the relevant notices for that morning, with automatic expiration and no unrelated administrator rights."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which access rule is described in each case?",
+      "cases": [
+        [
+          "A contractor receives only the one folder needed for today's repair, and the grant expires tonight.",
+          ["Least privilege"]
+        ],
+        [
+          "A request from the office network is still checked against identity, device and the requested file.",
+          ["Zero Trust"]
+        ]
+      ],
+      "why": "Least privilege limits access to what the task requires. Zero Trust still makes an explicit decision and does not trust location alone."
+    }
+  }
+}

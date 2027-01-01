@@ -2,11 +2,13 @@
   "name": "security-plus-study-bank-tools",
   "private": true,
   "description": "Build-time Markdown rendering and offline browser checks only",
-  "engines": { "node": ">=22" },
+  "engines": { "node": ">=22.13" },
   "scripts": {
-    "build": "node build.cjs",
-    "check": "node build.cjs --check",
-    "test": "node build.cjs --check && node check.cjs"
+    "build": "node build.cjs && node pack.cjs",
+    "check": "node build.cjs --check && node pack.cjs --check",
+    "test:memory": "node --experimental-strip-types --test memory.test.mjs review-content.test.cjs",
+    "test:browser": "node check.cjs && node review-browser.cjs",
+    "test": "npm run test:memory && npm run check && npm run test:browser"
   },
   "devDependencies": {
     "marked": "15.0.12",

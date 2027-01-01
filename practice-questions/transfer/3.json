@@ -1,0 +1,272 @@
+{
+  "architecture-models": {
+    "also": [
+      [
+        "A school keeps classroom tablets and registrar files in separate groups with rules between them. What does that separation accomplish?",
+        "It limits which systems can talk to each other, so a problem on classroom tablets is less likely to reach registrar files."
+      ],
+      [
+        "A museum uses VLANs on shared switches for staff and visitor kiosks. The vault later moves onto its own switches. How do those designs differ?",
+        "VLANs separate groups by configuration on shared equipment. Dedicated switches separate them with distinct hardware or paths."
+      ],
+      [
+        "A bakery finds cheaper hosting abroad, but order records must stay under local law. Which requirement decides the design?",
+        "The legal data location requirement. Rule out designs that store records or backups outside the permitted jurisdiction before comparing price."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which segmentation design is this?",
+      "cases": [
+        [
+          "Billing and imaging share the same switches but use separate VLANs and a firewall rule.",
+          ["Logical segmentation", "logical network segmentation", "VLAN segmentation", "logical"]
+        ],
+        [
+          "Billing and imaging each have dedicated switches and cabling, with a firewall between them.",
+          ["Physical segmentation", "physical network segmentation", "physical"]
+        ]
+      ],
+      "why": "Logical segmentation uses configuration on shared equipment. Physical segmentation uses separate hardware or paths. Shared switches point to a logical design."
+    }
+  },
+  "cloud": {
+    "also": [
+      [
+        "A bakery uses hosted payroll software. The vendor runs the application. Who still decides which managers can open pay records?",
+        "The bakery still assigns users and sharing rights. Shared responsibility leaves data access decisions with the customer even when the provider runs the software."
+      ],
+      [
+        "A print shop buys email from one cloud vendor and accounting from another, with no connection between them. Is that the same as linking a private cloud to a public cloud?",
+        "No. Using two providers is multicloud. Hybrid cloud connects distinct cloud environments so workloads or data can move between them."
+      ],
+      [
+        "A photo shop runs thumbnail functions when customers upload images. The platform patches the hosts. Who still limits which files those functions may open?",
+        "The photo shop. Serverless hosting shifts server care to the provider. The customer still sets the function identity and the data it may read."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which cloud arrangement is this?",
+      "cases": [
+        [
+          "A shop uses hosted mail from one provider and design tools from another, and the services never exchange work.",
+          ["multicloud", "multicloud services", "multiple cloud providers"]
+        ],
+        [
+          "A shop links its private cloud to a public cloud so extra order processing can move there during a sale.",
+          ["hybrid cloud", "hybrid"]
+        ]
+      ],
+      "why": "Multicloud means using more than one provider. Hybrid cloud connects distinct environments so work can move. Buying two services without a link is not hybrid."
+    }
+  },
+  "data-protection": {
+    "also": [
+      [
+        "A prescription PDF is saved on a laptop, later emailed to a pharmacy, then opened in a viewer. Which states does that file pass through?",
+        "At rest while stored, in transit while moving, and in use while the viewer processes it. Each state needs its own protection."
+      ],
+      [
+        "A front desk screen shows only the last four digits of a membership number. The billing system instead keeps a substitute reference. How do those methods differ?",
+        "Masking hides part of a value in a view. Tokenization stores a reference so the original number need not remain in that system."
+      ],
+      [
+        "A museum must decide who may read donor records and who will apply the approved access settings. Which roles fit those two jobs?",
+        "The data owner decides who may have access. The data custodian implements and maintains the approved controls."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which data protection method is this?",
+      "cases": [
+        [
+          "The clerk sees only the last four digits, and the stored membership number stays complete.",
+          ["masking", "data masking", "dynamic masking"]
+        ],
+        [
+          "The shop stores a substitute reference, and a payment service maps that reference to the real account.",
+          ["tokenization", "tokenisation", "data tokenization"]
+        ]
+      ],
+      "why": "Masking conceals selected digits in a view. Tokenization replaces the stored value with a reference. A hidden display does not remove the original from storage."
+    }
+  },
+  "identity-management": {
+    "also": [
+      [
+        "A nightly inventory job must copy files with no employee sitting at the keyboard. What kind of identity should that job use?",
+        "A service account. It gives the workload its own identity and permissions so the job does not depend on a person's login."
+      ],
+      [
+        "Four Windows hosts run the same report service. Staff keep missing a password change on one host. How would a domain managed service identity help?",
+        "A group Managed Service Account lets the domain rotate the password for eligible hosts. A manual service account still needs coordinated password changes."
+      ],
+      [
+        "A museum guide moved to ticket sales last month but can still edit the collection catalog. What is the access problem, and what should happen?",
+        "Privilege creep. Review the new role, remove obsolete catalog permissions and make access review part of every transfer."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which service identity design is this?",
+      "cases": [
+        [
+          "The domain rotates the report service password, and only designated Windows hosts may use that identity.",
+          ["gMSA", "group Managed Service Account"]
+        ],
+        [
+          "Administrators must change the report service password and update every host by hand.",
+          ["Manually managed service account", "manual service account", "standard service account", "traditional service account"]
+        ]
+      ],
+      "why": "A group managed account has its password handled by the domain. A manual service account needs coordinated password changes. Automatic rotation is the distinguishing clue."
+    }
+  },
+  "infrastructure-protection": {
+    "also": [
+      [
+        "Visitors need a public museum catalog, but only the catalog application should reach the loans database. Why keep those systems in separate zones?",
+        "They need different access rules. Visitors need the catalog, while only approved application components need the loans database."
+      ],
+      [
+        "A clinic door controller loses its policy service. One design unlocks the door. Another keeps it locked. How do those failure choices differ?",
+        "Fail open permits access when the control fails, favoring availability. Fail closed denies access, favoring protection against unauthorized entry."
+      ],
+      [
+        "Two identical cafe payment gateways stop after the same vendor update. Adding a third identical gateway would not fix the shared cause. What would?",
+        "Introduce platform diversity where practical. Redundancy provides another gateway, but identical platforms can share the same failure."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which failure behavior is this?",
+      "cases": [
+        [
+          "The inspection service is down, and requests still reach the destination without that check.",
+          ["fail open", "fails open", "failed open"]
+        ],
+        [
+          "The authorization service is down, and new requests that need that check are refused.",
+          ["fail closed", "fails closed", "failed closed"]
+        ]
+      ],
+      "why": "Fail open keeps traffic moving when the check is unavailable. Fail closed denies the affected requests. The same outage can produce opposite access results."
+    }
+  },
+  "operational-technology": {
+    "also": [
+      [
+        "A greenhouse computer opens vents when humidity rises. A separate office app prints invoices. Which system is operational technology?",
+        "The greenhouse controller. Operational technology monitors or controls a physical process, such as regulating humidity in a greenhouse."
+      ],
+      [
+        "On a dairy tank, one device reports the milk level and another opens the inlet valve. How do those two devices differ?",
+        "A sensor measures a condition. An actuator changes a physical condition, for example by opening a valve."
+      ],
+      [
+        "A water plant update needs a controller restart while pumps are running. What should operators settle before anyone applies it?",
+        "Coordinate with plant operators, assess safety and downtime, validate compatibility and use an approved maintenance window with a recovery plan."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which control loop part is this?",
+      "cases": [
+        [
+          "This device measures tank level and sends the reading to the controller.",
+          ["sensor", "level sensor", "measurement sensor"]
+        ],
+        [
+          "This device opens the inlet valve after the controller chooses a response.",
+          ["actuator", "valve actuator"]
+        ]
+      ],
+      "why": "A sensor reports a measured condition. An actuator carries out a physical change. Reading the level is not the same as moving the valve."
+    }
+  },
+  "resilience-and-recovery": {
+    "also": [
+      [
+        "A hotel backup job finished overnight, but nobody has restored a booking file. Why is that restore test still needed?",
+        "A successful backup job does not prove that the right data is readable or that the service can recover on time."
+      ],
+      [
+        "A pharmacy can lose at most ten minutes of prescriptions, and the dispensary must reopen within one hour. How do those two limits differ?",
+        "The ten minutes of recent prescriptions set the recovery point objective (RPO). The one-hour deadline to reopen sets the recovery time objective (RTO)."
+      ],
+      [
+        "A clinic must restore appointments within ninety minutes and lose at most twenty minutes of changes. Are nightly backups enough?",
+        "No. Changes since last night could span hours. Keep recovery points no more than twenty minutes apart and test that staff can restore service within ninety minutes."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which recovery objective is this?",
+      "cases": [
+        [
+          "The library can lose up to ten minutes of checkout records.",
+          ["RPO", "recovery point objective"]
+        ],
+        [
+          "The library sets a ten-minute deadline to restore checkout service.",
+          ["RTO", "recovery time objective"]
+        ]
+      ],
+      "why": "If checkout stops at noon, the RPO looks back: keep records through 11:50. The RTO looks ahead: reopen by 12:10."
+    }
+  },
+  "secure-communication-and-access": {
+    "also": [
+      [
+        "A hotel manager opens the booking system from cafe wireless. What does the remote access VPN protect on that path?",
+        "It establishes a protected tunnel between the remote device and a VPN endpoint over an untrusted network."
+      ],
+      [
+        "Two clinic nurses message through a hosted relay. One design lets only their phones read the text. The other also lets the relay read it. How do those designs differ?",
+        "End-to-end encryption limits readable content to the communicating endpoints. With separate client connections, the service may also read the content."
+      ],
+      [
+        "A library switch that carries production traffic has failed. How can authorized staff still reach the switch management console?",
+        "Out-of-band management. It uses a protected administrative path independent of the failed production network."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which tunnel design is this?",
+      "cases": [
+        [
+          "The laptop sends both company app traffic and ordinary browsing through the corporate gateway.",
+          ["full tunnel", "full tunneling", "full tunnel VPN"]
+        ],
+        [
+          "The laptop sends only company app traffic through the gateway. Ordinary browsing uses a separate path.",
+          ["split tunnel", "split tunneling", "split tunnel VPN"]
+        ]
+      ],
+      "why": "A full tunnel sends both traffic types through the gateway. A split tunnel sends only designated company traffic there. Ordinary browsing is the distinguishing clue."
+    }
+  },
+  "zero-trust-architecture": {
+    "also": [
+      [
+        "A nurse completes multifactor sign in, but the laptop protection report is a week old. Why is user identity alone not enough?",
+        "A verified user may be on a device that does not meet security requirements for the requested application."
+      ],
+      [
+        "A gateway receives a request for invoice files. One component decides whether to allow it. Another component carries out that decision. How do those roles differ?",
+        "The engine decides whether access is allowed. The enforcement point carries out that decision under instructions from the policy administrator."
+      ],
+      [
+        "A pharmacy laptop was compliant at sign in, then its protection software stopped reporting while the pharmacist viewed records. What should happen next?",
+        "Reevaluate access using current device health. Restrict or terminate access as policy requires, even though the laptop remains in inventory."
+      ]
+    ],
+    "pair": {
+      "prompt": "Which access role is this?",
+      "cases": [
+        [
+          "This component weighs identity, device health and the requested file, then grants or denies access.",
+          ["policy engine", "PE", "policy decision engine"]
+        ],
+        [
+          "This gateway stops forwarding a contractor session after it receives a revoke instruction.",
+          ["policy enforcement point", "PEP", "enforcement point"]
+        ]
+      ],
+      "why": "The policy engine makes the grant or deny decision. The enforcement point carries out that decision by allowing or stopping traffic."
+    }
+  }
+}

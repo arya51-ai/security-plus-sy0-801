@@ -1,0 +1,182 @@
+{
+  "threats-and-vulnerabilities": {
+    "also": [
+      ["A pipe can burst in either of two offices. Only one keeps its paper records on the floor. Where does the extra risk come from?", "The threat is the same. Keeping the records on the floor makes them more susceptible to damage and increases the likely loss."],
+      ["Two notices carry the same severity score. How could an asset owner tell whether they describe the same published issue?", "Compare the CVE identifiers. A CVSS score summarizes technical severity, so different issues can have the same score."],
+      ["A reliable advisory names software the department no longer uses. What evidence supports closing the alert as not applicable?", "Current inventory and retirement records should confirm that no affected deployment remains. Keep that evidence with the decision."]
+    ],
+    "pair": {
+      "prompt": "Which abbreviation belongs in each field of a security advisory?",
+      "cases": [
+        ["A public identifier for one published software flaw.", ["CVE", "Common Vulnerabilities and Exposures"]],
+        ["A standard rating of the technical severity of that flaw.", ["CVSS", "Common Vulnerability Scoring System"]]
+      ],
+      "why": "CVE names the issue. CVSS rates severity. A business still needs context to decide what to fix first."
+    }
+  },
+  "threat-actors-and-motivations": {
+    "also": [
+      ["A report describes a group, its financial motive and the email it sent. Which of these is the actor?", "The group. The motive describes why it acted, and the message describes how the request arrived."],
+      ["A report says a group wants publicity and has a large budget. Which fact speaks to what the group can do?", "The budget is evidence about resources and capability. Publicity describes the outcome the group wants."],
+      ["A payroll clerk meant to share a report with finance but selected a similarly named team by mistake. What can you infer about intent?", "This is consistent with an unintentional insider event. Access to sensitive records does not by itself establish malicious intent."]
+    ],
+    "pair": {
+      "prompt": "Which attribute of the actor does each finding describe?",
+      "cases": [
+        ["The group wants to draw attention to a political cause.", ["Motivation", "motive", "intent"]],
+        ["The group has stable funding, time and specialist staff.", ["Capability", "capabilities", "resources", "resources and funding", "capacity"]]
+      ],
+      "why": "Motivation tells you why a group acts. Capability tells you what its resources and skills allow it to do."
+    }
+  },
+  "threat-vectors-and-sources": {
+    "also": [
+      ["An incident report names a payroll provider, a message and the affected records. Which detail describes the delivery path?", "The message is the vector. The affected records are the asset. The provider's name alone does not establish who sent the message."],
+      ["Why would a security team record both the sender of a request and the channel used to deliver it?", "The sender can help identify the source, while the channel identifies the vector. A single source can use several different channels."],
+      ["A printed notice and an email contain the same suspicious QR code. What feature stays the same when the delivery channel changes?", "The code is still an image-based element. The surrounding medium changed from a physical notice to an email."]
+    ],
+    "pair": {
+      "prompt": "Which threat-vector category describes the part under review?",
+      "cases": [
+        ["A support ticket asks how an unexpected alert reached a phone. It arrived by SMS.", ["Message-based", "message", "message based vector", "message threat vector", "text message", "messaging"]],
+        ["A support ticket asks about the square, scannable graphic inside a delivery alert.", ["Image-based", "image", "image threat vector", "image based vector", "QR code"]]
+      ],
+      "why": "A message describes the channel. A QR code is an image carrying data. The question can focus on either layer of the same event."
+    }
+  },
+  "vulnerabilities-and-attack-surfaces": {
+    "also": [
+      ["A company opens a customer support portal that meets all its security requirements. Why might its attack surface still grow?", "The portal adds a place where outside users can interact with company systems. A new interaction point need not have a known flaw."],
+      ["The vendor still ships updates for one workstation model but ended support for another. Why do they need different maintenance plans?", "The first can receive missing updates. The unsupported model needs a replacement plan or an approved alternative because normal fixes have ended."],
+      ["A department buys a file service without IT approval. Does the fact that it is a paid business product settle the governance concern?", "No. An unapproved service is still shadow IT. Follow the organization's review process and move sensitive work to an approved service."]
+    ],
+    "pair": {
+      "prompt": "What maintenance status fits each laptop?",
+      "cases": [
+        ["The supplier released a correction last month. It has not been installed.", ["Unpatched", "missing patch", "not patched", "out of date"]],
+        ["The supplier has permanently ended normal updates for this model.", ["Unsupported", "end of support", "end of life", "EOL", "EOS", "no longer supported"]]
+      ],
+      "why": "For an unpatched laptop, a fix is waiting. For an unsupported laptop, the organization can no longer rely on routine supplier fixes."
+    }
+  },
+  "social-engineering": {
+    "also": [
+      ["A director asks a clerk to skip the second approval because a deadline is near. Why should the clerk pause even if the name is familiar?", "Pressure to skip an established check is a warning sign. Verify the request independently and follow the normal approval rules."],
+      ["An employee receives a suspicious voice message instead of a text. How does the channel change the classification?", "A voice request is vishing. An SMS request is smishing. The claimed identity and the requested action could be identical."],
+      ["A vendor requests a bank change and supplies a number for confirmation. Which number should the clerk call instead?", "Use the independently maintained number already on file. A contact supplied in the same unverified request cannot independently confirm it."]
+    ],
+    "pair": {
+      "prompt": "What is the channel-specific name for each suspected scam?",
+      "cases": [
+        ["An apparent bank warning arrives as an SMS.", ["Smishing", "SMS phishing", "text phishing", "text message phishing"]],
+        ["The same warning arrives as a recorded phone call.", ["Vishing", "voice phishing", "phone phishing", "telephone phishing"]]
+      ],
+      "why": "Smishing is named for SMS. Vishing is named for voice. Verify either warning through a contact you already trust."
+    }
+  },
+  "malware": {
+    "also": [
+      ["A shared drive stops opening after a power failure. Is that enough to call the incident ransomware?", "No. An outage can also make files unavailable. Unexpected encryption together with a demand for payment would support a ransomware assessment."],
+      ["A program displays unwanted adverts and collects browsing information without consent. Can both labels apply?", "Yes. Adware describes the advertising behavior. Spyware describes the undisclosed monitoring. They are not mutually exclusive."],
+      ["A hospital loses access to records and sees a payment demand. What has to continue while responders contain the incident?", "Patient care. Invoke approved downtime procedures and coordinate containment with clinical staff so the response does not create a new safety risk."]
+    ],
+    "pair": {
+      "prompt": "Which category describes the behavior in the report?",
+      "cases": [
+        ["The unwanted software repeatedly displays advertisements.", ["Adware", "advertising software"]],
+        ["The unwanted software secretly collects private browsing activity.", ["Spyware", "tracking software"]]
+      ],
+      "why": "Adware is about unwanted advertising. Spyware is about covert collection. Classify the behavior the report actually describes."
+    }
+  },
+  "physical-attacks": {
+    "also": [
+      ["The access system shows one badge event, but a camera shows two people entering together. Which access rule may have failed?", "Each person should complete an individual entry check. The second entry is consistent with tailgating and warrants verification."],
+      ["A customer reports that someone watched them enter a PIN. Does the report establish that a card reader was altered?", "No. The report describes shoulder surfing. Skimming would involve unauthorized collection of card data by a device."],
+      ["A clerk reports a payment terminal that looks altered. Why use another approved terminal and leave this one alone?", "Taking the suspect terminal out of service protects customers. Leaving it undisturbed preserves evidence for the team notified under the incident plan."]
+    ],
+    "pair": {
+      "prompt": "Which physical security incident fits the evidence?",
+      "cases": [
+        ["A witness saw a bystander reading private details over a customer's shoulder.", ["Shoulder surfing", "shoulder surf"]],
+        ["A technician confirmed an unauthorized reader captured payment card data.", ["Skimming", "card skimming", "credit card skimming"]]
+      ],
+      "why": "Shoulder surfing relies on someone observing information. Skimming involves a device reading card data."
+    }
+  },
+  "network-attacks": {
+    "also": [
+      ["A service interruption keeps staff from their records. The records remain private and accurate. Which CIA objective needs attention?", "Availability. The relevant loss is timely access for authorized staff, even if no information was disclosed or changed."],
+      ["A shop's website was unreachable during a sale. Why is calling it a distributed denial of service premature?", "Neither intent nor a distributed source is established. Demand, a failed service or a connectivity problem could also explain an outage."],
+      ["One branch gets an incorrect address for a site that works elsewhere. Which records could explain the difference?", "Compare the branch's resolver records with the approved DNS records. The name lookup can be wrong while the destination itself remains available."]
+    ],
+    "pair": {
+      "prompt": "Which network service should the support team review first?",
+      "cases": [
+        ["Office laptops have valid network settings but receive the wrong address for a site name.", ["DNS", "Domain Name System", "DNS resolver"]],
+        ["Office laptops cannot renew their assigned temporary addresses.", ["DHCP", "Dynamic Host Configuration Protocol", "DHCP server"]]
+      ],
+      "why": "A lookup for the site's name depends on DNS. A lease for the laptop's own address depends on DHCP."
+    }
+  },
+  "application-attacks": {
+    "also": [
+      ["An employee can sign in to a staff directory. Does that decision also entitle the employee to change another person's record?", "No. The app must check the employee's permission for the specific action and record. Successful sign-in alone cannot settle either question."],
+      ["Which boundary is crossed if a regular employee is mistakenly given a manager-only approval right?", "A vertical authorization boundary. A horizontal failure would cross between peer accounts at the same level."],
+      ["Two clerks receive confirmations for the last room at the same instant. What should the booking system guarantee?", "Checking availability and reserving the room must act as one operation. Only one booking may commit for the last room."]
+    ],
+    "pair": {
+      "prompt": "Which direction does the documented permission error cross?",
+      "cases": [
+        ["A clerk receives the private record of another clerk with the same role.", ["Horizontal", "horizontal authorization failure", "horizontal access"]],
+        ["A clerk receives a right reserved for a manager.", ["Vertical", "vertical authorization failure", "vertical access"]]
+      ],
+      "why": "Horizontal means across peers. Vertical means crossing a privilege level. Use the roles involved to tell them apart."
+    }
+  },
+  "credential-attacks": {
+    "also": [
+      ["An employee's account is temporarily locked. What additional evidence would establish whether the application granted access?", "Review the recorded sign-in result and application access decision. The lockout describes a restriction, not a successful entry."],
+      ["A support agent sees a sign-in delay, but the account remains available. How is that different from a lockout?", "Throttling limits how often an attempt can be made. A lockout makes the account unavailable until the policy allows release."],
+      ["Support sees a denied second factor for a sign-in the employee does not recognize. What should support do without overstating the evidence?", "Follow the account protection process and review recorded outcomes. A denial warrants investigation but does not establish that the application granted access."]
+    ],
+    "pair": {
+      "prompt": "Which protective policy explains the account status?",
+      "cases": [
+        ["The service adds a delay before the next sign-in attempt.", ["Throttling", "rate limiting", "sign in throttling", "login throttling", "rate limit"]],
+        ["The service disables sign-in for the account until a release condition is met.", ["Account lockout", "lockout", "account lock", "login lockout"]]
+      ],
+      "why": "Throttling slows requests. Lockout restricts the account itself. A support team should check the recorded status before recommending a remedy."
+    }
+  },
+  "indicators-of-compromise": {
+    "also": [
+      ["A workstation alert matches a known suspicious file. Why corroborate it before declaring an incident?", "An indicator is a clue. The team still needs the file's context, the recorded activity and other supporting evidence to establish what happened."],
+      ["Two reports match the same shared network address. Why is that less specific than matching the digest of a file?", "Several unrelated devices may share an address. A file digest refers to particular content, so it narrows the comparison."],
+      ["A travel alert coincides with an employee connecting through an approved VPN. Why might the apparent distance be misleading?", "A location estimate can reflect the VPN exit point. Check event times, device records and the employee's account before drawing a conclusion."]
+    ],
+    "pair": {
+      "prompt": "Which value is the analyst comparing?",
+      "cases": [
+        ["A short fingerprint calculated from the bytes of a file.", ["File hash", "hash", "digest", "message digest", "cryptographic hash"]],
+        ["A numeric source on the network that several devices may share.", ["IP address", "IP", "source IP", "source IP address", "Internet Protocol address"]]
+      ],
+      "why": "A file hash describes content. An IP address describes a network endpoint and can be shared. Neither identifies the person responsible on its own."
+    }
+  },
+  "ai-threats-and-vulnerabilities": {
+    "also": [
+      ["An assistant cites a precise clause in a policy that the publisher confirms never existed. How should a reviewer describe this?", "A hallucination. The output looks convincing but lacks factual support. Check the real policy before relying on it."],
+      ["A model gives equally accurate results across groups, but no one can explain an individual decision. What problem is demonstrated?", "Poor explainability. Unclear reasoning alone does not establish systematic bias against a group."],
+      ["A public writing assistant offers to summarize an employee's medical appeal. Where should the employee take the document?", "Use the approved confidential benefits channel. Do not submit sensitive records to an unapproved service, regardless of the promised convenience."]
+    ],
+    "pair": {
+      "prompt": "Which AI quality problem does each review uncover?",
+      "cases": [
+        ["The assistant invents a court ruling that was never issued.", ["Hallucination", "AI hallucination", "fabrication", "hallucinating"]],
+        ["The assistant systematically rates equally qualified applicants lower for one demographic group.", ["Bias", "algorithmic bias", "model bias", "systematic bias", "discrimination"]]
+      ],
+      "why": "An invented fact points to hallucination. An unfair pattern of decisions across comparable groups points to bias."
+    }
+  }
+}

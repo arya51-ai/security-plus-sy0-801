@@ -5,7 +5,9 @@
 **Source video:** [The CIA Triad](https://www.youtube.com/watch?v=dtxmcv1lBKk)
 **Video summary:** [video-summaries/03-cia-triad.md](../../video-summaries/03-cia-triad.md)
 
-Sometimes called the AIC triad to avoid confusion with the U.S. Central Intelligence Agency. CIA is the common name.
+A payroll file leaks. A payroll file is changed. A payroll file cannot be opened on payday. Those are three different failures: **confidentiality**, **integrity** and **availability**. Almost every control on this exam protects at least one of them.
+
+You may also see it called the AIC triad, to avoid confusion with the U.S. Central Intelligence Agency.
 
 ## Confidentiality
 Only authorized people can access the data.

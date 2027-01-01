@@ -5,6 +5,8 @@
 **Source video:** [Zero Trust](https://www.youtube.com/watch?v=JQo9OBdKJsw)
 **Video summary:** [video-summaries/06-zero-trust.md](../../video-summaries/06-zero-trust.md)
 
+An attacker steals one password and connects to the office network. If the network trusts everyone inside it, the attacker now reaches everything. **Zero Trust** checks every request instead. **Least privilege** keeps each account small, so one stolen password opens very little.
+
 ## Authorization is more than a username
 Access can depend on job role, physical location, whether the device is trusted, and time of day. A help desk tech may view a hardware database; the manager may change it; everyone else may have no access.
 

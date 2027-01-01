@@ -55,14 +55,14 @@ const shuffle=list=>{
   return result;
 };
 const key='sy0801.study.v1';
-let state={read:{},history:{},recall:{},labs:{},rounds:[],active:{},pretest:{},explain:{},shaky:{}};
+let state={read:{},history:{},recall:{},labs:{},rounds:[],active:{},pretest:{},explain:{},shaky:{},terms:{}};
 let session,clock,deck,route;
 function warn(){
   $('#notice').hidden=false;
   $('#notice').textContent='Browser storage unavailable. You can study, but new progress may not survive a reload.';
 }
 try{Object.assign(state,JSON.parse(localStorage.getItem(key)||'{}'))}catch{warn()}
-state.pretest??={};state.explain??={};state.shaky??={};
+state.pretest??={};state.explain??={};state.shaky??={};state.terms??={};
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{warn()}}
 const missed=()=>all.filter(k=>state.history[k]?.last===false);
 const shaky=()=>all.filter(k=>state.shaky[k]);
@@ -87,6 +87,7 @@ function todayPlan(){
     ${missed().length?link('drill/misses','Missed questions · '+missed().length,'chip'):''}
     ${shaky().length?link('drill/shaky','Guessed right · '+shaky().length,'chip'):''}
     ${weak.length?link('drill/weak','Weak topics · '+weak.length,'chip'):''}
+    ${link('glossary/drill','Glossary recall · 8 terms','chip')}
     ${!next&&!due().length&&!missed().length&&!shaky().length&&!weak.length?'<p class="muted">Nothing due. Read the next lesson or take a short mix.</p>':''}
     </div></section>`;
 }
@@ -129,7 +130,8 @@ function learn(){
     <h2 class="gap">Quick practice</h2><div class="panel flush mt">
     ${feature('drill/quick','star','Five-minute mix','5 questions · one per domain',5)}
     ${feature('cards/all','cards','Flashcards',due().length?`${due().length} due for review`:'10 cards · recall before revealing',3)}
-    ${feature('lab','lab','Field lab','Work through a real-world case',1)}</div>
+    ${feature('lab','lab','Field lab','Work through a real-world case',1)}
+    ${feature('glossary/drill','book','Glossary recall','8 acronyms · say the meaning first',4)}</div>
     <h2 class="gap">Find a lesson</h2><input class="search" id="find" type="search" aria-label="Search lessons" placeholder="Try “zero trust” or “4.7”"><div id="matches"></div>
     <div class="label">${icon('check')}Study bank complete · 50/50 topics</div></aside></div>`;
   main.querySelectorAll('details').forEach((el,d)=>el.ontoggle=()=>{if(el.open)state.open=d;else if(state.open===d)delete state.open});
@@ -436,15 +438,59 @@ function lab(index){
     $('#debrief').scrollIntoView();
   };
 }
-function glossary(){
-  main.innerHTML=`<section class="narrow">${heading('Glossary',`${terms.length} acronym entries from the <a href="${bank.blueprint}" target="_blank">V8 objectives</a>.`)}
-    <input type="search" id="term" class="search" aria-label="Find a term" placeholder="Search by acronym or meaning">
-    <div class="panel flush" id="terms"></div></section>`;
+function glossary(mode){
+  if(mode==='drill')return glossaryDrill();
+  main.innerHTML=`<section class="narrow">${heading('Glossary',`${terms.length} exam acronyms. Each card has the expansion, a plain definition, and a memory cue.`)}
+    <div class="actions"><button class="primary" id="drillTerms">Practice 8 terms</button></div>
+    <input type="search" id="term" class="search" aria-label="Find a term" placeholder="Search by acronym, expansion, or definition">
+    <div class="letters" id="letters"></div>
+    <div class="termgrid" id="terms"></div></section>`;
+  const letters=[...new Set(terms.map(t=>t.k[0].toUpperCase()))];
+  $('#letters').innerHTML=`<button class="chip" data-letter="">All</button>`+letters.map(l=>`<button class="chip" data-letter="${l}">${l}</button>`).join('');
+  let letter='';
   function filter(){
     const s=$('#term').value.trim().toLowerCase();
-    $('#terms').innerHTML=terms.filter(t=>t.join(' ').toLowerCase().includes(s)).map(([k,v])=>`<div class="term"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join('')||'<div class="panel">No match. Try a shorter word.</div>';
+    const rows=terms.filter(t=>(!letter||t.k[0].toUpperCase()===letter)&&`${t.k} ${t.name} ${t.def} ${t.cue}`.toLowerCase().includes(s));
+    $('#terms').innerHTML=rows.map(t=>`<article class="termcard"><div class="between"><b>${esc(t.k)}</b><span class="meta">${esc(t.name)}</span></div><p>${esc(t.def)}</p><small>${esc(t.cue)}</small></article>`).join('')||'<div class="panel">No match. Try a shorter word.</div>';
   }
-  $('#term').oninput=filter;filter();
+  $('#term').oninput=filter;
+  $('#letters').onclick=e=>{
+    const btn=e.target.closest('[data-letter]');
+    if(!btn)return;
+    letter=btn.dataset.letter;
+    $('#letters').querySelectorAll('[data-letter]').forEach(el=>el.classList.toggle('selected',el===btn));
+    filter();
+  };
+  $('#drillTerms').onclick=()=>location.hash='glossary/drill';
+  filter();
+}
+function glossaryDrill(){
+  const known=state.terms||{};
+  const queue=shuffle(terms).sort((a,b)=>(known[a.k]?.due||0)-(known[b.k]?.due||0)).slice(0,8);
+  let i=0, shown=false, got=0;
+  function paint(){
+    if(i>=queue.length){
+      main.innerHTML=`<section class="narrow">${trail('glossary','Glossary')}<div class="panel"><h1>${got} of ${queue.length} recalled</h1><p class="muted mt">Missed terms come back first next time.</p><div class="actions"><button class="primary" id="againTerms">Another 8</button>${link('learn','Study map')}</div></div></section>`;
+      $('#againTerms').onclick=glossaryDrill;return;
+    }
+    const t=queue[i];
+    main.innerHTML=`<section class="narrow">${trail('glossary','Glossary')}${bar('Glossary recall',i+1,queue.length)}
+      <article class="panel termcard flash"><div class="eyebrow">${esc(t.k)}</div><h2>${shown?esc(t.name):'What does this acronym mean?'}</h2>
+      ${shown?`<p>${esc(t.def)}</p><small>${esc(t.cue)}</small>`:'<small>Say the expansion and the meaning before you check.</small>'}</article>
+      <div class="actions center">${shown?'<button data-miss>Missed</button><button class="primary" data-got>Got it</button>':'<button class="primary" data-reveal>Reveal</button>'}</div></section>`;
+    if(!shown)$('[data-reveal]').onclick=()=>{shown=true;paint()};
+    else {
+      const rate=ok=>{
+        state.terms??={};
+        state.terms[t.k]={due:Date.now()+(ok?3:0)*86400000};
+        if(ok)got++;
+        save();i++;shown=false;paint();
+      };
+      $('[data-miss]').onclick=()=>rate(false);
+      $('[data-got]').onclick=()=>rate(true);
+    }
+  }
+  paint();
 }
 function render(){
   clearInterval(clock);
@@ -461,7 +507,7 @@ function render(){
   else if(view==='score'&&state.rounds[+id])score(state.rounds[+id]);
   else if(view==='cards')openDeck(id);
   else if(view==='lab')lab(id);
-  else if(view==='glossary')glossary();
+  else if(view==='glossary')glossary(id);
   else learn();
   main.dataset.route=route;
   document.title=(main.querySelector('h1')?.textContent||'Practice')+' · Security+ SY0-801';

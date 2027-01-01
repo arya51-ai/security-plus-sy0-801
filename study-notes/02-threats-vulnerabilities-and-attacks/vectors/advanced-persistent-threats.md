@@ -17,11 +17,11 @@ A long-running effort directed at sensitive records fits this pattern better tha
 
 **Dwell time** runs from initial compromise to detection. For an incident that began Monday at noon and was detected Thursday at noon, dwell time was three days. Recovery could take much longer.
 
-The instructor compares roughly 146 days in 2015 with 14 days in 2025. Treat these as figures quoted in the lesson, not universal benchmarks or thresholds for calling something an APT.
+One comparison puts typical dwell time at roughly 146 days in 2015 and 14 days in 2025. Treat these as quoted figures, not universal benchmarks or thresholds for calling something an APT.
 
 ## Example: Salt Typhoon
 
-In the National Guard case described in the lesson, the instructor reports roughly 245 days before detection. Review the full period when assessing possible exposure of personnel records and internal documentation. The later public announcement does not set the detection date.
+Salt Typhoon was reportedly inside a National Guard network for roughly 245 days before detection. Review the full period when assessing possible exposure of personnel records and internal documentation. The later public announcement does not set the detection date.
 
 ## Exam traps
 

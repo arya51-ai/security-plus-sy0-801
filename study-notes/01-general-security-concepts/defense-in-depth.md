@@ -5,6 +5,8 @@
 **Source video:** [Defense in Depth](https://www.youtube.com/watch?v=wBTMyD_lp_A)
 **Video summary:** [video-summaries/02-defense-in-depth.md](../../video-summaries/02-defense-in-depth.md)
 
+A thief copies a master key and walks past the front desk. The server room still needs a badge, the rack is locked, and the stolen drive is encrypted. One control failed and the data is still safe. That is **defense in depth**.
+
 ## Definition
 Defense in depth means layering multiple security controls so that no single control has to stop every attack. If one control fails, another control can still block or contain the attacker.
 
@@ -12,7 +14,7 @@ Defense in depth means layering multiple security controls so that no single con
 - An unpatched server can be shielded by a firewall until the patch is installed.
 - Layering also limits blast radius: one compromised device should not give free movement across the organization.
 
-## Layers used in the video
+## The layers
 - **Physical:** locked doors, fences, locked racks, cameras. Physical access can expose hardware even when network access is restricted.
 - **Technical:** firewalls, MFA, centralized authentication such as Active Directory, full-disk encryption so stolen hardware does not yield readable data.
 - **Administrative / managerial:** building access policies, onboarding and offboarding procedures, backup-media handling rules.

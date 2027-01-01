@@ -17,7 +17,7 @@ A **zero-day vulnerability** is a newly recognized weakness for which defenders 
 
 ## Example: the gap before a patch
 
-The instructor discusses examples affecting SQL Server, Windows and the Linux kernel. The useful comparison is timing: when did defenders know, when was real-world impact reported, and when could affected systems receive a fix?
+Zero-day flaws have affected SQL Server, Windows and the Linux kernel. The useful comparison is timing: when did defenders know, when was real-world impact reported, and when could affected systems receive a fix?
 
 If the supplier recommends a temporary configuration change before a patch exists, assess and apply it where appropriate. Track affected assets, evaluate the update when released and verify deployment. Revisit temporary controls afterward.
 

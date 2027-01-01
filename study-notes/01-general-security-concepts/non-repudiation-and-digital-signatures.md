@@ -4,9 +4,8 @@
 **Objective:** 1.1 Explain security concepts and controls
 **Source video:** [Non-repudiation - SY0-801 V8 - 1.1](https://www.youtube.com/watch?v=CYaG_clGRgU)
 **Video summary:** [video-summaries/01-1-non-repudiation.md](../../video-summaries/01-1-non-repudiation.md)
-**Also filled from:** [Hashing and Digital Signatures - SY0-801 V8 - 1.3](https://www.youtube.com/watch?v=x_yGRSG3q4A) · [video-summaries/14-hashing-and-digital-signatures.md](../../video-summaries/14-hashing-and-digital-signatures.md)
 
-**Also covers:** 1.3 Digital signatures and hashing.
+A manager approves a large payment by email, then says, "I never sent that." **Non-repudiation** means you hold evidence strong enough to settle the argument. A **digital signature** is how you usually get it.
 
 ## Five-line memory aid
 
@@ -16,7 +15,7 @@
 - **Origin:** the signature ties that content to the corresponding signing key.
 - **Non-repudiation:** with reliable identity binding and key custody, a third party can evaluate that evidence later.
 
-The lesson's “encrypt the hash” shortcut is a mnemonic, not a general description of signing. A signature scheme specifies how it uses hashing. Verification returns a valid or invalid result; it need not decrypt anything or recover a digest. Public and private keys are not interchangeable.
+The “encrypt the hash” shortcut is a mnemonic, not a general description of signing. A signature scheme specifies how it uses hashing. Verification returns a valid or invalid result; it need not decrypt anything or recover a digest. Public and private keys are not interchangeable.
 
 ## Non-repudiation
 
@@ -26,7 +25,7 @@ A witnessed signature on a paper contract gives someone evidence if the signer l
 
 ## Hashing for integrity
 
-A **hash**, **message digest** or **fingerprint** represents data in a compact form. With the same algorithm, identical bytes always give the same digest. In the video, changing one character in an 8.1 MB encyclopedia produces a different digest.
+A **hash**, **message digest** or **fingerprint** represents data in a compact form. With the same algorithm, identical bytes always give the same digest. Changing one character in an 8.1 MB encyclopedia produces a different digest.
 
 A mismatch signals a difference. A match against a **trusted** reference supports integrity. Anyone can calculate a digest, so receiving a file and its hash together does not independently establish an author.
 
@@ -57,6 +56,7 @@ Signing and encryption solve different problems. Alice signs as **Alice**. To ke
 
 ## Sources
 
+- [Hashing and Digital Signatures - SY0-801 V8 - 1.3](https://www.youtube.com/watch?v=x_yGRSG3q4A) · [video-summaries/14-hashing-and-digital-signatures.md](../../video-summaries/14-hashing-and-digital-signatures.md)
 - [CompTIA SY0-801 v2.0, objective 1.1 and 1.3](../../source-material/text/CompTIA_Security_SY0-801_Exam_Objectives_2.0.txt)
 - [Messer transcript 05: Non-repudiation](../../video-summaries/transcripts/05-non-repudiation-comptia-security-sy0-801-v8-1-1.txt)
 - [Messer transcript 14: Hashing and Digital Signatures](../../video-summaries/transcripts/14-hashing-and-digital-signatures-comptia-security-sy0-801-v8-1-3.txt)

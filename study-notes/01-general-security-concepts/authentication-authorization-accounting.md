@@ -5,12 +5,14 @@
 **Source video:** [Authentication, Authorization, and Accounting](https://www.youtube.com/watch?v=MwEY32PWy0c)
 **Video summary:** [video-summaries/04-aaa.md](../../video-summaries/04-aaa.md)
 
+A hotel clerk signs in, opens a booking and tries to issue a refund. Three questions follow. Is this really the clerk? May a clerk issue refunds? What gets written down? Those are **authentication**, **authorization** and **accounting**.
+
 ## Identification comes first
 Identification is the claim of identity, usually a username. Authentication is proving that claim.
 
 ## The three A's
 - **Authentication:** prove you are who you say you are. Often a password or another factor.
-- **Authorization:** after identity is proven, grant the access that person should have. Finance vs marketing is the video example.
+- **Authorization:** after identity is proven, grant the access that person should have. Finance staff and marketing staff should see different files.
 - **Accounting:** record logon, resource use, and logoff so activity can be reconstructed later.
 
 ## AAA server flow

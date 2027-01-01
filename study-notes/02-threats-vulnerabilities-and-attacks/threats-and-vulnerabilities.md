@@ -9,6 +9,8 @@
 - [video-summaries/16-threat-intelligence.md](../../video-summaries/16-threat-intelligence.md)
 - [video-summaries/17-analyzing-vulnerabilities.md](../../video-summaries/17-analyzing-vulnerabilities.md)
 
+A storm is coming and the roof has a hole. The storm is the **threat**. The hole is the **vulnerability**. How likely the rain is, and what it would ruin, is the **risk**. Keep those three words apart and many exam questions get easier.
+
 ## Threats and threat intelligence
 
 A **threat** is a circumstance or event with the potential to cause harm. A **vulnerability** is a weakness that makes harm possible. **Risk** depends on how likely the harmful event is and how severe its consequences would be.
@@ -21,7 +23,7 @@ Threat intelligence is used across the organization:
 - Management choosing future security
 - Security operations watching for attacks every day
 
-Practical uses from the video:
+Practical uses:
 
 - Watch the **Open Threat Exchange** for current internet risks
 - Notice which services or data types attackers prefer
@@ -83,7 +85,7 @@ Evaluate every threat for both likelihood and impact. That pairing usually sits 
 
 ## Threat intelligence lifecycle
 
-The video presents one example lifecycle. An organization may use fewer or more steps.
+This is one example lifecycle. An organization may use fewer or more steps.
 
 1. **Planning:** decide where intelligence will come from and what will be done with it.
 2. **Collecting:** pull data from internal systems or from a third party.
@@ -106,7 +108,7 @@ You can assign your own risk values. Much of that research is already attached t
 
 **Prioritization example:** A bulletin describes a critical flaw in software the company has retired. A second bulletin describes a lower-severity issue affecting the only live payroll system just before payday. Confirm the inventory and prioritize the applicable payroll fix. The first score hasn't changed; the organization's exposure has.
 
-### Vulnerability types named in the video
+### Vulnerability types to know
 
 - **Applications:** desktop, mobile, and anything that runs on an operating system
 - **Web applications:** especially the web server backend or the backend database

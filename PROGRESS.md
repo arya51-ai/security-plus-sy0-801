@@ -4,14 +4,16 @@
 
 | Domain | Exam weight | Notes | Questions | Written |
 | --- | ---: | ---: | ---: | ---: |
-| General Security Concepts | 16% | 12/12 | 96 | 100% |
-| Threats, Vulnerabilities, and Attacks | 24% | 12/12 | 207 | 100% |
-| Security Architecture | 19% | 9/9 | 58 | 100% |
-| Security Operations | 27% | 9/9 | 81 | 100% |
-| Security Program Management and Oversight | 14% | 8/8 | 48 | 100% |
+| General Security Concepts | 16% | 12/12 | 97 | 100% |
+| Threats, Vulnerabilities, and Attacks | 24% | 12/12 | 216 | 100% |
+| Security Architecture | 19% | 9/9 | 69 | 100% |
+| Security Operations | 27% | 9/9 | 98 | 100% |
+| Security Program Management and Oversight | 14% | 8/8 | 62 | 100% |
 
-- 515 multiple-choice questions total, including 25 orientation and beginner questions outside the five domains.
-- 5 primers, 21 linked deep dives, 150 recall cards, 106 acronym entries and 12 field cases (48 decisions).
+- 567 multiple-choice questions total, including 25 orientation and beginner questions outside the five domains.
+- 5 primers, 21 linked deep dives, 106 acronym entries and 12 field cases (48 decisions).
+- 165 flashcards with two prompts each, 55 paired scenarios and a reverse acronym drill. See [Recall practice](canvas.html#memory).
+- 12 exam-style tasks where you order steps or match items, for performance-based question practice.
 - Counts describe this bank, not your readiness or the percentage of possible exam questions covered.
 - Check personal results in [Practice](canvas.html#practice). The [official CompTIA V8 page](https://www.comptia.org/en-us/certifications/security/v8/) says its examples are not exhaustive.
 

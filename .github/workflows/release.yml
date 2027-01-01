@@ -28,6 +28,9 @@ jobs:
       - name: Install desktop toolchain
         working-directory: desktop
         run: npm ci
+      - name: Verify the offline course and release version
+        working-directory: desktop
+        run: npm run smoke
       - name: Build installers
         working-directory: desktop
         run: npm run ${{ matrix.script }}

@@ -35,6 +35,24 @@ For a contractor repairing one application, create a named, expiring account wit
 
 An encrypted administration session over the broken production route is still **in-band**. Independence matters: a management network relying on the same failed switch may be inaccessible precisely when needed.
 
+## Ports worth memorizing
+
+The objectives do not publish a port list, but firewall and log questions are much faster when you know these defaults. A service can be moved to another port, so a port number is a clue, not proof.
+
+| Service | Default port | Protected version | Default port |
+| --- | --- | --- | --- |
+| FTP | TCP 20, 21 | SFTP (over SSH) | TCP 22 |
+| Telnet | TCP 23 | SSH | TCP 22 |
+| DNS | UDP/TCP 53 | DNS over TLS | TCP 853 |
+| HTTP | TCP 80 | HTTPS | TCP 443 |
+| POP3 | TCP 110 | POP3S | TCP 995 |
+| IMAP | TCP 143 | IMAPS | TCP 993 |
+| SNMP | UDP 161, traps 162 | SNMPv3 | Same ports |
+| LDAP | TCP 389 | LDAPS | TCP 636 |
+| SMTP relay | TCP 25 | Mail submission with TLS | TCP 587 or 465 |
+
+Also learn **RDP** on TCP 3389, **RADIUS** on UDP 1812 and 1813, **TACACS+** on TCP 49, **Kerberos** on port 88 and **SMB** on TCP 445.
+
 ## Security Service Edge (SSE)
 
 **SSE** delivers security controls from the cloud for users accessing websites, cloud services and private applications. Recognize the bundle by its jobs:
@@ -63,3 +81,4 @@ Related: [Zero Trust](zero-trust-architecture.md) · [Identity management](ident
 - [NIST SP 800-53r5](../../source-material/d3/nist-controls.txt), AC-2, AC-6 and SC-37; [NIST SP 800-207](../../source-material/text/NIST.SP.800-207_Zero_Trust.txt), §§2.1 and 3.2.
 - [Signal](../../source-material/d3/messaging.txt), Share Without Insecurity; [AWS Transfer Family](../../source-material/d3/sftp.txt), SFTP and FTPS; [RFC 4217](../../source-material/d3/ftp-tls.txt), abstract (protocol name, not version guidance).
 - [Microsoft SSE](../../source-material/d3/sse.txt), Relationship between SSE and SASE and FAQ 01–04.
+- Port defaults: [IANA service name and port number registry](https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml).

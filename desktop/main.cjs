@@ -37,7 +37,7 @@ function createWindow() {
     ...bounds,
     minWidth: 390,
     minHeight: 640,
-    backgroundColor: '#0b1020',
+    backgroundColor: '#11171c',
     title: 'Security+ Study',
     autoHideMenuBar: process.platform !== 'darwin',
     webPreferences: {
@@ -70,6 +70,7 @@ function setMenu() {
     {label: 'Practice', accelerator: 'CmdOrCtrl+2', click: () => go('#practice')},
     {label: 'Field lab', accelerator: 'CmdOrCtrl+3', click: () => go('#lab')},
     {label: 'Glossary', accelerator: 'CmdOrCtrl+4', click: () => go('#glossary')},
+    {label: 'Recall practice', accelerator: 'CmdOrCtrl+5', click: () => go('#memory')},
     {type: 'separator'},
     {role: 'reload'},
     {role: 'togglefullscreen'}

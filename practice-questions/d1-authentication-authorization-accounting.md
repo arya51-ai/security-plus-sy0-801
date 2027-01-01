@@ -17,26 +17,35 @@ An analyst completes MFA and opens a dashboard. After a departmental transfer, o
 
 **Answer:** B
 **Explanation:** Authentication succeeded and the application allows viewing. Exporting is a separate action governed by authorization.
+**Not A:** MFA enrollment is part of authentication. The analyst already signed in and can open the dashboard; export is a permission check.
+**Not C:** VPN session times show when a connection was open. They do not decide whether the new role may export.
+**Not D:** A laptop certificate helps authenticate the device. The denial is about the export action after the analyst is already in the app.
 
 ## 2
 A VPN policy requires both a verified user and a company-issued laptop identity. The user has passed MFA. Which evidence establishes control of the device identity in certificate-based TLS?
-- A. A copy of the laptop’s public certificate
-- B. A username that matches the laptop’s asset record
-- C. A connection from the company’s wireless network
-- D. A validated device certificate and proof of its private key
+- A. A copy of the laptop’s public device certificate
+- B. A username that matches the laptop asset inventory
+- C. A live connection that came from the company wireless network
+- D. A valid device certificate and proof of its private key
 
 **Answer:** D
 **Explanation:** The chain authenticates the certificate binding and the device proves it controls the corresponding private key. A public certificate alone can be copied.
+**Not A:** A public certificate can be copied onto another machine. Possession of the file does not prove the laptop holds the matching private key.
+**Not B:** A matching username and asset record links names in inventory. It does not prove the device can use the certificate's private key.
+**Not C:** Connecting from company wireless shows network location. The VPN still needs proof that this laptop controls the device identity.
 
 ## 3
 Staff have the correct roles and sign in individually. An auditor knows who could approve a refund but cannot tell who approved a specific one. What should the application add?
-- A. An event recording actor, refund identifier, time and outcome
-- B. A report of every employee with the refund role
-- C. A second authentication factor for the finance team
+- A. A record of actor, refund ID, time and outcome
+- B. A report of every employee who holds the refund role
+- C. A second authentication factor required for finance staff
 - D. A shorter maximum session duration for approvers
 
 **Answer:** A
 **Explanation:** Accounting records actual activity. A permissions report describes possible actions, not the action taken.
+**Not B:** A role report lists who could approve a refund. The auditor already knows that; the missing piece is who approved this refund.
+**Not C:** A second factor strengthens proof of identity at sign-in. It does not record which person approved a particular refund.
+**Not D:** A shorter session limits how long an approver stays signed in. It does not create a record of who approved the refund.
 
 ## 4
 All dispatchers need the same three rights, and the set changes quarterly. Which design allows one permission update while retaining individual activity records?
@@ -47,3 +56,6 @@ All dispatchers need the same three rights, and the set changes quarterly. Which
 
 **Answer:** C
 **Explanation:** Group membership centralizes authorization changes while named accounts preserve attribution. Independent permission copies require repeated updates.
+**Not A:** Separate permission copies can keep named accounts. A quarterly change would still require updating each dispatcher instead of one group.
+**Not B:** A common dispatch account makes one permission update easy. Activity records would name the shared account, not the person who acted.
+**Not D:** A shared workstation identity still hides which dispatcher performed an action. Named accounts are needed for individual activity records.

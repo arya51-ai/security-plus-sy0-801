@@ -1,4 +1,29 @@
 {
+  "start-01-computers-and-files": [
+    ["A clerk types a new arrival time but never saves it. Where is the edit usually held while the app runs?", "In working memory (RAM). Without autosave or recovery, losing power loses the edit."],
+    ["What is the difference between a file and the app that opens it?", "The file holds saved data. The app is the software that reads or changes it. Closing the app normally leaves a saved file in place."],
+    ["Why should two desk clerks use separate accounts on one laptop?", "Each clerk gets the permissions needed for their shift, and the activity records can distinguish one account from the other."]
+  ],
+  "start-02-network-addresses": [
+    ["What does a laptop receive with a DHCP lease?", "An IP address it can use for a limited time. The service can also supply settings such as the default gateway and DNS servers."],
+    ["How do a destination IP address and a destination MAC address differ on a routed trip?", "The IP address identifies the remote destination. On the first Ethernet link, the destination MAC address identifies the next hop, usually the local router."],
+    ["The printer works over the local network, but the internet connection is down. Why can staff still print?", "Devices on the same local network can exchange data without sending it through the internet connection."]
+  ],
+  "start-03-web-requests": [
+    ["In https://bookings.example/rooms/12, which part identifies the requested resource on the site?", "The path /rooms/12. The host name identifies the site, and the scheme tells the browser to use HTTPS."],
+    ["What does TLS add to an ordinary web request?", "TLS protects data in transit against disclosure and tampering and normally authenticates the server. It cannot decide who may issue a refund."],
+    ["A booking request receives HTTP 403 Forbidden. What does that tell you about the connection?", "An HTTP server received the request and refused it. A refusal is a response. You need more evidence to identify the exact rule."]
+  ],
+  "start-04-cloud-permissions-and-logs": [
+    ["A downloaded guest list and the live booking service show different times. Which one should the clerk check first, and why?", "Check the live reservation. A downloaded file is a snapshot and can miss later changes unless the copies are synchronized."],
+    ["A clerk signs in successfully but cannot approve refunds. Why is resetting the password unlikely to help?", "The password helped verify identity. The role determines whether the clerk can issue a refund, and a password reset does not change the role."],
+    ["A log entry shows an account requested a refund. What else do you need before concluding the refund went through?", "Check the result for that request. A recorded attempt may have been denied or left pending. Look for confirmed completion."]
+  ],
+  "start-05-risk-and-exam-reasoning": [
+    ["How do you turn an outage into a description of business risk?", "Identify the dependency, the chance of failure and the likely harm. For example, losing the only connection at check-in could leave a lobby full of waiting guests."],
+    ["A protected arrivals list helps the desk work during an outage. Does it reduce the likelihood or the impact of the outage?", "Impact. The connection can fail just as often, but staff can still check in expected guests."],
+    ["A guest cancels just after staff print the emergency list. What does the stale entry illustrate?", "Residual risk. The safeguard helps with an outage, but it cannot capture every later change."]
+  ],
   "authentication-authorization-accounting": [
     ["What does authentication establish when you sign in?", "It checks that you control the authenticators linked to the identity you claim."],
     ["How do authorization and accounting differ?", "Authorization decides what you may do. Accounting records what you did and when."],

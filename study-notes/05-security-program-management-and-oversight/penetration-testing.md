@@ -3,8 +3,6 @@
 **Domain:** 5.0 Security Program Management and Oversight (14%)
 **Objective:** 5.5 Explain concepts associated with audit and assessment activities
 
-**Objective 5.3 connection:** supplier assurance and rules of engagement.
-
 A penetration test is a form of authorized security assessment. From a manager's perspective, its value is the **assurance** a report provides about controls within stated boundaries. Assurance is confidence supported by evidence. It is not a guarantee of safety, a compliance certificate or permission to exceed the approved scope.
 
 ## Authority, scope and consent

@@ -7,7 +7,7 @@
 
 **Local sources:** [Transcript 37](../../../video-summaries/transcripts/37-code-vulnerabilities-comptia-security-sy0-801-v8-2-4.txt) · [CompTIA 2.4](../../../source-material/text/CompTIA_Security_SY0-801_Exam_Objectives_2.0.txt) · [OWASP secrets management](../../../source-material/d2/owasp-secrets.txt)
 
-**Source limitation:** Transcript 37 is truncated mid-sentence after “I'm”. The examples below use only the available portion. The storage and rotation guidance comes from OWASP.
+**Source limitation:** Transcript 37 is truncated mid-sentence after “I'm”. The examples in this lesson use only the available portion. The storage and rotation guidance comes from OWASP.
 
 ## Hardcoded secrets
 
@@ -15,7 +15,7 @@ A **hardcoded secret** is sensitive access material embedded in application code
 
 OWASP recommends managing secrets separately, limiting access, auditing use and supporting rotation. If a secret is exposed, arrange revocation or rotation through the responsible owner. Removing the text from the latest source version is not a revocation.
 
-**Example:** The instructor discusses a Treasury incident involving a third-party service. Include providers in reviews of who manages sensitive access. The example does not establish that a particular secret was hardcoded.
+**Example:** A U.S. Treasury incident involved a third-party service. Include providers in reviews of who manages sensitive access. The example does not establish that a particular secret was hardcoded.
 
 ## Unsafe exception handling
 

@@ -1,0 +1,185 @@
+[
+  {
+    "title": "Order the guest Wi-Fi firewall",
+    "topic": "infrastructure-protection",
+    "kind": "order",
+    "brief": "The firewall reads rules from the top and stops at the first match. Guests use 10.20.0.0/16. They may reach the booking site at 10.10.5.20 and the public internet, both on TCP 443. All other internal addresses (10.0.0.0/8) are off limits. The guest kiosk at 10.20.0.9 is quarantined and may reach nothing.",
+    "prompt": "Put the rules in an order that does exactly that.",
+    "items": [
+      {"text": "DENY 10.20.0.9 to ANY", "why": "The quarantined kiosk is inside the guest range. Any guest permit above this rule would let it out."},
+      {"text": "PERMIT 10.20.0.0/16 to 10.10.5.20, TCP 443", "why": "The booking site is an internal address, so its exception has to come before the internal deny."},
+      {"text": "DENY 10.20.0.0/16 to 10.0.0.0/8", "why": "This closes the rest of the internal network before the broad internet permit is read."},
+      {"text": "PERMIT 10.20.0.0/16 to ANY, TCP 443", "why": "ANY includes internal addresses. It is safe here because the rule above already caught them."},
+      {"text": "DENY ANY to ANY, log", "why": "The catch-all goes last. Nothing below it would ever be read."}
+    ]
+  },
+  {
+    "title": "Work a ransomware incident",
+    "topic": "incident-response",
+    "kind": "order",
+    "brief": "A hotel chain is building its response to ransomware on a front desk laptop. Each action below belongs to one phase of the response.",
+    "prompt": "Put the actions in the order the response should run.",
+    "items": [
+      {"text": "Train the on-call team and approve the isolation playbook", "why": "Preparation. People, authority and tools are ready before anything happens."},
+      {"text": "Confirm the alert is a real incident and set its priority", "why": "Identification. Validate and classify before you commit the team."},
+      {"text": "Quarantine the laptop from the network", "why": "Containment. Stop the spread while the cause is still being worked out."},
+      {"text": "Remove the malware and close the hole it came through", "why": "Eradication. Containment limits harm but leaves the cause in place."},
+      {"text": "Restore verified files and watch for a repeat", "why": "Recovery. Restoring before eradication risks infecting the clean system."},
+      {"text": "Review what happened and assign the fixes", "why": "Post-incident. Lessons learned feed the next round of preparation."}
+    ]
+  },
+  {
+    "title": "Collect evidence before it vanishes",
+    "topic": "digital-forensics",
+    "kind": "order",
+    "brief": "A live server is part of an authorized investigation. Everything below is in scope, and no log or backup is about to expire.",
+    "prompt": "Order the sources from most volatile to least volatile.",
+    "items": [
+      {"text": "CPU registers and cache", "why": "These change constantly and are gone in moments."},
+      {"text": "System memory (RAM)", "why": "RAM holds running processes and keys. It is lost when power is removed."},
+      {"text": "Temporary files and swap space", "why": "They live on disk, but the running system keeps overwriting them."},
+      {"text": "Files on the internal drive", "why": "They survive a shutdown, though normal use can still change them."},
+      {"text": "Archived backup media", "why": "Offline copies change least, so they can wait."}
+    ]
+  },
+  {
+    "title": "Get a certificate for a new site",
+    "topic": "certificates",
+    "kind": "order",
+    "brief": "A clinic is launching a public booking site and needs a certificate from a trusted certificate authority (CA).",
+    "prompt": "Put the steps in order.",
+    "items": [
+      {"text": "Generate a key pair in a protected location", "why": "Everything else depends on this. The private key never leaves the owner."},
+      {"text": "Create a CSR and sign it with the private key", "why": "The request carries the public key and identity details. The signature proves control of the private key."},
+      {"text": "Prove control of the domain to the CA", "why": "Signing the request proves control of a key, not of the domain."},
+      {"text": "The CA signs and issues the certificate", "why": "The CA signs with its own key after the checks pass."},
+      {"text": "Install the certificate with its intermediates", "why": "Browsers need the chain that leads from the site to a root they trust."}
+    ]
+  },
+  {
+    "title": "Name the attack from the log",
+    "topic": "indicators-of-compromise",
+    "kind": "match",
+    "brief": "These entries come from a hotel booking system. All are simulated.",
+    "prompt": "Match each entry to the activity it most likely shows.",
+    "targets": ["Brute force", "Password spraying", "SQL injection", "Directory traversal", "Impossible travel", "DNS cache poisoning"],
+    "items": [
+      {"text": "412 failed sign-ins for user amy in three minutes, all from one address", "answer": 0, "why": "Many guesses against one account is brute force."},
+      {"text": "One failed sign-in each for 212 different users, then the same again an hour later", "answer": 1, "why": "One common password tried across many accounts stays under lockout limits."},
+      {"text": "GET /rooms?id=7' OR '1'='1", "answer": 2, "why": "The quote and the always-true condition try to change the database query."},
+      {"text": "GET /files?name=../../../../etc/passwd", "answer": 3, "why": "Repeated ../ climbs out of the folder the application meant to serve."},
+      {"text": "amy signed in from Sudbury at 10:02 and from Lisbon at 10:31", "answer": 4, "why": "No one covers that distance in 29 minutes. Rule out a VPN or corporate gateway."},
+      {"text": "The resolver returns a wrong address for the bank's domain to every client", "answer": 5, "why": "A false record held in the resolver misdirects everyone who uses it."}
+    ]
+  },
+  {
+    "title": "Sort the control types",
+    "topic": "security-controls",
+    "kind": "match",
+    "brief": "A motel lists its security controls. Classify each by what it is mainly there to do.",
+    "prompt": "Match each control to its type.",
+    "targets": ["Preventive", "Deterrent", "Detective", "Corrective", "Compensating", "Directive"],
+    "items": [
+      {"text": "A badge reader keeps the server room locked", "answer": 0, "why": "It stops entry before it happens."},
+      {"text": "A sign warns that the lot is under video surveillance", "answer": 1, "why": "It discourages people. It does not physically stop them."},
+      {"text": "An alert fires when someone signs in at 3 a.m.", "answer": 2, "why": "It finds activity and reports it."},
+      {"text": "Staff restore a damaged database from backup", "answer": 3, "why": "It returns things to normal after harm."},
+      {"text": "A lock controller that cannot be patched sits behind a strict firewall", "answer": 4, "why": "It stands in for the control you wanted but could not use."},
+      {"text": "A policy says visitors must sign in and be escorted", "answer": 5, "why": "It tells people what to do."}
+    ]
+  },
+  {
+    "title": "Match the service to its port",
+    "topic": "secure-communication-and-access",
+    "kind": "match",
+    "brief": "You are reviewing firewall requests. Each one names a service but leaves out the standard port.",
+    "prompt": "Match each service to its default port.",
+    "targets": ["22", "161", "443", "636", "993", "3389"],
+    "items": [
+      {"text": "SFTP file transfer", "answer": 0, "why": "SFTP runs inside SSH, so it uses TCP 22."},
+      {"text": "SNMP queries to a switch", "answer": 1, "why": "A manager queries agents on UDP 161. Traps go to UDP 162."},
+      {"text": "HTTPS web traffic", "answer": 2, "why": "HTTPS uses TCP 443. Plain HTTP uses 80."},
+      {"text": "LDAPS directory lookups", "answer": 3, "why": "LDAP over TLS uses TCP 636. Plain LDAP uses 389."},
+      {"text": "IMAPS mailbox access", "answer": 4, "why": "IMAP over TLS uses TCP 993. Plain IMAP uses 143."},
+      {"text": "Windows Remote Desktop", "answer": 5, "why": "RDP uses TCP 3389. Keep it off the public internet."}
+    ]
+  },
+  {
+    "title": "Stop the spoofed invoices",
+    "topic": "mitigating-controls",
+    "kind": "match",
+    "brief": "Someone is sending fake invoices that appear to come from your domain. Your mail team is reviewing its controls.",
+    "prompt": "Match each job to the mechanism that does it.",
+    "targets": ["SPF", "DKIM", "DMARC", "BIMI"],
+    "items": [
+      {"text": "Publish which servers may send mail for the domain", "answer": 0, "why": "SPF lists authorized senders for the envelope domain."},
+      {"text": "Show a verified brand logo in supporting inboxes", "answer": 3, "why": "BIMI displays a logo. It does not prove an attachment is safe."},
+      {"text": "Tell receivers to quarantine mail that fails alignment", "answer": 2, "why": "DMARC publishes the handling policy."},
+      {"text": "Add a signature so receivers can detect changes to signed parts", "answer": 1, "why": "DKIM signs selected headers and the body."},
+      {"text": "Check that the visible From domain matches an SPF or DKIM pass", "answer": 2, "why": "Alignment with the From domain is the DMARC test."}
+    ]
+  },
+  {
+    "title": "Price a risk",
+    "topic": "risk-management",
+    "kind": "match",
+    "brief": "Kitchen stock is worth $80,000. Each power failure spoils 25% of it, and one happens every two years. Backup power costs $3,500 a year and would cut the loss to 10% per failure.",
+    "prompt": "Match each measure to its value.",
+    "targets": ["0.5", "$2,500", "$4,000", "$6,000", "$10,000", "$20,000"],
+    "items": [
+      {"text": "Single loss expectancy today", "answer": 5, "why": "SLE = asset value x exposure factor. $80,000 x 0.25 = $20,000."},
+      {"text": "Annualized rate of occurrence", "answer": 0, "why": "Once every two years is 1 / 2 = 0.5 per year."},
+      {"text": "Annualized loss expectancy today", "answer": 4, "why": "ALE = SLE x ARO. $20,000 x 0.5 = $10,000."},
+      {"text": "Annualized loss expectancy with backup power", "answer": 2, "why": "New SLE is $8,000. $8,000 x 0.5 = $4,000."},
+      {"text": "Yearly loss avoided by backup power", "answer": 3, "why": "$10,000 - $4,000 = $6,000."},
+      {"text": "Net yearly benefit after paying for it", "answer": 1, "why": "$6,000 - $3,500 = $2,500, so the control pays for itself."}
+    ]
+  },
+  {
+    "title": "Pick the access model",
+    "topic": "identity-and-access-management",
+    "kind": "match",
+    "brief": "Five teams describe how they decide who gets access.",
+    "prompt": "Match each description to its access control model.",
+    "targets": ["Mandatory (MAC)", "Discretionary (DAC)", "Role-based (RBAC)", "Attribute-based (ABAC)", "Rule-based"],
+    "items": [
+      {"text": "Labels and clearances decide, and file owners cannot override them", "answer": 0, "why": "MAC is enforced by the system through labels."},
+      {"text": "The person who created a file chooses who can open it", "answer": 1, "why": "DAC leaves the decision to the owner."},
+      {"text": "Night auditors get the night auditor permission set", "answer": 2, "why": "RBAC ties permissions to a job function."},
+      {"text": "Access depends on department, device health and location together", "answer": 3, "why": "ABAC evaluates several attributes of the user, device and context."},
+      {"text": "The firewall applies the same conditions to all traffic, whoever sent it", "answer": 4, "why": "Rule-based control applies system-wide conditions instead of identity."}
+    ]
+  },
+  {
+    "title": "Choose the crypto tool",
+    "topic": "obfuscation-and-crypto-tools",
+    "kind": "match",
+    "brief": "A clinic has six different needs. Each has one best fit.",
+    "prompt": "Match each need to the technique.",
+    "targets": ["Salted password hash", "Symmetric encryption", "Digital signature", "Key exchange", "Tokenization", "Steganography"],
+    "items": [
+      {"text": "Store passwords so equal passwords do not look equal", "answer": 0, "why": "A unique salt makes each stored hash different."},
+      {"text": "Encrypt a 2 TB backup quickly", "answer": 1, "why": "Symmetric algorithms such as AES are fast enough for bulk data."},
+      {"text": "Show that a contract came from the signer and was not changed", "answer": 2, "why": "A signature supports integrity, authentication and non-repudiation."},
+      {"text": "Agree on a shared secret over a public network", "answer": 3, "why": "Key exchange such as ECDHE sets up the symmetric key."},
+      {"text": "Replace card numbers with stand-in values", "answer": 4, "why": "A token has no mathematical link to the original number."},
+      {"text": "Hide a message inside a photo", "answer": 5, "why": "Steganography hides that a message exists at all."}
+    ]
+  },
+  {
+    "title": "Find the right vendor document",
+    "topic": "third-party-risk",
+    "kind": "match",
+    "brief": "A hotel group is choosing a payroll provider. Each situation needs one document.",
+    "prompt": "Match each situation to the document.",
+    "targets": ["RFI", "RFQ", "NDA", "MSA", "SOW", "SLA"],
+    "items": [
+      {"text": "You are still learning what payroll platforms can do", "answer": 0, "why": "A request for information explores the market."},
+      {"text": "The specification is fixed and only the price is missing", "answer": 1, "why": "A request for quote asks for a price on a defined purchase."},
+      {"text": "You must share sample pay records with bidders", "answer": 2, "why": "A non-disclosure agreement limits what they can do with them."},
+      {"text": "You want one set of terms to cover several future projects", "answer": 3, "why": "A master services agreement holds the reusable terms."},
+      {"text": "You need to define one migration, its deliverables and its deadline", "answer": 4, "why": "A statement of work describes a single assignment."},
+      {"text": "You want credits if uptime drops below 99.9%", "answer": 5, "why": "A service-level agreement records the commitment and the remedy."}
+    ]
+  }
+]

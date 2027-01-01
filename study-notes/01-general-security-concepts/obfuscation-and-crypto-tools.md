@@ -5,29 +5,31 @@
 **Source video:** [Obfuscation - CompTIA Security+ SY0-801 V8 - 1.3](https://www.youtube.com/watch?v=OZsjwZTAjUM)
 **Video summary:** [video-summaries/15-obfuscation.md](../../video-summaries/15-obfuscation.md)
 
+Hiding something is not the same as locking it. A message tucked inside a photo is hidden, but anyone who finds it can read it. This lesson separates **hiding** data from **protecting** it, then covers the tools that keep keys safe.
+
 ## Obfuscation
 
 **Obfuscation** takes something that would normally be easy to understand and makes it much harder to recognize. Security work often does the reverse of everyday IT work: instead of simplifying a complex system, it hides a simple fact.
 
 Encryption aims to protect the content from readers without the decryption key. Obfuscation makes the data harder to recognize. A reader who understands the representation may still interpret it.
 
-Examples from the video:
+Examples:
 
 - Store payment information on a system without storing the actual credit card numbers.
 - Hide data inside an image so a casual viewer does not see it.
 
 ## Steganography
 
-**Steganography** hides information inside another type of media. The Greek meaning given in the video is **concealed writing**.
+**Steganography** hides information inside another type of media. The word comes from the Greek for **concealed writing**.
 
-The video classifies reliance on concealment alone as **security through obscurity**. The goal is to conceal the presence of a message. Whether someone can read a discovered message is a separate question: its contents could also be encrypted.
+Relying on concealment alone is **security through obscurity**. The goal is to conceal the presence of a message. Whether someone can read a discovered message is a separate question: its contents could also be encrypted.
 
 Terms:
 
 - **Plaintext:** the data you can easily read
 - **Cover text:** the document or image used to hide that data
 
-Hiding places named in the video:
+Common hiding places:
 
 - Image files
 - Network packets

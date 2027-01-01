@@ -11,7 +11,7 @@ A **hypervisor** manages virtual machines (VMs) and mediates their access to sha
 
 ## Patch scope
 
-A fully updated guest does not establish that the host is current. Hypervisor flaws can affect permissions or expose information. The instructor's ESXi example illustrates why a platform update may be necessary even when the guest systems are healthy.
+A fully updated guest does not establish that the host is current. Hypervisor flaws can affect permissions or expose information. VMware ESXi flaws show why a platform update may be necessary even when the guest systems are healthy.
 
 ## Isolation failures
 

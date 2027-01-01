@@ -9,6 +9,8 @@
 - [video-summaries/08-change-management.md](../../video-summaries/08-change-management.md)
 - [video-summaries/09-technical-change-management.md](../../video-summaries/09-technical-change-management.md)
 
+Someone fixes a firewall rule on Friday afternoon. By Saturday the card readers are down, and nobody knows what changed or how to undo it. **Change management** is the process that prevents that weekend.
+
 ## Why a formal process exists
 Change management controls how a proposed modification is assessed, authorized, implemented, verified and documented. The goal is to reduce risk from both the change and the decision to defer it.
 

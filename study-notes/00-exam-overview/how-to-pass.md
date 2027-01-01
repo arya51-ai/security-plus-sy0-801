@@ -3,7 +3,7 @@
 **Source video:** [How to Pass your Security+ SY0-801 V8 Exam](https://www.youtube.com/watch?v=frE7-kZRHnQ)
 **Video summary:** [video-summaries/01-how-to-pass.md](../../video-summaries/01-how-to-pass.md)
 
-**Local sources:** [CompTIA objectives v2.0, pp. 2–3](../../source-material/comptia/CompTIA_Security_SY0-801_Exam_Objectives_2.0.pdf) · [CompTIA V8 page](../../source-material/comptia/comptia-security-v8-page.txt) · [Transcript 01](../../video-summaries/transcripts/01-how-to-pass-your-security-sy0-801-v8-exam.txt)
+You have 90 minutes and up to 90 questions. You need 750 on a scale of 100 to 900. Here is how the exam works and how to spend that time.
 
 ## Exam facts
 - SY0-801 is Security+ version 8, released November 17, 2026.
@@ -23,7 +23,7 @@
 | 5.0 | Security Program Management and Oversight | 14% |
 
 ## WRAP study method
-Use **WRAP** to remember the instructor's four study activities. This is study advice, not an exam requirement.
+Use **WRAP** to remember four study activities. This is study advice, not an exam requirement.
 - **W**atch the video course, which follows the official objective numbers.
 - **R**ead a good book for a denser second pass.
 - **A**pply the material in labs.
@@ -38,6 +38,12 @@ Use the objectives as a checklist before booking. For example, if you can define
 ## Test-day notes
 - Testing center or at-home testing. At-home has extra setup rules on the CompTIA site.
 - Time management: move forward and back, mark unsure questions, review before submit.
-- The instructor describes seeing the result at the end and checking the score report in the CompTIA account.
+- You normally see your result at the end. The score report appears in your CompTIA account.
 
 [Practice the exam overview](../../practice-questions/01-how-to-pass.md)
+
+## Sources
+
+- [CompTIA objectives v2.0, pp. 2–3](../../source-material/comptia/CompTIA_Security_SY0-801_Exam_Objectives_2.0.pdf)
+- [CompTIA V8 page](../../source-material/comptia/comptia-security-v8-page.txt)
+- [Transcript 01](../../video-summaries/transcripts/01-how-to-pass-your-security-sy0-801-v8-exam.txt)

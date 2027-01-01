@@ -4,7 +4,9 @@ const {marked}=require('marked');
 process.chdir(path.resolve(__dirname,'..'));
 const read=p=>fs.readFileSync(p,'utf8').replaceAll('\r','');
 const json=p=>JSON.parse(read(p));
-const files=dir=>fs.readdirSync(dir,{recursive:true}).sort().filter(p=>!path.basename(p).startsWith('.')&&fs.statSync(path.join(dir,p)).isFile()).map(p=>`${dir}/${p}`);
+// Store the same relative URLs on Windows and macOS.
+const portable=p=>p.replaceAll(path.sep,'/');
+const files=dir=>fs.readdirSync(dir,{recursive:true}).map(portable).sort().filter(p=>!path.basename(p).startsWith('.')&&fs.statSync(path.join(dir,p)).isFile()).map(p=>`${dir}/${p}`);
 const stem=p=>path.basename(p,'.md');
 const domains=['Foundations','General Security Concepts','Threats, Vulnerabilities, and Attacks','Security Architecture','Security Operations','Security Program Management and Oversight'];
 const weights=[0,16,24,19,27,14];
@@ -14,13 +16,26 @@ threats-and-vulnerabilities threat-actors-and-motivations threat-vectors-and-sou
 architecture-models cloud operational-technology infrastructure-protection zero-trust-architecture secure-communication-and-access identity-management data-protection resilience-and-recovery
 mitigating-controls asset-management vulnerability-management alerting-and-monitoring identity-and-access-management automation-and-orchestration incident-response digital-forensics logging-and-investigations
 governance-risk-and-compliance policies risk-management third-party-risk compliance audits-and-assessments penetration-testing security-awareness`.split(/\s+/);
-const raw=[...files('source-material'),...files('video-summaries/transcripts')];
-const blueprint=raw.find(s=>s.endsWith('Objectives_2.0.txt'));
-const official=read(blueprint);
-const objectives=[...official.matchAll(/^\s*([1-5]\.[1-9]) /gm)].map(m=>m[1]);
-const terms=[...official.split('Security+ Acronym List')[1].split('Hardware and Software List')[0]
- .matchAll(/^([\w/-]+) {4,}(.+)$/gm)].filter(m=>m[1]!=='ACRONYM').map(m=>m.slice(1));
-assert.equal(terms[0][0],'AAA');assert.equal(terms.at(-1)[0],'XDR');
+// The full source archive is local only. A public checkout can build the same study bank.
+const blueprint='source-material/text/CompTIA_Security_SY0-801_Exam_Objectives_2.0.txt';
+const archive=fs.existsSync(blueprint)&&!process.argv.includes('--public');
+const localOnly=p=>p===blueprint||/^(video-summaries\/transcripts\/|source-material\/comptia\/|source-material\/frameworks\/professor-messer-)/.test(p);
+const raw=archive?[...files('source-material'),...files('video-summaries/transcripts')]:files('source-material').filter(p=>!localOnly(p));
+const hasReference=p=>raw.includes(p)||(!archive&&localOnly(p));
+const objectives=[3,6,4,8,6].flatMap((n,d)=>Array.from({length:n},(_,i)=>`${d+1}.${i+1}`));
+const gloss=json('practice-questions/glossary.json');
+if(archive){
+  const official=read(blueprint);
+  assert.deepEqual([...official.matchAll(/^\s*([1-5]\.[1-9]) /gm)].map(m=>m[1]),objectives);
+  const acronyms=[...official.split('Security+ Acronym List')[1].split('Hardware and Software List')[0]
+    .matchAll(/^([\w/-]+) {4,}(.+)$/gm)].filter(m=>m[1]!=='ACRONYM').map(m=>m[1]);
+  assert.deepEqual(Object.keys(gloss),acronyms);
+}
+const terms=Object.entries(gloss).map(([k,{name,def,cue}])=>{
+  assert.ok(name&&def?.length>20&&cue,`Glossary entry: ${k}`);
+  assert.ok(!def.toLowerCase().includes(name.toLowerCase())&&!new RegExp(`\\b${k}\\b`,'i').test(def),`Clue reveals ${k}`);
+  return {k,name,def,cue};
+});
 const md=files('study-notes').filter(p=>p.endsWith('.md'));
 const primers=md.map(stem).filter(s=>s.startsWith('start-'));
 const notes={}, questions={}, problems=[];
@@ -29,8 +44,8 @@ const sourceMap={};
 const renderer=new marked.Renderer();
 renderer.html=({text})=>text.replaceAll('<','&lt;');
 function resolve(file,href){
-  const target=path.normalize(path.join(path.dirname(file),decodeURIComponent(href.split('#')[0])));
-  expect(!target.startsWith('..')&&fs.existsSync(target),`${file} -> ${target}`);
+  const target=portable(path.join(path.dirname(file),decodeURIComponent(href.split('#')[0])));
+  expect(!target.startsWith('..')&&(fs.existsSync(target)||(!archive&&localOnly(target))),`${file} -> ${target}`);
   return target;
 }
 function render(file,body){
@@ -53,14 +68,18 @@ for(const file of md){
   const core=topics.includes(id);
   if(core){
     expect(objectives.includes(objective)&&objective[0]===String(domain),`Objective: ${file}`);
-    expect(body.length>1200&&/## .*trap/i.test(body)&&/## .*source/i.test(body)&&sources.some(s=>raw.includes(s)&&s!==blueprint),`Evidence or depth: ${file}`);
+    expect(body.length>1200&&/## .*trap/i.test(body)&&/## .*source/i.test(body)&&sources.some(s=>hasReference(s)&&s!==blueprint),`Evidence or depth: ${file}`);
     expect(!/outline only|^#+ (?:outline|placeholder)|^[- ]*(?:TODO|TBD)\b/im.test(body),`Placeholder: ${file}`);
   }
   expect(title&&body.length>400,`Short or untitled: ${file}`);
   if(core||primers.includes(id))sourceMap[id]=[...new Set(sources)];
   const text=body.replace(/^# .+\n/,'').trim().replace(/^(?:\*\*Domain:\*\*.*\n)?\*\*Objective:\*\*.*\n/,'');
-  const html=render(file,text).replace(/<h2>Sources<\/h2>([\s\S]*?)(?=<h2>|$)/gi,
-    '<details class="gap"><summary class="row">Sources and further reading</summary><div class="panel">$1</div></details>');
+  // Lessons open with teaching. Links to the source videos move down to Sources.
+  const lead=text.match(/^\s*(?:(?:\*\*(?:Source videos?|Video summar(?:y|ies)|Local sources|Source limitation):\*\*.*|\[[^\n]+\)[ \t]*)\n(?:- .*\n)*\n*)+/)?.[0]||'';
+  let html=render(file,text.slice(lead.length)).replace(/<h2>Sources<\/h2>([\s\S]*?)(?=<h2>|$)/gi,
+    (_,list)=>`<details><summary>Sources and further reading</summary><div>${list}${lead?render(file,lead):''}</div></details>`);
+  if(lead&&!/further reading/.test(html))html+=`<details><summary>Sources and further reading</summary><div>${render(file,lead)}</div></details>`;
+  expect(!/^<p>(?:<a|<strong>(?:Source|Video|Local))/.test(html),`Lesson opens with links: ${file}`);
   notes[id]={file,domain,title,objective,html,minutes:Math.max(1,Math.ceil(text.replace(/## Sources[\s\S]*/i,'').split(/\s+/).length/180))};
 }
 const sets=files('practice-questions').filter(p=>p.endsWith('.md'));
@@ -86,8 +105,12 @@ for(const file of sets){
     const qid=`${set}:${i+1}`;
     expect(prompt&&matches.map(m=>m[1]).join('')==='ABCD'&&new Set(options).size===4&&answer>=0&&why?.length>10,`Question: ${qid}`);
     expect(!seen.has(prompt),`Duplicate prompt: ${qid}`);
+    expect(!/\b(?:instructor|professor|the video|in the lesson|the lesson['’]s)\b/i.test(chunk),`Question needs the video: ${qid}`);
     seen.add(prompt);
-    questions[qid]={id,domain:notes[id]?.domain,set,prompt,options,answer,why};
+    // What each wrong option really is. The learner sees it on the option they picked.
+    const not=options.map((_,n)=>chunk.match(new RegExp(`^\\*\\*Not ${'ABCD'[n]}:\\*\\* (.+)$`,'m'))?.[1].trim()||'');
+    expect(not.every((x,n)=>n===answer?!x:x.length>=25),`Wrong-option notes: ${qid}`);
+    questions[qid]={id,domain:notes[id]?.domain,set,prompt,options,answer,why,not};
   }
 }
 for(const file of [...sets,...summaries]){
@@ -96,32 +119,49 @@ for(const file of [...sets,...summaries]){
 for(const id of [...topics,...primers,...Object.keys(notes)]){
   expect(Object.values(questions).some(q=>q.id===id),`Missing quiz: ${id}`);
 }
-const deck=json('practice-questions/recall.json'), cases=json('practice-questions/field-cases.json');
-const cards=topics.flatMap(id=>{
-  expect(deck[id]?.length===3,`Cards: ${id}`);
-  return (deck[id]||[]).map(([front,back],i)=>({id,front,back,key:id+':'+i}));
+const longest=Object.values(questions).filter(q=>q.options.every((o,i)=>i===q.answer||o.length<q.options[q.answer].length)).length;
+expect(longest/Object.keys(questions).length<.34,`The correct option is the longest in ${longest} questions. That gives answers away.`);
+const deck=json('practice-questions/recall.json'), cases=json('practice-questions/field-cases.json'), examTasks=json('practice-questions/exam-tasks.json');
+const transfer=domains.map((_,d)=>json(`practice-questions/transfer/${d}.json`));
+const course=[...primers,...topics];
+const pairs=[];
+const cards=course.flatMap(id=>{
+  const {also,pair}=transfer[notes[id].domain][id]||{};
+  assert.ok(deck[id]?.length===3&&also?.length===3,`Cards: ${id}`);
+  assert.ok(pair?.prompt&&pair.why&&pair.cases.length===2&&pair.cases.every(([clue,answers])=>clue&&answers[0]),`Comparison: ${id}`);
+  pairs.push({id,key:`pair:${id}`,...pair});
+  return deck[id].map(([front,back],i)=>{
+    expect(front&&back&&also[i][0]&&also[i][1]&&front!==also[i][0],`Recall prompt: ${id}:${i}`);
+    return {id,front,back,key:id+':'+i,also:also[i]};
+  });
 });
 for(const c of cases){
-  expect(topics.includes(c.topic)&&c.tasks.length>=3&&c.handoff&&c.exhibit&&c.sources.length&&c.sources.every(p=>raw.includes(p)),`Case: ${c.title}`);
+  expect(topics.includes(c.topic)&&c.tasks.length>=3&&c.handoff&&c.exhibit&&c.sources.length&&c.sources.every(hasReference),`Case: ${c.title}`);
   for(const t of c.tasks)expect(t.prompt&&t.options[t.answer]&&t.why,`Decision: ${c.title}`);
 }
+for(const t of examTasks){
+  const match=t.kind==='match';
+  expect(topics.includes(t.topic)&&t.brief&&t.prompt&&t.items.length>=5&&t.items.every(i=>i.text&&i.why)&&(match||t.kind==='order'),`Exam task: ${t.title}`);
+  expect(!match||(t.items.every(i=>t.targets[i.answer])&&t.targets.every((_,i)=>t.items.some(x=>x.answer===i))),`Exam task answers: ${t.title}`);
+}
 for(const o of objectives)expect(topics.some(t=>notes[t]?.objective===o),`Missing objective ${o}`);
-expect(primers.length===5&&cases.length===12&&topics.length===50&&objectives.length===27,'Curriculum totals');
+expect(primers.length===5&&cases.length===12&&topics.length===50&&objectives.length===27&&terms.length===106,'Curriculum totals');
 expect(md.filter(f=>f.split('/').length===3&&!f.startsWith('study-notes/00')).every(f=>topics.includes(stem(f))),'Unmapped core topic');
-expect(raw.filter(p=>/^video.*\.txt$/.test(p)).length===39,'Transcript count');
+if(archive)expect(raw.filter(p=>/^video.*\.txt$/.test(p)).length===39,'Transcript count');
 if(problems.length)throw Error([...new Set(problems)].join('\n'));
-const bank={domains,weights,topics,primers,notes,questions,cards,cases,terms,blueprint};
-const data=JSON.stringify(bank).replaceAll('<','\\u003c');
-const artwork=['lookout','desk','lab','summit',...domains.map((_,d)=>`chapter${d}`)];
-const assets=artwork.map(name=>{
+const bank={domains,weights,topics,primers,notes,questions,cards,pairs,cases,examTasks,terms,blueprint};
+const artwork=['lookout','desk','lab','summit','shelf',...domains.map((_,d)=>`chapter${d}`),...[...primers,...topics].map(id=>`lessons/${id}`)];
+for(const name of artwork){
   const bytes=fs.readFileSync(`tools/art/${name}.webp`);
   assert.equal(bytes.toString('ascii',8,12),'WEBP',name);
-  return `<img id="art-${name}" src="data:image/webp;base64,${bytes.toString('base64')}" alt="">`;
-});
-const page=read('tools/study.html').replace('<template id="ridge">',()=>`<template id="art">${assets.join('\n')}</template>\n<template id="ridge">`)
-  .replace('/*STYLE*/',()=>read('tools/study.css'))
-  .replace('/*APP*/',()=>read('tools/study.js')).replace('/*BANK*/',()=>data);
-assert(page.includes(data));
+}
+fs.mkdirSync('app/src/generated/lessons',{recursive:true});
+const generated={'app/src/generated/bank.json':JSON.stringify(bank)};
+for(const name of artwork){
+  const dest=`app/src/generated/${name}.webp`;
+  if(process.argv.includes('--check'))assert(fs.readFileSync(dest).equals(fs.readFileSync(`tools/art/${name}.webp`)),`Rebuild ${dest}`);
+  else fs.copyFileSync(`tools/art/${name}.webp`,dest);
+}
 const readManifest=readOldManifest();
 const rawEntries=raw.map(file=>{
   const old=readManifest.get(file);
@@ -135,6 +175,7 @@ const rawEntries=raw.map(file=>{
 });
 function readOldManifest(){
   const map=new Map();
+  if(!archive||!fs.existsSync('MANIFEST.md'))return map;
   for(const line of read('MANIFEST.md').split('\n')){
     const m=line.match(/^\| [`[]([^`\]]+)[`\]](?:\([^)]*\))? \| (.+?) \| (.+?) \|/);
     if(m&&!/^source-material\/(d\d|primer)\//.test(m[1]))map.set(m[1],[m[2],m[3]]);
@@ -156,7 +197,9 @@ function progress(){
 ${table.join('\n')}
 
 - ${qs.length} multiple-choice questions total, including ${qs.filter(q=>!q.domain).length} orientation and beginner questions outside the five domains.
-- ${primers.length} primers, ${md.length-topics.length-primers.length-1} linked deep dives, ${cards.length} recall cards, ${terms.length} acronym entries and ${cases.length} field cases (${cases.reduce((n,c)=>n+c.tasks.length,0)} decisions).
+- ${primers.length} primers, ${md.length-topics.length-primers.length-1} linked deep dives, ${terms.length} acronym entries and ${cases.length} field cases (${cases.reduce((n,c)=>n+c.tasks.length,0)} decisions).
+- ${cards.length} flashcards with two prompts each, ${pairs.length} paired scenarios and a reverse acronym drill. See [Recall practice](canvas.html#memory).
+- ${examTasks.length} exam-style tasks where you order steps or match items, for performance-based question practice.
 - Counts describe this bank, not your readiness or the percentage of possible exam questions covered.
 - Check personal results in [Practice](canvas.html#practice). The [official CompTIA V8 page](https://www.comptia.org/en-us/certifications/security/v8/) says its examples are not exhaustive.
 
@@ -186,9 +229,9 @@ ${raw.length} local source files. Use the [objective map](PROGRESS.md) to find t
 | --- | --- | --- | --- |
 ${rawEntries.join('\n')}
 `;
-const results={'PROGRESS.md':progress(),'MANIFEST.md':manifest,'canvas.html':page};
+const results={'PROGRESS.md':progress(),...(archive?{'MANIFEST.md':manifest}:{}),...generated};
 for(const [file,content] of Object.entries(results)){
   if(process.argv.includes('--check'))assert(read(file)===content,`Rebuild ${file}`);
   else fs.writeFileSync(file,content);
 }
-console.log(`${md.length} notes, ${sets.length} sets, ${seen.size} unique prompts, ${objectives.length} objectives, ${raw.length} sources, ${terms.length} terms; checked links, keys, topics, cases and cards.`);
+console.log(`${md.length} notes, ${sets.length} sets, ${seen.size} unique prompts, ${objectives.length} objectives, ${raw.length} sources, ${terms.length} terms; checked links, keys, topics, cases, exam tasks and cards.`);

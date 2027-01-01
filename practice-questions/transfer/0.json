@@ -1,0 +1,77 @@
+{
+  "start-01-computers-and-files": {
+    "also": [
+      ["After a power cut, a report still opens but its last paragraph is gone. Autosave was off. What survived, and why?", "The drive kept the last saved version. The new paragraph existed only in working memory, which needed power."],
+      ["The desk replaces its text editor. Does the saved arrivals list have to be typed again?", "No. A compatible editor can open the same file. The program that displays the data is separate from the saved data."],
+      ["A shift log attributes every change to a single shared account. Why can't it settle which clerk changed a booking?", "It identifies the shared account. Individual accounts would let staff compare separate activity records and limit each person's permissions."]
+    ],
+    "pair": {
+      "prompt": "Which part of the laptop holds each copy?",
+      "cases": [
+        ["An unsaved line disappears the moment power fails.", ["RAM", "memory", "working memory", "volatile memory", "random access memory"]],
+        ["A saved line is still there when the laptop restarts.", ["Storage", "persistent storage", "nonvolatile storage", "nonvolatile memory", "disk", "drive", "hard disk", "hard drive", "SSD", "HDD", "solid state drive"]]
+      ],
+      "why": "Power is the clue. RAM holds the working copy while the machine runs. Saving writes a copy to storage that survives shutdown."
+    }
+  },
+  "start-02-network-addresses": {
+    "also": [
+      ["A tablet joins the motel network again and gets a different IP address. Is that evidence of a fault?", "No. A lease can expire. DHCP can assign the returning tablet another address and the settings for that network."],
+      ["A packet is heading for a remote payment service. Why does the first Ethernet frame name the local router?", "The frame only needs to reach the next hop. Its destination MAC is the router's, while the packet's destination IP identifies the remote service."],
+      ["The clerk can open a file on a local server. Does that establish that an online reservation can be reached?", "No. Local traffic can stay inside the building. The booking service also needs a working route to the internet."]
+    ],
+    "pair": {
+      "prompt": "Which network service supplies the missing information?",
+      "cases": [
+        ["A new laptop needs its own temporary IP address.", ["DHCP", "dynamic host configuration protocol"]],
+        ["The same laptop needs the IP address for bookings.example.", ["DNS", "domain name system", "domain name service"]]
+      ],
+      "why": "DHCP gives this device its settings. DNS looks up a name so the device knows where to send a request."
+    }
+  },
+  "start-03-web-requests": {
+    "also": [
+      ["The clerk navigates from /rooms/12 to /rooms/15 on the same website. Does DNS need a new record for the second room?", "No. The name of the host stayed the same. The web service reads the changed path to select a different resource."],
+      ["A guest typed the wrong date over a properly protected HTTPS connection. Which check was missing?", "A check on the entered date. TLS can deliver the guest's mistake privately and intact. It cannot tell whether the guest meant another date."],
+      ["The firewall blocked a new connection before it reached the reservation service. Would the service return a 403 for that attempt?", "No. It never received that request. An HTTP 403 would require a server to understand and refuse a request."]
+    ],
+    "pair": {
+      "prompt": "Which web protocol does this job in an HTTPS visit?",
+      "cases": [
+        ["It defines the meaning of the 403 response.", ["HTTP", "Hypertext Transfer Protocol"]],
+        ["It protects the response from being read in transit.", ["TLS", "Transport Layer Security"]]
+      ],
+      "why": "HTTP defines the conversation. TLS protects the conversation. HTTPS combines the two."
+    }
+  },
+  "start-04-cloud-permissions-and-logs": {
+    "also": [
+      ["Maya edits a downloaded spreadsheet while offline. When she reconnects, what would update the reservation service?", "An approved upload or synchronization process must apply the change. Restoring the connection alone does not merge independent copies."],
+      ["The manager can use the same booking app to issue a refund. The clerk can only read it. What controls the difference?", "The app authorizes different actions for each role. Both people can prove who they are and still get different decisions."],
+      ["The event record says 'change arrival time, denied'. Can you conclude the reservation was changed?", "No. The result shows this attempt failed. A separate successful event or a check of the actual record would be needed."]
+    ],
+    "pair": {
+      "prompt": "Which part of AAA is the booking app performing?",
+      "cases": [
+        ["It decides that a clerk may not approve a refund.", ["Authorization", "authorisation", "authz"]],
+        ["It records the clerk's account, the time and the denied refund.", ["Accounting", "accounting log"]]
+      ],
+      "why": "Authorization makes the permission decision. Accounting keeps evidence of what happened, including denials."
+    }
+  },
+  "start-05-risk-and-exam-reasoning": {
+    "also": [
+      ["Two motels see equally frequent outages. One has a busy front desk and no fallback. Why might it face more risk?", "Similar likelihood does not mean equal impact. The busier desk stands to lose more bookings or make more mistakes when it cannot look up arrivals."],
+      ["The primary connection goes down just as often after staff adopt an offline check-in procedure. Why keep the procedure?", "It reduces the harm when a failure happens. A safeguard can reduce business risk even if it cannot prevent the original event."],
+      ["After a backup runs, a clerk adds three bookings. What loss is still possible if the system fails before the next backup?", "Those three bookings may be lost. The gap between the latest protected copy and the failure is a remaining risk."]
+    ],
+    "pair": {
+      "prompt": "Which part of the risk estimate does the new evidence change?",
+      "cases": [
+        ["There have been four service outages this month instead of one last year.", ["Likelihood", "probability", "frequency"]],
+        ["The same outage would now hold up 80 guests instead of two.", ["Impact", "severity", "consequence", "consequences"]]
+      ],
+      "why": "How often something happens informs likelihood. How much harm one event causes describes impact."
+    }
+  }
+}

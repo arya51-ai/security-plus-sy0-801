@@ -2,29 +2,30 @@
 
 **Domain:** 2.0 Threats, Vulnerabilities, and Attacks (24%)
 **Objective:** 2.3 Describe threat vectors and sources
-**Status:** Filled from Professor Messer SY0-801 videos 19–33. Use the per-video notes for definitions, examples, and exam detail.
 
 A **threat vector** (also called an **attack vector**) is the path an attacker uses to gain access to a system. Objective 2.3 groups those paths by source: who or what carries the attack in.
 
-## Per-video notes
+## The fifteen paths, one at a time
 
-| Video | Topic | Notes | Summary | Practice |
-| --- | --- | --- | --- | --- |
-| 19 | Advanced persistent threats | [advanced-persistent-threats.md](vectors/advanced-persistent-threats.md) | [19-advanced-persistent-threats.md](../../video-summaries/19-advanced-persistent-threats.md) | [19-advanced-persistent-threats.md](../../practice-questions/19-advanced-persistent-threats.md) |
-| 20 | Message threat vectors | [message-threat-vectors.md](vectors/message-threat-vectors.md) | [20-message-threat-vectors.md](../../video-summaries/20-message-threat-vectors.md) | [20-message-threat-vectors.md](../../practice-questions/20-message-threat-vectors.md) |
-| 21 | Image threat vectors | [image-threat-vectors.md](vectors/image-threat-vectors.md) | [21-image-threat-vectors.md](../../video-summaries/21-image-threat-vectors.md) | [21-image-threat-vectors.md](../../practice-questions/21-image-threat-vectors.md) |
-| 22 | Attachment threat vectors | [attachment-threat-vectors.md](vectors/attachment-threat-vectors.md) | [22-attachment-threat-vectors.md](../../video-summaries/22-attachment-threat-vectors.md) | [22-attachment-threat-vectors.md](../../practice-questions/22-attachment-threat-vectors.md) |
-| 23 | Browser threat vectors | [browser-threat-vectors.md](vectors/browser-threat-vectors.md) | [23-browser-threat-vectors.md](../../video-summaries/23-browser-threat-vectors.md) | [23-browser-threat-vectors.md](../../practice-questions/23-browser-threat-vectors.md) |
-| 24 | Network threat vectors | [network-threat-vectors.md](vectors/network-threat-vectors.md) | [24-network-threat-vectors.md](../../video-summaries/24-network-threat-vectors.md) | [24-network-threat-vectors.md](../../practice-questions/24-network-threat-vectors.md) |
-| 25 | Remote access threat vectors | [remote-access-threat-vectors.md](vectors/remote-access-threat-vectors.md) | [25-remote-access-threat-vectors.md](../../video-summaries/25-remote-access-threat-vectors.md) | [25-remote-access-threat-vectors.md](../../practice-questions/25-remote-access-threat-vectors.md) |
-| 26 | Endpoint threat vectors | [endpoint-threat-vectors.md](vectors/endpoint-threat-vectors.md) | [26-endpoint-threat-vectors.md](../../video-summaries/26-endpoint-threat-vectors.md) | [26-endpoint-threat-vectors.md](../../practice-questions/26-endpoint-threat-vectors.md) |
-| 27 | Supply chain threat vectors | [supply-chain-threat-vectors.md](vectors/supply-chain-threat-vectors.md) | [27-supply-chain-threat-vectors.md](../../video-summaries/27-supply-chain-threat-vectors.md) | [27-supply-chain-threat-vectors.md](../../practice-questions/27-supply-chain-threat-vectors.md) |
-| 28 | External media threat vectors | [external-media-threat-vectors.md](vectors/external-media-threat-vectors.md) | [28-external-media-threat-vectors.md](../../video-summaries/28-external-media-threat-vectors.md) | [28-external-media-threat-vectors.md](../../practice-questions/28-external-media-threat-vectors.md) |
-| 29 | Human threat vectors | [human-threat-vectors.md](vectors/human-threat-vectors.md) | [29-human-threat-vectors.md](../../video-summaries/29-human-threat-vectors.md) | [29-human-threat-vectors.md](../../practice-questions/29-human-threat-vectors.md) |
-| 30 | IoT threat vectors | [iot-threat-vectors.md](vectors/iot-threat-vectors.md) | [30-iot-threat-vectors.md](../../video-summaries/30-iot-threat-vectors.md) | [30-iot-threat-vectors.md](../../practice-questions/30-iot-threat-vectors.md) |
-| 31 | Operational technology threat vectors | [operational-technology-threat-vectors.md](vectors/operational-technology-threat-vectors.md) | [31-operational-technology-threat-vectors.md](../../video-summaries/31-operational-technology-threat-vectors.md) | [31-operational-technology-threat-vectors.md](../../practice-questions/31-operational-technology-threat-vectors.md) |
-| 32 | Physical threat vectors | [physical-threat-vectors.md](vectors/physical-threat-vectors.md) | [32-physical-threat-vectors.md](../../video-summaries/32-physical-threat-vectors.md) | [32-physical-threat-vectors.md](../../practice-questions/32-physical-threat-vectors.md) |
-| 33 | Signal threat vectors | [signal-threat-vectors.md](vectors/signal-threat-vectors.md) | [33-signal-threat-vectors.md](../../video-summaries/33-signal-threat-vectors.md) | [33-signal-threat-vectors.md](../../practice-questions/33-signal-threat-vectors.md) |
+Open any path for a short deep dive, then try its questions.
+
+| Path | Deep dive | Practice |
+| --- | --- | --- |
+| Advanced persistent threats | [Read](vectors/advanced-persistent-threats.md) | [Questions](../../practice-questions/19-advanced-persistent-threats.md) |
+| Message threat vectors | [Read](vectors/message-threat-vectors.md) | [Questions](../../practice-questions/20-message-threat-vectors.md) |
+| Image threat vectors | [Read](vectors/image-threat-vectors.md) | [Questions](../../practice-questions/21-image-threat-vectors.md) |
+| Attachment threat vectors | [Read](vectors/attachment-threat-vectors.md) | [Questions](../../practice-questions/22-attachment-threat-vectors.md) |
+| Browser threat vectors | [Read](vectors/browser-threat-vectors.md) | [Questions](../../practice-questions/23-browser-threat-vectors.md) |
+| Network threat vectors | [Read](vectors/network-threat-vectors.md) | [Questions](../../practice-questions/24-network-threat-vectors.md) |
+| Remote access threat vectors | [Read](vectors/remote-access-threat-vectors.md) | [Questions](../../practice-questions/25-remote-access-threat-vectors.md) |
+| Endpoint threat vectors | [Read](vectors/endpoint-threat-vectors.md) | [Questions](../../practice-questions/26-endpoint-threat-vectors.md) |
+| Supply chain threat vectors | [Read](vectors/supply-chain-threat-vectors.md) | [Questions](../../practice-questions/27-supply-chain-threat-vectors.md) |
+| External media threat vectors | [Read](vectors/external-media-threat-vectors.md) | [Questions](../../practice-questions/28-external-media-threat-vectors.md) |
+| Human threat vectors | [Read](vectors/human-threat-vectors.md) | [Questions](../../practice-questions/29-human-threat-vectors.md) |
+| IoT threat vectors | [Read](vectors/iot-threat-vectors.md) | [Questions](../../practice-questions/30-iot-threat-vectors.md) |
+| Operational technology threat vectors | [Read](vectors/operational-technology-threat-vectors.md) | [Questions](../../practice-questions/31-operational-technology-threat-vectors.md) |
+| Physical threat vectors | [Read](vectors/physical-threat-vectors.md) | [Questions](../../practice-questions/32-physical-threat-vectors.md) |
+| Signal threat vectors | [Read](vectors/signal-threat-vectors.md) | [Questions](../../practice-questions/33-signal-threat-vectors.md) |
 
 ## Combined summary
 

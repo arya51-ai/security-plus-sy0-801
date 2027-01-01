@@ -11,6 +11,9 @@ At noon Ben downloads a list showing Room 12 as occupied. At 12:15 the live book
 
 **Answer:** D
 **Explanation:** The file holds a copy from noon. Ben needs the live service or a newer export to see the later checkout.
+**Not A:** The local file does not stay linked to the live app. Without synchronization, the 12:15 checkout never updates that download.
+**Not B:** A later live change does not erase the local copy. Reopening the file still shows what was saved at noon.
+**Not C:** The download is one snapshot. It does not fetch the live record and place both versions side by side.
 
 ## 2
 Pine Lake subscribes to a finished booking app. The provider runs the servers, and the motel manages staff roles. A clerk transfers to housekeeping. Which task belongs to the motel?
@@ -21,6 +24,9 @@ Pine Lake subscribes to a finished booking app. The provider runs the servers, a
 
 **Answer:** B
 **Explanation:** Under this SaaS arrangement, the provider runs the infrastructure while the motel manages its employees' access. A job change calls for a permissions review.
+**Not A:** Replacing a failed drive is infrastructure work. In this SaaS setup the provider runs the servers, not the motel.
+**Not C:** Operating system updates on the provider's servers belong to the provider. The motel's job here is staff access.
+**Not D:** Expanding physical storage is the provider's capacity work. The clerk's transfer needs a role change at the motel.
 
 ## 3
 Housekeeping needs to see assigned rooms and mark them clean. Which permission set best follows least privilege?
@@ -31,13 +37,19 @@ Housekeeping needs to see assigned rooms and mark them clean. Which permission s
 
 **Answer:** C
 **Explanation:** The team needs both assigned room numbers and the ability to mark rooms clean. Read-only access is too little, while refund approval adds unrelated authority.
+**Not A:** Seeing assigned rooms is needed, but housekeeping also has to mark rooms clean. Read-only access is too little for the job.
+**Not B:** All reservations and guest contact details are more than housekeeping needs. Least privilege limits access to the assigned work.
+**Not D:** Room numbers and cleaning status fit the job. Refund approval is unrelated authority housekeeping should not have.
 
 ## 4
 The app records “14:02 ben sign in success” and “14:03 ben change rate denied.” Which interpretation best fits both entries?
-- A. Authentication succeeded, authorization denied the rate change, and accounting recorded both events.
-- B. Authentication failed because the app refused the later rate change.
-- C. Authorization approved the change because the account signed in successfully.
-- D. Accounting changed the rate because the action appears in the log.
+- A. Sign-in succeeded, the rate change was denied, and both events were logged.
+- B. Authentication failed because the app refused the later rate change request.
+- C. Authorization approved the change because the account had signed in successfully.
+- D. Accounting changed the rate because that action appears in the activity log.
 
 **Answer:** A
 **Explanation:** Sign-in and permission to change a rate are separate decisions. The log records the denied attempt, not a completed rate change.
+**Not B:** The first entry says sign-in succeeded. A later denied rate change is an authorization result, not a failed login.
+**Not C:** Successful sign-in proves identity. The second entry says the rate change was denied, so authorization did not approve it.
+**Not D:** Accounting records activity. The log showing a denied attempt does not mean the rate was changed.

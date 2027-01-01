@@ -1,0 +1,122 @@
+{
+  "audits-and-assessments": {
+    "also": [
+      ["A grant requires annual inventory at ten library branches. Six have finished it. What would a gap analysis show?", "Four branches still need to complete inventory. The gap is the difference between the required outcome and the current one."],
+      ["The hospital board authorizes reviews of pharmacy files. A memo lists which wards and months one review will cover. Which documents answer those two questions?", "The audit charter establishes authority. The scope specifies the wards and time period for this particular review."],
+      ["A school principal says every substitute teacher lost building access on the last day. Which records would test that claim?", "Match the departure list against timestamps from the badge system showing when each badge was disabled. Collecting a badge and disabling it are separate actions."]
+    ],
+    "pair": {
+      "prompt": "Which review document settles this question?",
+      "cases": [
+        ["A department asks whether reviewers have continuing authority to inspect its files and report to the board.", ["Audit charter", "charter", "internal audit charter"]],
+        ["A memo lists the offices, activities and months that one review will cover.", ["Audit scope", "scope", "engagement scope"]]
+      ],
+      "why": "Continuing authority and reporting duties come from the charter. The offices, activities and period of one review are that review's boundaries."
+    }
+  },
+  "compliance": {
+    "also": [
+      ["A new visitor log rule took effect in January. What should the records office keep checking in later months?", "Compliance monitoring checks whether daily handling and dated logs still meet the applicable law, contract and internal rule. A January sign-off cannot show later months."],
+      ["A dentist decides why patient reminder texts are sent, and a messaging firm sends only the texts the dentist specifies. What role does the messaging firm fill?", "Processor. The dentist decides the purpose and means. The messaging firm handles the texts on the dentist's behalf under those instructions."],
+      ["Clinic visitor sheets reach their shred date on the morning counsel flags those sheets for a dispute. What should the clerk do?", "Keep the covered sheets and pause shredding until the hold is released. Routine disposal waits, and the clerk documents the exception."]
+    ],
+    "pair": {
+      "prompt": "Which privacy role is this organization filling?",
+      "cases": [
+        ["A clinic decides why appointment notes are collected and how long they are kept.", ["Controller", "data controller"]],
+        ["A billing bureau stores those notes only as the clinic instructs.", ["Processor", "data processor"]]
+      ],
+      "why": "The party that decides purposes and means is the controller. A bureau that only follows those instructions is the processor."
+    }
+  },
+  "governance-risk-and-compliance": {
+    "also": [
+      ["A housing office has no clear owner for the security of tenant files. What governance decision is missing?", "Leadership must name an accountable owner, define what that person may decide and check that the agreed safeguards are in place."],
+      ["A shop requires tills to lock after two idle minutes. It also suggests locking them manually when stepping away. How do those rules differ?", "The two-minute setting is a standard because it is mandatory and measurable. The manual lock suggestion is a guideline because it is advisory."],
+      ["A bakery loses its order computer during a storm. Staff take phone orders on a printed pad while technicians rebuild the order server. Which efforts are underway?", "Business continuity keeps orders moving on paper. Disaster recovery restores the order server. Both can run at the same time."]
+    ],
+    "pair": {
+      "prompt": "Which kind of security writing is this?",
+      "cases": [
+        ["Every approved phone must use at least a six-digit unlock code.", ["Standard", "security standard"]],
+        ["Staff may choose a longer unlock phrase if they prefer.", ["Guideline", "recommendation"]]
+      ],
+      "why": "A required, checkable phone setting is a standard. An optional suggestion about phrase length is a guideline unless management later makes it mandatory."
+    }
+  },
+  "penetration-testing": {
+    "also": [
+      ["A finished review of a warehouse badge system lands on a manager's desk. What confidence can that manager take from the report?", "It supports limited assurance about the badge controls that were actually covered. It does not prove that every warehouse system is secure."],
+      ["A finished report covers only the night shift during March. The reviewer also had no role in running that shift. Which two questions do those facts answer?", "Scope says the report covers only the night shift in March. Independence asks whether the reviewer could judge the evidence without a conflicting job interest."],
+      ["A supplier report covers email but lists the file store your team uses as outside the review. May you treat it as proof the file store is sound?", "No. Note the missing coverage and ask the supplier for evidence that actually covers the file store before relying on any claim about it."]
+    ],
+    "pair": {
+      "prompt": "Which report limit does this fact describe?",
+      "cases": [
+        ["The conclusions apply only to the mailroom during the first quarter.", ["Scope", "report scope", "assessment scope"]],
+        ["The reviewer had no financial or job stake in the mailroom results.", ["Independence", "assessor independence", "reviewer independence"]]
+      ],
+      "why": "The mailroom and quarter bound what the conclusions may cover. A reviewer with no stake in the results can judge the evidence without a conflicting interest."
+    }
+  },
+  "policies": {
+    "also": [
+      ["A clerk asks whether a company tablet may be used to sell crafts after hours. Which rule answers that question?", "The acceptable use policy. It states which uses of company devices, networks and services are allowed and which are forbidden."],
+      ["Closed job files must stay for three years. After that, paper files go through a shredder. Which policies govern those decisions?", "The retention policy sets the three-year period. The disposal policy specifies shredding once destruction is authorized."],
+      ["A nurse wants to open the staff rota on a personally owned tablet. Which rule should say whether that tablet is eligible and what lock it needs?", "The bring your own device policy. It specifies which personal devices may be used and which protections they must have."]
+    ],
+    "pair": {
+      "prompt": "Which workplace rule applies here?",
+      "cases": [
+        ["An employee uses a company laptop to run a weekend shop.", ["Acceptable use policy", "AUP", "acceptable use"]],
+        ["An employee asks to connect a personally owned phone to work mail.", ["Bring your own device", "BYOD", "bring your own device policy"]]
+      ],
+      "why": "Running a shop on a company laptop is a question of allowed use. Connecting a personally owned phone is a question of device eligibility and required protections."
+    }
+  },
+  "risk-management": {
+    "also": [
+      ["A bakery lists freezer failure as a risk, yet nobody is named to watch it. Why does that listing still need a named person?", "The named person tracks the freezer risk, coordinates the chosen treatment and escalates if remaining exposure exceeds what leadership allowed."],
+      ["Directors are willing to accept some delivery delays to keep prices low. A backup driver reduces the risk, but delays are still possible. What does each fact describe?", "Risk appetite describes the delays leadership is willing to accept. Residual risk is the chance and impact of delays that remain after adding the driver."],
+      ["A flooded stockroom costs $12,000 each time and happens once every three years on average. What yearly loss figure should the owner record?", "$4,000 per year. Multiply the $12,000 single loss by the yearly rate of one third."]
+    ],
+    "pair": {
+      "prompt": "Which risk figure does this statement give?",
+      "cases": [
+        ["Leadership states how much delivery delay the company is willing to retain.", ["Risk appetite", "appetite"]],
+        ["After extra staff are hired, two delay days a year still remain.", ["Residual risk", "residual"]]
+      ],
+      "why": "Risk appetite is what the company is willing to accept. Residual risk is what remains after safeguards. If the second exceeds the first, the owner has a decision to escalate."
+    }
+  },
+  "security-awareness": {
+    "also": [
+      ["Why should a new receptionist practice what to do when a visitor asks to see a patient list?", "Security awareness training should help the receptionist notice the risky request, refuse unsafe disclosure and report the concern to the right contact."],
+      ["All cashiers attend a workshop on fake refund requests because that job handles refunds. Later one cashier who skipped a required ID check gets private practice. How do those sessions differ?", "The cashier workshop is targeted training because the role creates the exposure. The private practice is corrective training because it follows a demonstrated missed check."],
+      ["Every warehouse clerk finished a module on unexpected delivery changes. What result would show that clerks now handle those changes more safely?", "Compare how often clerks confirm changes through a known contact and how quickly they report odd requests with the period before the module."]
+    ],
+    "pair": {
+      "prompt": "Which training purpose fits this session?",
+      "cases": [
+        ["Only night pharmacists attend a briefing on after hours pickup risks, and nobody has made a mistake yet.", ["Targeted", "targeted training"]],
+        ["One pharmacist who released a prescription to the wrong person receives focused practice on the missed check.", ["Corrective", "corrective training"]]
+      ],
+      "why": "A night pharmacist briefing is chosen because the role creates the exposure. Focused practice after a wrong release addresses a demonstrated mistake."
+    }
+  },
+  "third-party-risk": {
+    "also": [
+      ["Before a school hands student records to a new photo vendor, what should the buyer verify?", "Due diligence checks whether the vendor can meet security, operational and legal requirements before the school entrusts it with the records."],
+      ["A caterer aims to have meals ready within 20 minutes. The signed customer contract also lists a credit if that timing is missed. How do the aim and the contract differ?", "The 20 minute aim is a service level objective. The signed contract is a service level agreement because it records the commitment and the credit."],
+      ["A cleaning vendor promises that 99 percent of offices will be ready by 7 a.m. each month. How should the customer check that promise?", "Compare the measured ready rate with the contract target using its month, exclusions and counting rules. Record any shortfall against those terms."]
+    ],
+    "pair": {
+      "prompt": "Which service document is this?",
+      "cases": [
+        ["The help desk aims to answer 90 percent of calls within one minute.", ["Service level objective", "SLO", "service-level objective"]],
+        ["The signed contract promises that answer time and lists a fee credit if it is missed.", ["Service level agreement", "SLA", "service-level agreement"]]
+      ],
+      "why": "An aim to answer calls within one minute is a measurable target. A signed promise with a fee credit is the commitment and its remedy."
+    }
+  }
+}

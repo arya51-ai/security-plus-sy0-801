@@ -21,7 +21,7 @@ In the lesson's bank example, two accounts start at $100 each. The illustrated f
 
 CWE-362 describes **atomicity**: protect the critical operation so conflicting work cannot interleave. Treat checking and reserving a seat as one protected decision.
 
-The instructor also uses the Spirit rover's repeated restarts to illustrate recovery. The team used a safe mode to repair the file system. Repeated restarts alone do not establish a race condition.
+NASA's Spirit rover once restarted over and over on Mars. The team used a safe mode to repair the file system. Repeated restarts alone do not establish a race condition.
 
 ## Exam traps
 

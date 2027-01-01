@@ -5,6 +5,8 @@
 **Source video:** [Threat Actors - CompTIA Security+ SY0-801 V8 - 2.2](https://www.youtube.com/watch?v=KQjXBidMuKY)
 **Video summary:** [video-summaries/18-threat-actors.md](../../video-summaries/18-threat-actors.md)
 
+Two companies are breached on the same day. One finds its card numbers for sale. The other finds nothing missing, but someone has been quietly reading its designs for a year. Different attackers want different things, and the motive is usually the clue.
+
 ## What a threat actor is
 
 A **threat actor** is the entity responsible for a security event. Knowing the category gives a first guess at **motivation** and **skill**, and whether the attack is directed or the victim was random.
@@ -15,7 +17,7 @@ Attributes to identify:
 - **Resources / funding:** little money usually means less time and fewer tools; deep funding can buy sophisticated attacks
 - **Sophistication / capability:** running someone else's scripts versus building original attacks
 
-Motivations named in the opening of the video:
+Common motivations:
 
 - Financial: credit card numbers or anything that can be sold
 - Intellectual property / corporate espionage / company secrets
@@ -24,7 +26,7 @@ Motivations named in the opening of the video:
 
 Motivation also hints at which systems are most at risk.
 
-The SY0-801 objective also lists motivations such as influence, notoriety, fear/chaos, extortion, general curiosity, ideological, and ethical. The video ties several of those to specific actor types below (chaos and ideology for terrorists and hacktivists; ransomware/money for organized crime; unethical competitor attacks).
+The SY0-801 objective also lists motivations such as influence, notoriety, fear/chaos, extortion, general curiosity, ideological, and ethical. Several of those belong to specific actor types below (chaos and ideology for terrorists and hacktivists; ransomware/money for organized crime; unethical competitor attacks).
 
 ## Organized crime / crime syndicate
 
@@ -98,9 +100,9 @@ Governments attack other governments across the internet daily. Goals include le
 - Targets: military control, utilities, financial control.
 - The lesson uses **Stuxnet** as an example of sophisticated disruption of industrial equipment.
 
-## Attribute summary from the video
+## Attribute summary
 
-| Actor | Location | Resources | Sophistication | Typical motivations in the video |
+| Actor | Location | Resources | Sophistication | Typical motivations |
 | --- | --- | --- | --- | --- |
 | Organized crime | Usually external | High | High (hired skill) | Money, ransomware |
 | Terrorist | Almost always external | Often limited; some well funded | Often limited, rising | Chaos, ideology, politics |
